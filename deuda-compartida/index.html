@@ -215,6 +215,8 @@ input:focus { border-color: var(--me); outline: none; }
       </div>
     </div>
 
+    <div class="card" id="banco"></div>
+
     <div class="card" id="mes"></div>
 
     <div class="title">Cómo va cada uno</div>
@@ -366,6 +368,10 @@ input:focus { border-color: var(--me); outline: none; }
   const mesLabel = (r) => MESES[r.month] + " " + r.year;
   const fmtFecha = (iso) => { const [y, m, d] = String(iso).split("-").map(Number); if (!y || !m) return String(iso); return d + " de " + MESES[m - 1]; };
   const totalCuotas = schedule.reduce((a, r) => a + r.cuota, 0);
+  // the bank charges each cuota on the last day of its month
+  const finMes = (r) => new Date(r.year, r.month + 1, 0);
+  const cobrada = (r) => { const t = new Date(); t.setHours(0, 0, 0, 0); return finMes(r) < t; };
+  const diaCobro = (r) => finMes(r).getDate() + " de " + MESES[r.month] + (r.year !== new Date().getFullYear() ? " de " + r.year : "");
   const totalInt = INT.reduce((a, b) => a + b, 0);
 
   function compute() {
@@ -418,6 +424,7 @@ input:focus { border-color: var(--me); outline: none; }
       const h = el("div", "month-head");
       h.append(el("b", null, "Cuota de " + mesLabel(cur)), el("span", "n muted", eur(cur.cuota)));
       mes.append(h);
+      mes.append(el("p", "small muted", (cobrada(cur) ? "El banco la cobró el " : "El banco la cobra el ") + diaCobro(cur) + ". Así se reparte:"));
       const sp = el("div", "split");
       for (const p of ["p1", "p2"]) {
         const d = el("div", cls(p));
@@ -432,6 +439,20 @@ input:focus { border-color: var(--me); outline: none; }
     } else {
       mes.append(el("b", null, "Préstamo terminado"));
     }
+
+    // bank status
+    const bk = $("banco"); bk.replaceChildren();
+    const cobradas = schedule.filter(cobrada);
+    const capPend = 1500000 - cobradas.reduce((a, r) => a + r.capital, 0);
+    const prox = schedule.find(r => !cobrada(r));
+    const bh = el("div", "month-head"); bh.append(el("b", null, "En el banco"), el("span", "small muted", cobradas.length + " de 31 cuotas cobradas"));
+    bk.append(bh);
+    const kvb = el("div", "kv n");
+    const ln = (a, b) => { const d = el("div"); d.append(el("span", null, a), el("span", null, b)); kvb.append(d); };
+    ln("Pendiente de amortizar", eur(capPend));
+    if (prox) ln("Próximo recibo", diaCobro(prox) + " · " + eur(prox.cuota));
+    ln("Fin del préstamo", "31 de marzo de 2029");
+    bk.append(kvb);
 
     // people
     const box = $("people"); box.replaceChildren();
