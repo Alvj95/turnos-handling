@@ -84,13 +84,16 @@ figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:4px}
 .ovt{position:absolute;left:10px;top:10px;right:120px;font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);line-height:1.3}
 .ovw{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:#d01f1f;color:#fff;font:700 22px "Barlow Condensed",sans-serif;padding:4px 14px;border-radius:8px;letter-spacing:.04em}
 .ovb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
-.ovb button{min-height:40px;min-width:92px;border:0;border-radius:10px;background:rgba(10,20,32,.6);color:#fff;font-weight:600;font-size:14px}
+.ovb button{min-height:34px;min-width:92px;border:0;border-radius:10px;background:rgba(10,20,32,.6);color:#fff;font-weight:600;font-size:14px}
 .joy{position:absolute;left:12px;bottom:12px;width:clamp(110px,30vw,150px);aspect-ratio:1;border-radius:50%;background:rgba(10,20,32,.28);border:2px solid rgba(255,255,255,.55);touch-action:none}
 .joy i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.thr{position:absolute;right:14px;bottom:12px;width:46px;height:clamp(110px,24vh,170px);border-radius:12px;background:rgba(10,20,32,.35);border:2px solid rgba(255,255,255,.55);touch-action:none}
+.thr{position:absolute;right:14px;bottom:12px;width:46px;height:clamp(90px,19vh,170px);border-radius:12px;background:rgba(10,20,32,.35);border:2px solid rgba(255,255,255,.55);touch-action:none}
 .thr i{position:absolute;left:3px;right:3px;height:28px;border-radius:8px;background:#1a1a1a;border:2px solid #fff}
 .thr span{position:absolute;right:52px;bottom:0;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap}
 .simdata{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.simdata span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--mut)}.simdata b{color:var(--ink)}
+.ovw.am{background:#f2b705;color:#1b1400}
+.ped{display:flex;gap:8px;margin-top:8px;touch-action:none;user-select:none;-webkit-user-select:none}.ped button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;font-size:15px;touch-action:none}.ped button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+canvas.map{width:100%;height:170px;display:block;border-radius:16px;margin-top:8px}
 canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;background:#0b1118;border-radius:16px}
 .tin{flex:1;min-height:50px;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.tin:focus{outline:none;border-color:var(--blue)}
 .glos td:first-child{white-space:nowrap;padding-right:12px}.glos td{font-size:15px}.exp.bad{background:var(--badbg)}
@@ -1068,77 +1071,166 @@ const IM={hm:'text',dur:'text',str:'text',hdg:'numeric',num:'decimal'};
 
 /* ============ SIMULADOR DE VUELO ============ */
 let SIM=null;
-const D2R=Math.PI/180,R2D=180/Math.PI,KT2FPS=1.68781,KT2MS=0.514444,G_KT=19.07,RWY_L=1200,RWY_W=30;
+const D2R=Math.PI/180,R2D=180/Math.PI,KT2FPS=1.68781,KT2MS=0.514444,G_KT=19.07,RWY_L=1200,RWY_W=30,VNE=163,AL_CR=16;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const vs0=f=>48-8*f/30;
-const loadN=S=>1/Math.max(.2,Math.cos(S.ph*D2R));
-const alphaReq=S=>15*(vs0(S.fl)/Math.max(S.V,5))**2*loadN(S);
-const thrustA=S=>4.6*S.thr*Math.max(0,1-(S.V/175)**2);
-const dragA=S=>2.2*(S.V/120)**2+1.1*(55/Math.max(S.V,30))**2*loadN(S)**2+.9*(S.fl/30)*(S.V/80)**2;
-function simState(o){const S=Object.assign({th:0,ph:0,psi:0,V:0,h:0,x:0,y:0,thr:0,fl:0,ground:false,stalled:false,vs:0,rate:0,t:0,wd:1,gam:0},o);
-  if(!S.ground&&o.gam!=null){S.th=o.gam+alphaReq(S);S.thr=Math.min(1,Math.max(0,(dragA(S)+G_KT*Math.sin(o.gam*D2R))/(4.6*(1-(S.V/175)**2))));S.gam=o.gam;S.vs=S.V*KT2FPS*Math.sin(o.gam*D2R)*60}
+const alphaReq=S=>15*(vs0(S.fl)/Math.max(S.V,5))**2/Math.max(.2,Math.cos(S.ph*D2R));
+/* Coeficiente de sustentación relativo: lineal hasta el ángulo crítico (16°); tras la pérdida cae al 40-75 % */
+const liftF=(al,st)=>st?(AL_CR/15)*Math.max(.25,.48-.02*Math.max(0,al-AL_CR)):Math.max(-.9,al/15);
+const thrustA=S=>S.eng===false?0:4.6*S.thr*Math.max(0,1-(S.V/175)**2);
+const dragA=(S,n)=>{n=n==null?1/Math.max(.2,Math.cos(S.ph*D2R)):n;return 2.2*(S.V/120)**2+1.1*(55/Math.max(S.V,30))**2*Math.min(n,4)**2+.9*(S.fl/30)*(S.V/80)**2+(S.eng===false?.35*(S.V/70)**2:0)+(S.stalled?.06*Math.max(0,S.al-12)*(S.V/55)**2:0)};
+function simState(o){const S=Object.assign({th:0,ph:0,psi:0,V:0,h:0,x:0,y:0,thr:0,fl:0,ground:false,stalled:false,spin:false,vs:0,rate:0,t:0,wd:1,gam:0,al:0,nz:1,gw:0,gp:0,turb:0,wind:null,slip:0,trail:[]},o);
+  if(!S.ground&&o.gam!=null&&!S.spin){S.th=o.gam+alphaReq(S);S.al=S.th-S.gam;S.thr=clamp((dragA(S)+G_KT*Math.sin(o.gam*D2R))/(4.6*(1-(S.V/175)**2)),0,1);S.vs=S.V*KT2FPS*Math.sin(o.gam*D2R)*60}
+  if(S.ground)S.th=0;
   return S}
 function simStep(S,dt,I){
-  S.t+=dt;S.thr=I.thr;S.fl=I.fl;
+  S.t+=dt;S.thr=I.thr;S.fl=I.fl;const r=I.r||0,Vms=Math.max(5,S.V*KT2MS);
+  let wx=0,wy=0;if(S.wind){const a=(S.wind.d+180)*D2R;wx=S.wind.k*KT2MS*Math.sin(a);wy=S.wind.k*KT2MS*Math.cos(a)}
   if(S.ground){
-    S.ph=0;if(S.V>1)S.psi+=I.a*8*dt;
+    S.ph=0;S.slip=0;S.al=S.th;S.nz=1;S.warn=false;S.buf=false;if(S.V>1)S.psi+=(I.a*6+r*10)*dt;
     const brake=(S.landed||S.thr<.02)&&S.V>0?2.5:0;
     S.V=Math.max(0,S.V+(thrustA(S)-.3-2.2*(S.V/120)**2-brake)*dt);
-    if(S.V>40)S.th=Math.min(15,Math.max(0,S.th+I.e*8*dt));else S.th=Math.max(0,S.th-5*dt);
-    S.gam=0;S.vs=0;S.rate=S.V>1?I.a*8:0;
-    if(!S.landed&&S.V>vs0(S.fl)+2&&S.th-alphaReq(S)>.5)S.ground=false;
+    if(S.V>40)S.th=clamp(S.th+I.e*8*dt,0,15);else S.th=Math.max(0,S.th-5*dt);
+    S.gam=0;S.vs=0;S.rate=S.V>1?I.a*6+r*10:0;
+    const head=S.wind?S.wind.k*Math.cos((S.wind.d-S.psi)*D2R):0;S.gsk=Math.max(0,S.V-head);
+    if(!S.landed&&(S.V/vs0(S.fl))**2*liftF(S.th,false)>1.03){S.ground=false;S.gam=.3;S.h=.05}
+  }else if(S.spin){
+    /* Barrena: autorrotación. Solo sale con P-A-R-E: potencia ralentí, alerones neutros, pedal contrario y morro abajo */
+    S.spT=(S.spT||0)+dt;const ok=I.thr<.1&&Math.abs(I.a)<.35&&r*S.sdir<-.5&&I.e<.2;
+    S.rec=ok?(S.rec||0)+dt:Math.max(0,(S.rec||0)-dt);
+    S.ph=S.sdir*(48+8*Math.sin(S.t*2.6));S.th+=(-50+6*Math.sin(S.t*2.6)-S.th)*dt*1.5;
+    S.rate=S.sdir*(170-S.rec*50);S.V+=(58-S.V)*dt;S.gam+=(-62-S.gam)*dt*2;S.al=S.th-S.gam+20;S.nz=1.1;S.slip=S.sdir;S.buf=true;S.warn=true;S.stalled=true;
+    if(S.rec>1.8){S.spin=false;S.stalled=false;S.ph=S.sdir*25;S.th=-60;S.gam=-62;S.al=2;S.rate=0;S.slip=0}
+    S.psi+=S.rate*dt;S.h+=S.V*KT2FPS*Math.sin(S.gam*D2R)*dt;
   }else{
-    S.th=Math.max(-35,Math.min(35,S.th+I.e*10*dt));
-    S.ph=Math.max(-80,Math.min(80,S.ph+(I.a*35-S.ph*.03)*dt));
-    const al=alphaReq(S);
-    if(al>16&&!S.stalled){S.stalled=true;S.stT=0;S.wd=Math.random()<.5?-1:1;S.stallH=S.h}else if(S.stalled){S.stT+=dt;if(S.stT>2&&al<12&&S.th<8)S.stalled=false}
-    let gt=S.stalled?Math.min(S.th-16,0)-20-Math.min(14,Math.max(0,al-16)*1.5):S.th-al;gt=Math.max(-60,Math.min(40,gt));const gam=S.gam+(gt-S.gam)*Math.min(1,dt/(S.stalled?.6:.12));
-    if(S.stalled){S.th-=(12-Math.max(0,I.e)*5)*dt;S.ph+=S.wd*10*dt}
-    S.V=Math.max(10,S.V+(thrustA(S)-dragA(S)-G_KT*Math.sin(gam*D2R))*dt);
-    S.rate=9.81*Math.tan(S.ph*D2R)/(S.V*KT2MS)*R2D;S.psi+=S.rate*dt;
-    S.h+=S.V*KT2FPS*Math.sin(gam*D2R)*dt;S.gam=gam;
-    S.vs+=(S.V*KT2FPS*Math.sin(gam*D2R)*60-S.vs)*Math.min(1,dt*1.5);
-    if(S.h<=0){const vsi=S.V*KT2FPS*Math.sin(gam*D2R)*60,onR=Math.abs(S.x)<=RWY_W/2&&S.y>=0&&S.y<=RWY_L;
-      S.h=0;S.touch={vs:Math.round(vsi),bank:Math.round(Math.abs(S.ph)),onR,y:Math.round(S.y),V:Math.round(S.V),pitch:S.th};
-      if(vsi<-700||Math.abs(S.ph)>15||S.th<-3)S.crash='Impacto demasiado fuerte o con mala actitud ('+Math.round(vsi)+' ft/min, '+Math.round(Math.abs(S.ph))+'° de alabeo).';
+    if(S.turb){S.gw+=(-S.gw*.9+(Math.random()*2-1)*S.turb*7)*dt;S.gp+=(-S.gp*1.5+(Math.random()*2-1)*S.turb*60)*dt}
+    S.th=clamp(S.th+I.e*10*dt,-75,45);
+    if(S.stalled){S.stT+=dt;S.th-=(14-10*Math.max(0,I.e)+(S.stT<.8?20:0))*dt}
+    S.ph=clamp(S.ph+(I.a*35*(S.stalled?.45:1)-S.ph*.03+r*6+S.gp+(S.stalled?S.wd*(8+24*Math.abs(I.a)+Math.max(0,I.e)*10):0))*dt,-85,85);
+    const al=S.th-S.gam+Math.atan2(S.gw,Vms)*R2D;S.al=al;
+    if(!S.stalled&&al>AL_CR){S.stalled=true;S.stT=0;S.stCount=(S.stCount||0)+1;S.wd=Math.abs(r)>.2?Math.sign(r):Math.abs(S.ph)>5?Math.sign(S.ph):Math.random()<.5?-1:1}
+    else if(S.stalled&&al<12&&S.stT>1.2)S.stalled=false;
+    if(S.stalled&&!S.noSpin&&Math.abs(S.ph)>45&&I.e>.3&&S.stT>1.5){S.spin=true;S.sdir=Math.sign(S.ph);S.spT=0;S.rec=0;S.spins=(S.spins||0)+1}
+    const LW=clamp((S.V/vs0(S.fl))**2*liftF(al,S.stalled),-2,7);S.nz=LW;
+    if(LW>5.7)S.crash='Fallo estructural: has tirado con demasiada fuerza a alta velocidad ('+nf(LW)+' g; el límite de una avioneta de categoría normal es +3,8 g).';
+    if(S.V>200)S.crash='Fallo estructural por exceso de velocidad: has superado con creces la VNE ('+VNE+' kt).';
+    S.gam=clamp(S.gam+(9.81/Vms)*(LW*Math.cos(S.ph*D2R)-Math.cos(S.gam*D2R))*R2D*dt,-89,89);
+    S.V=Math.max(10,S.V+(thrustA(S)-dragA(S,LW)-G_KT*Math.sin(S.gam*D2R))*dt);
+    S.rate=9.81*LW*Math.sin(S.ph*D2R)/(Vms*Math.cos(S.gam*D2R))*R2D+r*4;S.psi+=S.rate*dt;S.slip=r;
+    S.h+=(S.V*KT2FPS*Math.sin(S.gam*D2R)+S.gw*3.28)*dt;
+    S.warn=al>13.5;S.buf=al>14.5||S.stalled;
+  }
+  if(!S.ground){
+    S.vs+=(S.V*KT2FPS*Math.sin(S.gam*D2R)*60-S.vs)*Math.min(1,dt*1.5);
+    if(S.h<=0){const vsi=S.V*KT2FPS*Math.sin(S.gam*D2R)*60,onR=Math.abs(S.x)<=RWY_W/2&&S.y>=0&&S.y<=RWY_L,crab=Math.round(Math.min(Math.abs(S.psi),Math.abs(360-S.psi)));
+      S.h=0;S.touch={vs:Math.round(vsi),bank:Math.round(Math.abs(S.ph)),onR,y:Math.round(S.y),x:Math.round(S.x),V:Math.round(S.V),pitch:S.th,crab};
+      if(S.spin||vsi<-700||Math.abs(S.ph)>15||S.th<-3)S.crash='Impacto demasiado fuerte o con mala actitud ('+Math.round(vsi)+' ft/min, '+Math.round(Math.abs(S.ph))+'° de alabeo).';
       else if(!onR)S.crash='Has tomado tierra fuera de la pista.';
-      else{S.ground=true;S.landed=true;S.ph=0;S.stalled=false}}
+      else{S.ground=true;S.landed=true;S.ph=0;S.stalled=false;S.gam=0}}
   }
   S.psi=((S.psi%360)+360)%360;
-  const gs=S.V*KT2MS*Math.cos(S.gam*D2R);S.x+=gs*Math.sin(S.psi*D2R)*dt;S.y+=gs*Math.cos(S.psi*D2R)*dt;
+  if(S.ground){const gs=(S.gsk??S.V)*KT2MS;S.x+=gs*Math.sin(S.psi*D2R)*dt;S.y+=gs*Math.cos(S.psi*D2R)*dt}
+  else{const gs=S.V*KT2MS*Math.cos(S.gam*D2R);S.x+=(gs*Math.sin(S.psi*D2R)+wx)*dt;S.y+=(gs*Math.cos(S.psi*D2R)+wy)*dt}
+  if(S.t-(S.trT||-9)>1){S.trT=S.t;S.trail.push([S.x,S.y]);if(S.trail.length>900)S.trail.shift()}
   if(S.ground&&!S.landed&&Math.abs(S.x)>RWY_W/2)S.crash='Te has salido de la pista durante la carrera de despegue.';
   if(S.ground&&S.landed&&S.V>5&&(Math.abs(S.x)>RWY_W/2||S.y>RWY_L))S.crash='Te has salido de la pista en la carrera de aterrizaje.';
 }
 const angD=(a,b)=>{let d=((a-b)%360+540)%360-180;return Math.abs(d)};
+const landEval=(S,maxCrab)=>{const T=S.touch;if(T.vs<-500||T.bank>8)return{st:'fail',msg:'Has aterrizado, pero duro ('+T.vs+' ft/min, '+T.bank+'° de alabeo). Recoge el morro (flare) justo antes de tocar.'};
+  if(maxCrab&&T.crab>maxCrab)return{st:'fail',msg:'Has tocado con el morro desviado '+T.crab+'° respecto a la pista (cangrejo). Justo antes de tocar, alinea el morro con el eje usando el pedal.'};
+  if(Math.abs(T.x)>8)return{st:'ok',msg:'Aterrizaje válido ('+T.vs+' ft/min), aunque a '+Math.abs(T.x)+' m del eje. Intenta tocar sobre la línea central.'};
+  return{st:'ok',msg:'¡Aterrizaje correcto! Toma a '+T.vs+' ft/min, '+T.V+' kt, a '+T.y+' m del umbral.'}};
+const glideMsg=S=>{const d=Math.max(1,-S.y),ang=Math.atan2(S.h*.3048,d+300)*R2D;return S.y<0?`Senda ${ang>3.5?'alta':ang<2.5?'baja':'correcta'} (${nf(ang)}°) · ${nf(d/1852)} NM al umbral`:'Sobre la pista: reduce gases y recoge el morro suavemente.'};
+const stallCheck=(lim)=>(S,dt,M)=>{if(S.stalled&&M.sh==null)M.sh=S.h;if(M.sh!=null)M.mh=Math.min(M.mh??1e9,S.h);if(S.h<1000)return{st:'fail',msg:'Has bajado de 1.000 ft sin recuperar.'};
+  if(S.spin)return{st:'fail',msg:'El avión ha entrado en barrena por seguir tirando con un ala caída. Practica la misión de barrena para aprender a salir.'};
+  if(M.sh==null)return{st:'run',msg:S.warn?'Suena el aviso de pérdida: sigue levantando el morro poco a poco, sin perder altitud.':'Gases a ralentí y levanta el morro poco a poco para mantener la altitud mientras pierdes velocidad.',p:Math.max(0,(90-S.V)/45)*.5};
+  if(!S.stalled&&S.vs>=0&&S.V>60){const l=Math.max(0,Math.round(M.sh-M.mh));return l<=lim?{st:'ok',msg:'¡Recuperada perdiendo '+l+' ft!'+(S.stCount>1?' Ojo: has tenido una pérdida secundaria por tirar demasiado pronto.':'')}:{st:'fail',msg:'Recuperada, pero perdiste '+l+' ft (máximo '+lim+'). Baja el morro en cuanto entres en pérdida y da potencia.'}}
+  return{st:'run',msg:S.stalled?'¡PÉRDIDA! Morro abajo, alas niveladas, potencia a fondo.':'Ya vuela: recoge el morro con suavidad (sin volver a entrar en pérdida) hasta dejar de descender.',p:.6}};
 const SIMM=[
-{id:'libre',t:'Vuelo libre',d:'Vuela a tu aire a 3.000 ft. Prueba virajes, ascensos, la pérdida o vuelve a la pista para aterrizar.',init:()=>simState({V:105,h:3000,y:-9000,psi:0,gam:0}),
- check:()=>({st:'run',msg:'Vuelo libre: la pista está al norte (rumbo 360).',p:0})},
-{id:'despegue',t:'1. Despegue',d:'Potencia a fondo, mantén el eje de la pista, rota a 55 kt y sube a 1.000 ft con rumbo 360.',init:()=>simState({ground:true,y:40,psi:0}),
+{id:'libre',g:'Vuelo libre',t:'Vuelo libre',d:'Vuela a tu aire a 3.000 ft. Prueba virajes, ascensos, la pérdida o vuelve a la pista para aterrizar.',init:()=>simState({V:105,h:3000,y:-9000,psi:0,gam:0}),
+ b:['La pista está al norte (rumbo 360), a unas 5 NM. Mira el mapa.','Prueba lo que quieras: virajes, pérdidas, barrenas, planeos o una aproximación.','Para aterrizar: alinéate con la pista, flaps 20-30, unos 65-70 kt y sigue el PAPI.'],
+ check:S=>({st:'run',msg:'Vuelo libre · '+nf(Math.hypot(S.x,S.y)/1852)+' NM a la pista',p:0})},
+{id:'despegue',g:'Maniobras básicas',t:'1. Despegue',d:'Potencia a fondo, mantén el eje de la pista, rota a 55 kt y sube a 1.000 ft con rumbo 360.',init:()=>simState({ground:true,y:40,psi:0}),
+ b:['Gases a fondo (barra de la derecha arriba).','Mantén el centro de la pista con los pedales o el mando lateral.','A 55 kt tira suavemente: unos 10° de morro arriba. El avión se va al aire solo.','Sube a 75 kt (VY, la de mejor régimen de ascenso).'],
  check:S=>S.h>=1000?(angD(S.psi,0)<=15?{st:'ok',msg:'¡Despegue correcto! Has llegado a 1.000 ft con rumbo '+h3(Math.round(S.psi))+'.'}:{st:'fail',msg:'Has subido, pero con rumbo '+h3(Math.round(S.psi))+': mantén el eje de pista (360 ± 15°).'})
   :{st:'run',msg:S.ground?(S.V<50?'Gases a fondo y mantén el centro de la pista.':'A 55 kt tira suavemente del mando para rotar.'):'Sube a unos 75 kt (VY) hasta 1.000 ft.',p:S.h/1000}},
-{id:'recto',t:'2. Vuelo recto y nivelado',d:'Mantén 3.000 ± 100 ft y rumbo 090 ± 10° durante 60 segundos en total.',init:()=>simState({V:105,h:3000,psi:90,y:-20000,gam:0}),
+{id:'recto',g:'Maniobras básicas',t:'2. Vuelo recto y nivelado',d:'Mantén 3.000 ± 100 ft y rumbo 090 ± 10° durante 60 segundos en total.',init:()=>simState({V:105,h:3000,psi:90,y:-20000,gam:0,turb:.4}),
+ b:['Hay turbulencia ligera: el avión se moverá solo.','Mira fuera: el morro sobre el horizonte. Comprueba altímetro y rumbo cada pocos segundos.','Corrige con movimientos pequeños: con el mando, poco y pronto.'],
  check:(S,dt,M)=>{const ok=Math.abs(S.h-3000)<=100&&angD(S.psi,90)<=10;if(ok)M.acc=(M.acc||0)+dt;if(Math.abs(S.h-3000)>500)return{st:'fail',msg:'Te has desviado más de 500 ft. Mira el horizonte artificial y el altímetro.'};
   return M.acc>=60?{st:'ok',msg:'¡Muy bien! 60 s dentro de tolerancia.'}:{st:'run',msg:(ok?'Dentro de tolerancia':'Fuera de tolerancia')+' · '+Math.floor(M.acc||0)+' / 60 s',p:(M.acc||0)/60}}},
-{id:'ascenso',t:'3. Ascenso',d:'Sube de 1.500 a 4.000 ft manteniendo entre 70 y 85 kt (cerca de VY) al menos el 60 % del tiempo.',init:()=>simState({V:90,h:1500,y:-20000,gam:0}),
+{id:'ascenso',g:'Maniobras básicas',t:'3. Ascenso',d:'Sube de 1.500 a 4.000 ft manteniendo entre 70 y 85 kt (cerca de VY) al menos el 60 % del tiempo.',init:()=>simState({V:90,h:1500,y:-20000,gam:0}),
+ b:['Potencia a fondo.','La velocidad se controla con el morro: si vas rápido, sube el morro; si vas lento, bájalo.','Espera unos segundos a que el anemómetro se estabilice antes de corregir otra vez.'],
  check:(S,dt,M)=>{M.tt=(M.tt||0)+dt;if(S.V>=70&&S.V<=85)M.tin=(M.tin||0)+dt;const pc=Math.round((M.tin||0)/M.tt*100);
   if(S.h>=4000)return pc>=60?{st:'ok',msg:'¡Ascenso correcto! '+pc+' % del tiempo entre 70 y 85 kt.'}:{st:'fail',msg:'Has llegado, pero solo el '+pc+' % del tiempo entre 70 y 85 kt. Controla la velocidad con el morro.'};
   if(S.h<800)return{st:'fail',msg:'Has bajado demasiado.'};return{st:'run',msg:'Potencia a fondo y morro arriba hasta 75 kt · '+pc+' % en velocidad',p:(S.h-1500)/2500}}},
-{id:'viraje',t:'4. Viraje',d:'Vira hasta rumbo 270 manteniendo 3.000 ± 150 ft y termina con las alas niveladas.',init:()=>simState({V:100,h:3000,psi:0,y:-20000,gam:0}),
+{id:'viraje',g:'Maniobras básicas',t:'4. Viraje',d:'Vira hasta rumbo 270 manteniendo 3.000 ± 150 ft y termina con las alas niveladas.',init:()=>simState({V:100,h:3000,psi:0,y:-20000,gam:0}),
+ b:['Alabea a la izquierda unos 15-20° (viraje normal).','En viraje la sustentación se inclina: tira un poco del mando para no perder altura.','Empieza a nivelar las alas unos 5-10° antes del rumbo 270.'],
  check:(S,dt,M)=>{if(Math.abs(S.h-3000)>300)return{st:'fail',msg:'Te has desviado más de 300 ft. En viraje hay que tirar un poco del mando.'};
   if(angD(S.psi,270)<=5&&Math.abs(S.ph)<5)return Math.abs(S.h-3000)<=150?{st:'ok',msg:'¡Viraje perfecto a 270!'}:{st:'run',msg:'Rumbo correcto: corrige la altitud a 3.000 ft.',p:.95};
   return{st:'run',msg:'Alabea unos 15-20°, tira un poco para no perder altura y nivela al llegar a 270.',p:1-angD(S.psi,270)/90}}},
-{id:'perdida',t:'5. Pérdida y recuperación',d:'Gases a ralentí, levanta el morro hasta la pérdida y recupera: morro abajo, potencia y nivelar, perdiendo menos de 500 ft.',init:()=>simState({V:90,h:4000,y:-20000,gam:0}),
- check:(S,dt,M)=>{if(S.stalled&&M.sh==null)M.sh=S.h;if(S.h<1000)return{st:'fail',msg:'Has bajado de 1.000 ft sin recuperar.'};
-  if(M.sh==null)return{st:'run',msg:'Reduce gases a ralentí y sube el morro poco a poco hasta la pérdida.',p:0};
-  if(!S.stalled&&S.vs>=0&&S.V>60){const l=Math.max(0,Math.round(M.sh-S.h));return l<=500?{st:'ok',msg:'¡Recuperada perdiendo '+l+' ft!'}:{st:'fail',msg:'Recuperada, pero perdiste '+l+' ft. Baja el morro antes y da potencia.'}}
-  return{st:'run',msg:S.stalled?'¡PÉRDIDA! Morro abajo, potencia a fondo, alas niveladas.':'Sigue: recupera velocidad y vuelve a subir con suavidad.',p:.5}}},
-{id:'aterrizaje',t:'6. Aproximación y aterrizaje',d:'Estás en final a 4 NM y 1.300 ft. Sigue la senda de 3° (PAPI: 2 blancas y 2 rojas) y aterriza con suavidad.',init:()=>simState({V:85,h:1300,y:-7400,psi:0,fl:20,gam:-3}),
- check:S=>{if(S.landed)return S.touch.vs>=-500&&S.touch.bank<=8?{st:'ok',msg:'¡Aterrizaje correcto! Toma a '+S.touch.vs+' ft/min, '+S.touch.V+' kt, a '+S.touch.y+' m del umbral.'}:{st:'fail',msg:'Has aterrizado, pero duro ('+S.touch.vs+' ft/min). Recoge el morro (flare) justo antes de tocar.'};
-  const d=Math.max(1,-S.y),ang=Math.atan2(S.h*.3048,d+300)*R2D;return{st:'run',msg:S.y<0?`Senda ${ang>3.5?'alta':ang<2.5?'baja':'correcta'} (${nf(ang)}°) · ${nf(d/1852)} NM al umbral · régimen ideal ≈ ${Math.round(S.V*5/10)*10} ft/min`:'Sobre la pista: reduce gases y recoge el morro suavemente.',p:1-d/7400}}}
+{id:'escarpado',g:'Maniobras básicas',t:'5. Viraje escarpado (45°)',d:'Haz un viraje completo de 360° con 45° de alabeo, manteniendo 3.000 ± 100 ft.',init:()=>simState({V:105,h:3000,psi:0,y:-20000,gam:0}),
+ b:['Con 45° de alabeo el factor de carga es 1,41 g y la velocidad de pérdida sube un 19 %.','Alabea hasta 45°, da un poco más de potencia y tira con firmeza para no perder altura.','Usa el horizonte artificial: el ala del avión 45° sobre la línea del horizonte.','Empieza a nivelar unos 20° antes de completar la vuelta.'],
+ check:(S,dt,M)=>{const dev=Math.abs(S.h-3000);if(dev>300)return{st:'fail',msg:'Te has desviado más de 300 ft. Con 45° de alabeo hay que tirar más y añadir potencia.'};if(S.stalled)return{st:'fail',msg:'Has entrado en pérdida en el viraje: con 45° la velocidad de pérdida sube un 19 %.'};
+  M.turn=(M.turn||0)+Math.abs(S.rate)*dt;if(Math.abs(S.ph)>15){M.tt=(M.tt||0)+dt;if(Math.abs(S.ph)>=38&&Math.abs(S.ph)<=52)M.tin=(M.tin||0)+dt}M.md=Math.max(M.md||0,dev);
+  const pc=M.tt?Math.round(M.tin/M.tt*100):0;
+  if(M.turn>=345&&Math.abs(S.ph)<10)return pc>=60&&M.md<=100?{st:'ok',msg:'¡Viraje escarpado completado! '+pc+' % del tiempo con 40-50° de alabeo; desvío máximo '+Math.round(M.md)+' ft.'}:{st:'fail',msg:pc<60?'Solo el '+pc+' % del tiempo con 40-50° de alabeo.':'Desvío máximo de '+Math.round(M.md)+' ft (límite 100).'};
+  return{st:'run',msg:`Alabeo ${Math.round(Math.abs(S.ph))}° (objetivo 45°) · ${Math.round(M.turn)}° de 360° · carga ${nf(S.nz)} g`,p:M.turn/360}}},
+{id:'lento',g:'Maniobras básicas',t:'6. Vuelo lento',d:'Mantén entre 55 y 62 kt y 3.000 ± 100 ft durante 45 s sin entrar en pérdida.',init:()=>simState({V:90,h:3000,psi:90,y:-20000,gam:0}),
+ b:['Reduce potencia y sube el morro poco a poco para mantener la altitud mientras pierdes velocidad.','Flaps 20 te permiten volar más lento con más margen.','Cerca de la pérdida: la altitud se controla con la potencia y la velocidad con el morro.','Puede sonar el aviso de pérdida de vez en cuando; si suena seguido, baja un poco el morro.'],
+ check:(S,dt,M)=>{if(S.stalled)return{st:'fail',msg:'Has entrado en pérdida. En vuelo lento, si suena el aviso, baja un poco el morro y añade potencia.'};if(Math.abs(S.h-3000)>400)return{st:'fail',msg:'Te has desviado más de 400 ft.'};
+  const ok=S.V>=55&&S.V<=62&&Math.abs(S.h-3000)<=100;if(ok)M.acc=(M.acc||0)+dt;
+  return M.acc>=45?{st:'ok',msg:'¡Vuelo lento dominado! 45 s en el margen.'}:{st:'run',msg:(ok?'En el margen':'Fuera del margen')+` · ${Math.floor(M.acc||0)} / 45 s · ${Math.round(S.V)} kt`,p:(M.acc||0)/45}}},
+{id:'perdida',g:'Pérdidas y emergencias',t:'7. Pérdida y recuperación',d:'Pérdida sin motor y con flaps arriba. Recupera perdiendo menos de 300 ft.',init:()=>simState({V:90,h:4000,y:-20000,gam:0}),
+ b:['Entrada: gases a ralentí y levanta el morro poco a poco para mantener la altitud. La velocidad irá bajando.','Avisos: bocina de pérdida y vibración (buffet) unos 5-10 kt antes.','La pérdida: el morro cae solo, se pierde altura deprisa y puede caer un ala.','Recuperación: 1) Morro abajo (reduce el ángulo de ataque). 2) Alas niveladas, sin usar alerones bruscos. 3) Potencia a fondo. 4) Recoge con suavidad sin volver a entrar en pérdida.'],
+ check:stallCheck(300)},
+{id:'perdida2',g:'Pérdidas y emergencias',t:'8. Pérdida en aterrizaje (flaps 30)',d:'Pérdida en configuración de aterrizaje. Recupera perdiendo menos de 300 ft y sube flaps por etapas.',init:()=>simState({V:75,h:4000,y:-20000,gam:0,fl:30}),
+ b:['Simula una pérdida en la aproximación final: flaps 30, poca velocidad.','Con flaps la pérdida ocurre a menos velocidad (≈ 40 kt) y el morro está más bajo.','Recuperación: morro abajo, potencia a fondo y flaps a 20 (no todos de golpe: perderías sustentación).','Cuando subas a más de 60 kt, flaps a 10 y luego a 0.'],
+ check:stallCheck(300)},
+{id:'barrena',g:'Pérdidas y emergencias',t:'9. Barrena',d:'Empiezas en barrena. Sal con la técnica P-A-R-E y recupera por encima de 3.000 ft.',init:()=>simState({V:58,h:6500,y:-20000,psi:0,gam:-62,th:-50,ph:-48,spin:true,sdir:-1,stalled:true}),
+ b:['La barrena es una pérdida con autorrotación: un ala está más en pérdida que la otra.','Salida P-A-R-E: Potencia a ralentí · Alerones neutros · Rudder (pedal) contrario al giro · Elevador adelante (empuja).','La barrena es a la IZQUIERDA: pisa el pedal DERECHO (botón Pedal ▶ o tecla X).','Cuando pare el giro: pedal neutro, alas niveladas y saca el avión del picado con suavidad, sin superar la VNE (163 kt).'],
+ check:(S,dt,M)=>{if(S.spin){M.sp=(M.sp||0)+Math.abs(S.rate)*dt;return{st:'run',msg:`BARRENA a la izquierda (${Math.floor(M.sp/360)} vueltas). Potencia ralentí · alerones neutros · pedal DERECHO · empuja`,p:.2}}
+  if(S.h<3000)return{st:'fail',msg:'Has bajado de 3.000 ft. Aplica P-A-R-E en cuanto empiece la barrena y saca el avión del picado con decisión.'};
+  if(!S.stalled&&S.vs>=0&&S.V>55)return{st:'ok',msg:'¡Barrena recuperada! Altitud: '+Math.round(S.h)+' ft (has perdido '+Math.round(6500-S.h)+' ft).'};
+  return{st:'run',msg:S.stalled?'Sigue en pérdida: empuja un poco más.':'Ha parado el giro: pedal neutro, alas niveladas y recoge el morro con suavidad.',p:.7}}},
+{id:'motor',g:'Pérdidas y emergencias',t:'10. Fallo de motor',d:'El motor se para a 2.000 ft. Planea a la velocidad de mejor planeo y aterriza en la pista.',init:()=>simState({V:90,h:2000,y:-6000,psi:0,gam:0}),
+ b:['A los pocos segundos el motor se parará.','Lo primero, VOLAR: baja el morro para mantener 68 kt (velocidad de mejor planeo). Así llegas lo más lejos posible.','Dirígete a la pista (al norte). Si llegas alto, saca flaps 20-30 al final para bajar más deprisa.','No intentes estirar el planeo subiendo el morro: perderías velocidad y alcance.'],
+ check:(S,dt,M)=>{if(S.t>4&&S.eng!==false){S.eng=false;M.fail=true}if(S.landed)return landEval(S);
+  if(!M.fail)return{st:'run',msg:'Crucero a 2.000 ft hacia la pista…',p:0};
+  return{st:'run',msg:`¡FALLO DE MOTOR! Mejor planeo 68 kt (vas a ${Math.round(S.V)}) · `+glideMsg(S),p:1-Math.max(0,-S.y)/6000}}},
+{id:'aterrizaje',g:'Despegues y aterrizajes',t:'11. Aproximación y aterrizaje',d:'Estás en final a 4 NM y 1.300 ft. Sigue la senda de 3° (PAPI: 2 blancas y 2 rojas) y aterriza con suavidad.',init:()=>simState({V:85,h:1300,y:-7400,psi:0,fl:20,gam:-3}),
+ b:['PAPI: 4 luces a la izquierda de la pista. 2 blancas y 2 rojas = senda correcta; más blancas = alto; más rojas = bajo.','La senda se corrige con la potencia; la velocidad (70-85 kt), con el morro.','A unos 20 ft: gases a ralentí y recoge el morro poco a poco (flare) para tocar con suavidad, por debajo de 500 ft/min.'],
+ check:S=>S.landed?landEval(S):{st:'run',msg:glideMsg(S)+' · régimen ideal ≈ '+Math.round(S.V*5/10)*10+' ft/min',p:1-Math.max(1,-S.y)/7400}},
+{id:'cruzado',g:'Despegues y aterrizajes',t:'12. Aterrizaje con viento cruzado',d:'Viento de 300° a 14 kt con turbulencia. Corrige la deriva y toca alineado con la pista.',init:()=>simState({V:80,h:1300,y:-7400,x:150,psi:350,fl:20,gam:-3,wind:{d:300,k:14},turb:.5}),
+ b:['El viento viene de la izquierda (300°) a 14 kt y te empuja a la derecha. Mira el mapa: tu trayectoria se desvía.','En la aproximación, usa la corrección de deriva (cangrejo): pon el morro hacia el viento (unos 10° a la izquierda) para volar alineado con la pista.','Justo antes de tocar, usa el pedal DERECHO para alinear el morro con la pista (Pedal ▶ o tecla X).','Debes tocar con menos de 6° de desvío.'],
+ check:S=>S.landed?landEval(S,6):{st:'run',msg:glideMsg(S)+` · desvío lateral ${Math.round(S.x)} m`,p:1-Math.max(1,-S.y)/7400}},
+{id:'circuito',g:'Despegues y aterrizajes',t:'13. Circuito de tráfico',d:'Despega, haz un circuito completo a la izquierda a 1.000 ft y aterriza en la misma pista.',init:()=>simState({ground:true,y:40,psi:0}),
+ b:['Despegue y ascenso a 75 kt en rumbo 360.','A 700 ft, viraje a la izquierda a viento cruzado (rumbo 270).','A 1.000 ft, viraje a viento en cola (rumbo 180), paralelo a la pista a unos 1-1,5 km. Reduce a 90-100 kt.','Pasado el umbral (a unos 2 km), viraje a base (rumbo 090): reduce potencia y flaps 20.','Viraje a final (rumbo 360), alineado con la pista: sigue el PAPI y aterriza.'],
+ check:(S,dt,M)=>{if(!S.ground)M.up=1;if(S.h>800)M.hi=1;if(!S.ground)M.turn=(M.turn||0)-S.rate*dt;const tr=M.turn||0;
+  if(S.landed){if(tr<300||!M.hi)return{st:'fail',msg:'Has aterrizado sin completar el circuito.'};return landEval(S)}
+  if(S.ground)return{st:'run',msg:'Gases a fondo, mantén el eje y rota a 55 kt.',p:0};
+  const ph=tr<60?(S.h<650?'Ascenso a 75 kt. A 700 ft, vira a la izquierda a rumbo 270.':'Viraje a la izquierda: rumbo 270 (viento cruzado).'):tr<150?'Vira a la izquierda a rumbo 180 (viento en cola) y nivela a 1.000 ft.':
+   tr<240?(S.y>-1800?`Viento en cola: rumbo 180, 1.000 ft. Pista a ${Math.round(Math.abs(S.x))} m a tu izquierda.`:'Pasado el umbral: vira a la izquierda a base (rumbo 090), reduce gases y flaps 20.'):
+   tr<300?'Base: vira a final (rumbo 360) cuando la pista se acerque a tu morro.':glideMsg(S);
+  return{st:'run',msg:ph,p:Math.min(.95,tr/360)}}}
 ];
+function simDrawMap(c,S){
+  const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
+  if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#16251a';ctx.fillRect(0,0,W,H);
+  const d=Math.hypot(S.x,S.y-RWY_L/2),rng=[2000,4000,8000,16000,32000].find(v=>v>d*1.25)||32000,k=Math.min(W,H)/2/rng,cx=W/2,cy=H/2,P=(x,y)=>[cx+(x-0)*k,cy-(y-RWY_L/2)*k];
+  ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;for(const f of [.5,1]){ctx.beginPath();ctx.arc(cx,cy,rng*f*k,0,7);ctx.stroke()}
+  const a=P(-RWY_W/2,0),b=P(RWY_W/2,RWY_L);ctx.fillStyle='#d9dde2';ctx.fillRect(Math.min(a[0],b[0])-1,b[1],Math.max(3,Math.abs(b[0]-a[0])),Math.max(3,a[1]-b[1]));
+  const e=P(0,-12000),f=P(0,0);ctx.setLineDash([4,5]);ctx.strokeStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(f[0],f[1]);ctx.stroke();ctx.setLineDash([]);
+  if(S.trail.length>1){ctx.strokeStyle='#ff4fb8';ctx.lineWidth=2;ctx.beginPath();S.trail.forEach((p,i)=>{const q=P(p[0],p[1]);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});const q=P(S.x,S.y);ctx.lineTo(q[0],q[1]);ctx.stroke()}
+  const q=P(S.x,S.y),pc=[Math.min(W-8,Math.max(8,q[0])),Math.min(H-8,Math.max(8,q[1]))];ctx.save();ctx.translate(pc[0],pc[1]);ctx.rotate(S.psi*D2R);ctx.fillStyle='#ffd23a';ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(6,7);ctx.lineTo(0,4);ctx.lineTo(-6,7);ctx.closePath();ctx.fill();ctx.restore();
+  ctx.fillStyle='#cfe3d3';ctx.font='600 12px Barlow,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('N ↑  ·  radio '+(rng/1852).toFixed(rng<4000?1:0).replace('.',',')+' NM',8,6);
+  if(S.wind){const wa=(S.wind.d+180)*D2R,x0=W-26,y0=24;ctx.strokeStyle='#8fd0ff';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x0-Math.sin(wa)*12,y0+Math.cos(wa)*12);ctx.lineTo(x0+Math.sin(wa)*12,y0-Math.cos(wa)*12);ctx.stroke();
+    ctx.beginPath();ctx.arc(x0+Math.sin(wa)*12,y0-Math.cos(wa)*12,3,0,7);ctx.fillStyle='#8fd0ff';ctx.fill();ctx.textAlign='right';ctx.fillText('Viento '+String(S.wind.d).padStart(3,'0')+'°/'+S.wind.k+' kt',W-8,H-18)}
+}
 function simDrawWorld(c,S){
   const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
   if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
-  ctx.setTransform(dpr,0,0,dpr,0,0);const F=W*.9,cx=W/2,cy=H*.45;
+  ctx.setTransform(dpr,0,0,dpr,0,0);const sk=S.buf?(S.stalled?3.5:1.6):0,F=W*.9,cx=W/2+(Math.random()-.5)*sk*2,cy=H*.45+(Math.random()-.5)*sk*2;
   const th=S.th*D2R,ph=S.ph*D2R,ps=S.psi*D2R,cs=Math.cos(ps),sn=Math.sin(ps),ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph),alt=S.h*.3048+1.5;
   const cam=(x,y,z)=>{const dx=x-S.x,dy=y-S.y,dz=z-alt,X1=dx*cs-dy*sn,Y1=dx*sn+dy*cs,f=Y1*ct+dz*st,u=-Y1*st+dz*ct;return[X1*cp-u*sp,X1*sp+u*cp,f]};
   const prj=p=>[cx+F*p[0]/p[2],cy-F*p[1]/p[2]],NEAR=2;
@@ -1187,63 +1279,91 @@ function simDrawPanel(c,S){
    needle(ctx,x,y,r*.5,(S.h%10000)/10000*360,r*.12);needle(ctx,x,y,r*.82,(S.h%1000)/1000*360,r*.07)}
   {const [x,y]=P(3);gBase(ctx,x,y,r,'Coordinador de virajes');tick(ctx,x-0,y,r*.9,-90-20,r*.15,2.5);tick(ctx,x,y,r*.9,90+20,r*.15,2.5);tick(ctx,x,y,r*.9,-90,r*.12,1.5);tick(ctx,x,y,r*.9,90,r*.12,1.5);
    txt(ctx,x-r*.62,y+r*.42,0,0,'L',fs);txt(ctx,x+r*.62,y+r*.42,0,0,'R',fs);ctx.save();ctx.translate(x,y);ctx.rotate(Math.max(-35,Math.min(35,S.rate/3*20))*D2R);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-r*.6,0);ctx.lineTo(r*.6,0);ctx.moveTo(0,-r*.15);ctx.lineTo(0,0);ctx.stroke();ctx.beginPath();ctx.arc(0,0,r*.07,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
-   ctx.fillStyle='#0a0f14';ctx.fillRect(x-r*.4,y+r*.5,r*.8,r*.18);ctx.beginPath();ctx.arc(x,y+r*.59,r*.08,0,7);ctx.fillStyle='#e8e8e8';ctx.fill()}
+   ctx.fillStyle='#0a0f14';ctx.fillRect(x-r*.4,y+r*.5,r*.8,r*.18);ctx.beginPath();ctx.arc(x-clamp(S.slip||0,-1,1)*r*.3,y+r*.59,r*.08,0,7);ctx.fillStyle='#e8e8e8';ctx.fill()}
   {const [x,y]=P(4);gBase(ctx,x,y,r,'Rumbo');ctx.save();ctx.translate(x,y);ctx.rotate(-S.psi*D2R);for(let a=0;a<360;a+=5){tick(ctx,0,0,r*.92,a,a%10?r*.06:r*.12,1.5)}
    for(let a=0;a<360;a+=30)txt(ctx,0,0,r*.66,a,{0:'N',90:'E',180:'S',270:'W'}[a]||a/10,fs*1.05);ctx.restore();
    ctx.strokeStyle='#ffb020';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y-r*.35);ctx.lineTo(x,y+r*.3);ctx.moveTo(x-r*.28,y-r*.05);ctx.lineTo(x+r*.28,y-r*.05);ctx.moveTo(x-r*.12,y+r*.25);ctx.lineTo(x+r*.12,y+r*.25);ctx.stroke();tick(ctx,x,y,r*.98,0,r*.12,3,'#ffb020')}
   {const [x,y]=P(5),A=v=>-90+Math.max(-2000,Math.min(2000,v))/2000*170;gBase(ctx,x,y,r,'Variómetro (ft/min)');for(let v=-2000;v<=2000;v+=100)tick(ctx,x,y,r*.92,A(v),v%500?r*.06:r*.13,1.5);
    [[0,'0'],[500,'5'],[1000,'10'],[1500,'15'],[2000,'20'],[-500,'5'],[-1000,'10'],[-1500,'15']].forEach(([v,t])=>txt(ctx,x,y,r*.66,A(v),t,fs));txt(ctx,x+r*.3,y-r*.25,0,0,'UP',fs*.8);txt(ctx,x+r*.3,y+r*.25,0,0,'DN',fs*.8);needle(ctx,x,y,r*.82,A(S.vs),r*.08)}
 }
+function simAudio(){try{const C=new(window.AudioContext||window.webkitAudioContext)(),eg=C.createGain(),lp=C.createBiquadFilter(),o1=C.createOscillator(),o2=C.createOscillator(),hg=C.createGain(),ho=C.createOscillator();
+  lp.type='lowpass';lp.frequency.value=420;o1.type='sawtooth';o2.type='square';eg.gain.value=0;o1.connect(lp);o2.connect(lp);lp.connect(eg);eg.connect(C.destination);
+  ho.type='square';ho.frequency.value=540;hg.gain.value=0;ho.connect(hg);hg.connect(C.destination);o1.start();o2.start();ho.start();
+  return{C,set(rpm,thr,warn,on){const t=C.currentTime;o1.frequency.setTargetAtTime(Math.max(20,rpm/60*2),t,.1);o2.frequency.setTargetAtTime(Math.max(10,rpm/60),t,.1);
+    eg.gain.setTargetAtTime(on&&rpm>200?.03+.06*thr:0,t,.1);hg.gain.setTargetAtTime(on&&warn?.035:0,t,.03)},close(){try{C.close()}catch(e){}}}}catch(e){return null}}
+const simRpm=(S,I)=>S.eng===false?Math.round(S.V*11):Math.round(S.ground&&S.V<1?700+I.thr*1600:700+I.thr*1600+S.V*4);
 function vSim(){
-  navOn('sim');setTop('Simulador de vuelo');const done=P.sim||{};
-  app.innerHTML=`<p class="muted">Pilota una avioneta de escuela con los mismos instrumentos que estudias en el curso. Elige una misión: la app te guía y evalúa cómo lo haces.</p>
+  navOn('sim');setTop('Simulador de vuelo');const done=P.sim||{};let g='';
+  app.innerHTML=`<p class="muted">Pilota una avioneta de escuela con los mismos instrumentos que estudias en el curso. Cada misión empieza con un briefing (qué hacer y cómo) y termina con un resumen de tu vuelo.</p>
+<div class="stats"><div class="stat"><b>${SIMM.filter(m=>m.id!=='libre'&&done[m.id]).length}/${SIMM.length-1}</b><span>misiones superadas</span></div></div>
 <div class="card"><h3 style="margin-top:0">Controles</h3><ul class="small" style="padding-left:1.2em;margin:0">
 <li><b>Mando (círculo de la izquierda):</b> arrastra hacia <b>abajo para subir el morro</b> (tirar) y hacia arriba para bajarlo (empujar). A los lados, alabeas.</li>
-<li><b>Gases (barra de la derecha):</b> arriba más potencia. <b>Flaps:</b> botón 0 / 10 / 20 / 30°.</li>
-<li><b>Teclado:</b> flechas (↓ tirar, ↑ empujar, ← →), + y − para gases, F para flaps y P para pausa.</li>
-<li>El timón se coordina solo. Si te sueltas, el avión mantiene la actitud (como si estuviera compensado).</li></ul></div>`+
-  SIMM.map(m=>`<button class="mod" data-s="${m.id}"><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.d}</span></span>${done[m.id]?'<span class="pill ok">Superada</span>':''}</button>`).join('')+
-  `<p class="small muted">Modelo de vuelo simplificado con fines educativos: no sustituye a las clases con instructor ni a un simulador certificado.</p>`;
+<li><b>Gases (barra de la derecha):</b> arriba, más potencia. <b>Flaps:</b> botón 0 / 10 / 20 / 30°.</li>
+<li><b>Pedales (debajo de la vista):</b> guiñada. En vuelo normal el timón se coordina solo; los pedales sirven para salir de la barrena, rodar en tierra y alinear el morro con viento cruzado.</li>
+<li><b>Teclado:</b> flechas (↓ tirar, ↑ empujar, ← →), Z y X pedales, + y − gases, F flaps, S sonido y P pausa.</li>
+<li>Si te sueltas, el avión mantiene la actitud (como si estuviera compensado).</li></ul></div>`+
+  SIMM.map(m=>{const h=m.g!==g?`<h2>${m.g}</h2>`:'';g=m.g;return h+`<button class="mod" data-s="${m.id}"><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.d}</span></span>${done[m.id]?'<span class="pill ok">Superada</span>':''}</button>`}).join('')+
+  `<div class="card"><h3 style="margin-top:0">Qué simula</h3><ul class="small" style="padding-left:1.2em;margin:0">
+<li>La sustentación depende del <b>ángulo de ataque</b>: por encima de 16° el ala entra en pérdida, sea cual sea la velocidad. Por eso puedes entrar en pérdida en un viraje o al recoger el morro con brusquedad (pérdida secundaria).</li>
+<li>Avisos antes de la pérdida: bocina y vibración. Al entrar en pérdida el morro cae, puede caer un ala y, si sigues tirando, el avión entra en barrena.</li>
+<li>La velocidad de pérdida baja con flaps (48 → 40 kt) y sube en viraje (+19 % con 45° de alabeo).</li>
+<li>Viento, turbulencia, fallo de motor, factor de carga (g) y límites estructurales (VNE 163 kt, +3,8 g).</li></ul></div>
+<p class="small muted">Modelo de vuelo simplificado con fines educativos: no sustituye a las clases con instructor ni a un simulador certificado.</p>`;
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go({v:'simrun',m:b.dataset.s}));
 }
 function vSimRun(){
   navOn('sim');const M=SIMM.find(x=>x.id===V.m)||SIMM[0];setTop(M.t,()=>go({v:'sim'}));
   app.innerHTML=`<div class="simv"><canvas id="cw" aria-label="Vista exterior"></canvas>
-<div class="ovt" id="ovm"></div><div class="ovw" id="ovw" hidden>PÉRDIDA</div>
-<div class="ovb"><button id="bf">Flaps 0°</button><button id="bp">Pausa</button></div>
+<div class="ovt" id="ovm"></div><div class="ovw" id="ovw" hidden></div>
+<div class="ovb"><button id="bf">Flaps 0°</button><button id="bs">Sonido</button><button id="bp">Pausa</button></div>
 <div class="joy" id="joy" aria-label="Mando de vuelo"><i id="knob"></i></div>
 <div class="thr" id="thr" aria-label="Gases"><i id="thk"></i><span id="thv">0 %</span></div></div>
+<div class="ped"><button id="pl" aria-label="Pedal izquierdo">◀ Pedal izq.</button><button id="pr" aria-label="Pedal derecho">Pedal dcho. ▶</button></div>
 <div class="meter" style="margin:8px 0 4px"><i id="mp" style="width:0%"></i></div>
 <div class="simdata" id="sd"></div>
 <canvas id="cp" class="panel" aria-label="Panel de instrumentos"></canvas>
+<canvas id="cm" class="map" aria-label="Mapa"></canvas>
 <div id="res"></div>`;
-  let S=M.init(),Mx={},I={e:0,a:0,thr:S.thr,fl:S.fl},keys={},paused=false,last=performance.now(),run=true,ended=false,raf=0;
-  const cw=$('#cw'),cp=$('#cp'),knob=$('#knob'),joy=$('#joy'),thr=$('#thr'),thk=$('#thk');
-  const setThr=v=>{I.thr=Math.max(0,Math.min(1,v));thk.style.bottom=`calc(${I.thr*100}% - ${I.thr*28}px)`;$('#thv').textContent=Math.round(I.thr*100)+' %'};setThr(I.thr);
+  let S=M.init(),Mx={},I={e:0,a:0,r:0,thr:S.thr,fl:S.fl},keys={},paused=true,last=performance.now(),run=true,ended=false,raf=0,snd=P.simSnd!==0,au=null,ped=0;
+  const st={gmax:1,gmin:1,vmax:S.V,vmin:1e9,hmin:S.h,hmax:S.h,stalls:0,spins:0,t:0};
+  const cw=$('#cw'),cp=$('#cp'),cm=$('#cm'),knob=$('#knob'),joy=$('#joy'),thr=$('#thr'),thk=$('#thk');
+  const setThr=v=>{I.thr=clamp(v,0,1);thk.style.bottom=`calc(${I.thr*100}% - ${I.thr*28}px)`;$('#thv').textContent=Math.round(I.thr*100)+' %'};setThr(I.thr);
   const setFl=f=>{I.fl=f;$('#bf').textContent='Flaps '+f+'°'};setFl(I.fl);
-  $('#bf').onclick=()=>setFl((I.fl+10)%40);$('#bp').onclick=()=>{paused=!paused;$('#bp').textContent=paused?'Seguir':'Pausa'};
+  const setSnd=v=>{snd=v;P.simSnd=v?1:0;save();$('#bs').textContent=v?'Sonido sí':'Sonido no'};setSnd(snd);
+  $('#bf').onclick=()=>setFl((I.fl+10)%40);$('#bp').onclick=()=>{if(ended)return;paused=!paused;$('#bp').textContent=paused?'Seguir':'Pausa'};$('#bs').onclick=()=>setSnd(!snd);
   let jid=null;const jmove=ev=>{const r=joy.getBoundingClientRect(),dx=(ev.clientX-r.left-r.width/2)/(r.width/2),dy=(ev.clientY-r.top-r.height/2)/(r.height/2),m=Math.hypot(dx,dy),k=m>1?1/m:1;I.a=dx*k;I.e=dy*k;knob.style.transform=`translate(${dx*k*r.width/2}px,${dy*k*r.height/2}px)`};
   joy.onpointerdown=ev=>{jid=ev.pointerId;joy.setPointerCapture(jid);jmove(ev)};joy.onpointermove=ev=>{if(ev.pointerId===jid)jmove(ev)};
   joy.onpointerup=joy.onpointercancel=ev=>{if(ev.pointerId!==jid)return;jid=null;I.a=0;I.e=0;knob.style.transform=''};
   let tid=null;const tmove=ev=>{const r=thr.getBoundingClientRect();setThr(1-(ev.clientY-r.top-14)/(r.height-28))};
   thr.onpointerdown=ev=>{tid=ev.pointerId;thr.setPointerCapture(tid);tmove(ev)};thr.onpointermove=ev=>{if(ev.pointerId===tid)tmove(ev)};thr.onpointerup=thr.onpointercancel=()=>{tid=null};
-  const kd=ev=>{if(V.v!=='simrun')return;const k=ev.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(k))ev.preventDefault();keys[k]=true;
-    if(k==='+'||k==='=')setThr(I.thr+.1);if(k==='-')setThr(I.thr-.1);if(k==='f'||k==='F')setFl((I.fl+10)%40);if(k==='p'||k==='P')$('#bp').click()};
-  const ku=ev=>{keys[ev.key]=false};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
-  const finishSim=res=>{ended=true;if(res.st==='ok'){P.sim=P.sim||{};P.sim[M.id]=1;save()}
-    $('#res').innerHTML=`<div class="dlg"><div class="card" role="dialog" aria-modal="true"><span class="pill ${res.st==='ok'?'ok':'bad'}">${res.st==='ok'?'Misión superada':'Misión no superada'}</span><h2 style="margin-top:8px">${M.t}</h2><p>${res.msg}</p><button class="btn" id="rr">Repetir</button><button class="btn alt" id="ro">Elegir otra misión</button></div></div>`;
+  [['#pl',-1],['#pr',1]].forEach(([id,v])=>{const b=$(id);b.onpointerdown=ev=>{b.setPointerCapture(ev.pointerId);ped=v;b.classList.add('on')};b.onpointerup=b.onpointercancel=()=>{ped=0;b.classList.remove('on')};b.oncontextmenu=e=>e.preventDefault()});
+  const kd=ev=>{if(V.v!=='simrun')return;const k=ev.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(k))ev.preventDefault();keys[k.length===1?k.toLowerCase():k]=true;
+    if(k==='+'||k==='=')setThr(I.thr+.1);if(k==='-')setThr(I.thr-.1);if(k==='f'||k==='F')setFl((I.fl+10)%40);if(k==='p'||k==='P')$('#bp').click();if(k==='s'||k==='S')setSnd(!snd)};
+  const ku=ev=>{const k=ev.key;keys[k.length===1?k.toLowerCase():k]=false};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+  const dlg=(html)=>{$('#res').innerHTML=`<div class="dlg"><div class="card" role="dialog" aria-modal="true">${html}</div></div>`};
+  dlg(`<span class="pill">Briefing</span><h2 style="margin-top:8px">${M.t}</h2><p class="muted">${M.d}</p><ol class="small" style="padding-left:1.2em">${M.b.map(x=>`<li style="margin-bottom:4px">${x}</li>`).join('')}</ol><button class="btn" id="go">Empezar</button><button class="btn alt" id="bk">Volver a las misiones</button>`);
+  $('#go').onclick=()=>{$('#res').innerHTML='';paused=false;$('#bp').textContent='Pausa';last=performance.now();if(!au)au=simAudio()};$('#bk').onclick=()=>go({v:'sim'});
+  const finishSim=res=>{ended=true;if(au)au.set(0,0,false,false);if(res.st==='ok'){P.sim=P.sim||{};P.sim[M.id]=1;save()}
+    const mm=Math.floor(st.t/60)+':'+String(Math.floor(st.t%60)).padStart(2,'0');
+    dlg(`<span class="pill ${res.st==='ok'?'ok':'bad'}">${res.st==='ok'?'Misión superada':'Misión no superada'}</span><h2 style="margin-top:8px">${M.t}</h2><p>${res.msg}</p>
+<h3>Resumen del vuelo</h3><div class="simdata">${[['Tiempo',mm],['Velocidad',Math.round(st.vmin>1e8?0:st.vmin)+'–'+Math.round(st.vmax)+' kt'],['Altitud',Math.round(st.hmin)+'–'+Math.round(st.hmax)+' ft'],['Carga',nf(st.gmin)+' a '+nf(st.gmax)+' g'],['Pérdidas',st.stalls],['Barrenas',st.spins]].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('')}</div>
+<button class="btn" id="rr">Repetir</button><button class="btn alt" id="ro">Elegir otra misión</button>`);
     $('#rr').onclick=()=>go({v:'simrun',m:M.id});$('#ro').onclick=()=>go({v:'sim'})};
+  const ovw=$('#ovw'),setW=(t,c)=>{if(!t){ovw.hidden=true;return}ovw.hidden=false;ovw.textContent=t;ovw.className='ovw'+(c?' '+c:'')};
   const loop=now=>{if(!run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
-    if(!paused&&!ended){const kb={e:(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0),a:(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)};const In={e:jid!=null?I.e:kb.e,a:jid!=null?I.a:kb.a,thr:I.thr,fl:I.fl};
+    if(!paused&&!ended){const kb={e:(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0),a:(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),r:(keys.x?1:0)-(keys.z?1:0)};
+      const In={e:jid!=null?I.e:kb.e,a:jid!=null?I.a:kb.a,r:ped||kb.r,thr:I.thr,fl:I.fl};const wasSt=S.stalled,wasSp=S.spin;
       for(let i=0;i<4;i++)simStep(S,dt/4,In);
-      if(S.crash)finishSim({st:'fail',msg:S.crash});else{const r=M.check(S,dt,Mx);$('#ovm').textContent=r.msg;$('#mp').style.width=Math.max(0,Math.min(100,(r.p||0)*100))+'%';if(r.st!=='run')finishSim(r)}}
-    $('#ovw').hidden=!S.stalled;
-    if(!S.stalled&&!S.ground&&S.V>163){$('#ovw').hidden=false;$('#ovw').textContent='VNE SUPERADA'}else $('#ovw').textContent='PÉRDIDA';
-    simDrawWorld(cw,S);simDrawPanel(cp,S);
-    $('#sd').innerHTML=[['Potencia',Math.round(I.thr*100)+' %'],['RPM',Math.round(S.ground&&S.V<1?700+I.thr*1600:700+I.thr*1600+S.V*4)],['Flaps',S.fl+'°'],['GS',Math.round(S.V*Math.cos(S.gam*D2R))+' kt'],['Al umbral',nf(Math.hypot(S.x,S.y)/1852)+' NM']].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('');
+      st.t+=dt;if(!S.ground){st.gmax=Math.max(st.gmax,S.nz);st.gmin=Math.min(st.gmin,S.nz);st.vmin=Math.min(st.vmin,S.V)}st.vmax=Math.max(st.vmax,S.V);st.hmin=Math.min(st.hmin,S.h);st.hmax=Math.max(st.hmax,S.h);
+      if(S.stalled&&!wasSt&&!S.spin)st.stalls++;if(S.spin&&!wasSp)st.spins++;
+      if(S.crash)finishSim({st:'fail',msg:S.crash});else{const r=M.check(S,dt,Mx);$('#ovm').textContent=r.msg;$('#mp').style.width=clamp((r.p||0)*100,0,100)+'%';if(r.st!=='run')finishSim(r)}
+      if(au&&!ended)au.set(simRpm(S,I),S.eng===false?0:I.thr,S.warn&&!S.ground,snd)}
+    if(S.spin)setW('BARRENA');else if(S.stalled)setW('PÉRDIDA');else if(S.eng===false&&!S.ground&&Mx.fail&&S.t<12)setW('FALLO DE MOTOR');else if(!S.ground&&S.V>VNE)setW('VNE SUPERADA');else if(S.nz>3.8)setW('CARGA '+nf(S.nz)+' g');else if(S.warn&&!S.ground)setW('AVISO DE PÉRDIDA','am');else setW('');
+    simDrawWorld(cw,S);simDrawPanel(cp,S);simDrawMap(cm,S);
+    $('#sd').innerHTML=[['Potencia',S.eng===false?'—':Math.round(I.thr*100)+' %'],['RPM',simRpm(S,I)],['Flaps',S.fl+'°'],['Carga',nf(S.nz)+' g'],['Ángulo de ataque',Math.round(S.al)+'°'],['GS',Math.round(S.ground?(S.gsk??S.V):S.V*Math.cos(S.gam*D2R))+' kt'],['A la pista',nf(Math.hypot(S.x,S.y)/1852)+' NM']].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('');
     raf=requestAnimationFrame(loop)};
   raf=requestAnimationFrame(loop);
-  SIM={stop:()=>{run=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku)}};
+  SIM={stop:()=>{run=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);if(au)au.close()}};
 }
 /* ============ VISTAS ============ */
 const mst=id=>(P.mstat||{})[id]||{n:0,ok:0};
