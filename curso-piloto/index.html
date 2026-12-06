@@ -208,7 +208,7 @@ const MODS=[
 <li><b>Psicotécnicos:</b> razonamiento lógico y series, memoria, orientación espacial, atención, coordinación y multitarea. Las escuelas usan baterías conocidas como las de DLR, COMPASS o cut-e/Aon, entre otras.</li>
 <li><b>Inglés</b> (escrito y oral), <b>entrevista personal</b> y a veces dinámica de grupo o prueba en simulador.</li></ul>
 <div class="tip"><b>Qué buscan</b>No buscan genios de las matemáticas, sino a alguien <b>rápido y fiable</b> con números sencillos: cuánto combustible queda, a qué hora llego, cuándo empiezo a descender. Es lo que se hace en cabina sin calculadora.</div>
-<h3>Cómo prepararte</h3><ol><li>Aprende los trucos de cálculo mental de la siguiente lección.</li><li>Practica <b>a diario 10 minutos</b> con el modo <b>Cálculo mental</b> de la app: genera problemas nuevos cada vez.</li>
+<h3>Cómo prepararte</h3><ol><li>Aprende los trucos de cálculo mental de la siguiente lección.</li><li>Practica <b>a diario 10 minutos</b> con el modo <b>Cálculo mental</b> de la app: genera problemas nuevos cada vez.</li><li>Cuando domines el tema, haz el simulacro completo en <b>Tests → Prueba de acceso</b>: cuatro secciones cronometradas, como en una selección real.</li>
 <li>Haz el test del tema hasta superar el 90 %.</li><li>Primero apunta a acertar, y después a ir más rápido. En muchas pruebas los errores restan.</li><li>Si la escuela publica qué baterías usa, busca simuladores de práctica de esas pruebas.</li></ol>`},
 {t:'Trucos de cálculo mental',h:`<h3>Multiplicar</h3><ul>
 <li><b>× 5</b> = × 10 y dividir entre 2. 48 × 5 = 480 ÷ 2 = <b>240</b>.</li>
@@ -728,7 +728,7 @@ const modPct=m=>{const r=modRead(m)/m.les.length,b=(P.best[m.id]||0)>=75?1:0;ret
 const coursePct=()=>Math.round(MODS.reduce((a,m)=>a+modPct(m),0)/MODS.length);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const GEN=[];
-const findQ=k=>{const[mid,qi]=k.split('|');if(mid==='gen')return GEN[+qi]?{m:{t:'Cálculo mental'},q:GEN[+qi],k}:null;const m=MODS.find(x=>x.id===mid);return m&&m.q[+qi]?{m,q:m.q[+qi],k}:null};
+const findQ=k=>{const[mid,qi]=k.split('|');if(mid==='gen')return GEN[+qi]?{m:{t:GEN[+qi].mt||'Cálculo mental'},q:GEN[+qi],k}:null;const m=MODS.find(x=>x.id===mid)||EXTRA[mid];return m&&m.q[+qi]?{m,q:m.q[+qi],k}:null};
 
 function setTop(title,back){
   $('#topRow').innerHTML=(back?'<button class="back" id="bk" aria-label="Volver">‹</button>':'')+`<div class="brand">${title}</div>`;
@@ -767,16 +767,74 @@ const GT=[
 ()=>{const w=pick([10,12,16,20,24,30]),ang=pick([30,60,90]),k={30:.5,60:.87,90:1}[ang],x=Math.round(w*k);return{q:`Viento de ${w} kt a ${ang}° de la pista. Componente cruzada aproximada:`,a:x,u:' kt',d:[w-x||2,Math.round(w/2)-x||3,-2,4],e:`${w} × sen ${ang}° (${nf(k)}).`}},
 ()=>{const c=pick([-10,0,5,10,15,20,25,30,35]);return{q:`${c} °C en grados Fahrenheit son:`,a:c*9/5+32,u:' °F',d:[-10,10,(c*2+30)-(c*9/5+32),4],e:`${c} × 1,8 + 32.`}},
 ];
-function genQ(){
-  for(let tries=0;tries<20;tries++){
-    const g=pick(GT)(),f=g.f||(n=>nf(n)+(g.u||''));
+function genQ(){return genFrom(GT,'Cálculo mental')}
+/* ============ BANCOS DE LA PRUEBA DE ACCESO ============ */
+const EXTRA={
+raz:{id:'raz',t:'Razonamiento y orientación',q:[
+{q:"Continúa la serie: 5, 10, 20, 40, …",o:["80","60","50","45"],a:0,e:"Cada término se multiplica por 2."},
+{q:"Continúa la serie: 1, 4, 9, 16, 25, …",o:["36","30","34","49"],a:0,e:"Son los cuadrados: 1², 2², 3²… 6² = 36."},
+{q:"Continúa la serie: 2, 3, 5, 8, 12, …",o:["17","16","18","20"],a:0,e:"Se suma 1, 2, 3, 4 y luego 5."},
+{q:"Continúa la serie: 100, 95, 85, 70, …",o:["50","55","60","45"],a:0,e:"Se resta 5, 10, 15 y luego 20."},
+{q:"Continúa la serie: 1, 2, 6, 24, …",o:["120","48","96","72"],a:0,e:"Se multiplica por 2, 3, 4 y luego 5."},
+{q:"Continúa la serie: 2, 5, 4, 7, 6, …",o:["9","8","5","10"],a:0,e:"Alterna +3 y −1."},
+{q:"Continúa la serie de letras: A, C, E, G, …",o:["I","H","J","K"],a:0,e:"Se salta una letra cada vez."},
+{q:"Piloto es a avión como capitán es a:",o:["Barco","Aeropuerto","Tripulación","Uniforme"],a:0,e:"Relación de quien manda el vehículo."},
+{q:"Altímetro es a altitud como anemómetro es a:",o:["Velocidad","Viento","Rumbo","Presión"],a:0,e:"Instrumento y lo que mide."},
+{q:"Todos los pilotos tienen licencia. Juan no tiene licencia. Por tanto:",o:["Juan no es piloto","Juan es piloto","Juan puede ser piloto","No se puede saber"],a:0,e:"Si fuera piloto, tendría licencia."},
+{q:"Algunos A son B y todos los B son C. Entonces, con seguridad:",o:["Algunos A son C","Todos los A son C","Ningún A es C","Todos los C son A"],a:0,e:"Los A que son B también son C."},
+{q:"Vuelas rumbo norte, viras 90° a la derecha y después 180°. Tu rumbo final es:",o:["Oeste (270°)","Este (090°)","Sur (180°)","Norte (360°)"],a:0,e:"Norte → este (090°) → +180° = 270°."},
+{q:"El rumbo recíproco (opuesto) de 045° es:",o:["225°","315°","135°","180°"],a:0,e:"Suma o resta 180°."},
+{q:"Estás al norte de una radioayuda y vuelas directo hacia ella. Tu rumbo es aproximadamente:",o:["180° (sur)","360° (norte)","090° (este)","270° (oeste)"],a:0,e:"Para ir hacia algo que está al sur, vuelas al sur."},
+{q:"Vuelas rumbo 270° y ves un tráfico a tus 3 en punto (a tu derecha). El tráfico está al … de ti:",o:["Norte","Sur","Este","Oeste"],a:0,e:"Mirando al oeste, tu derecha es el norte."},
+{q:"El control te informa de tráfico «a las 10 en punto». Está:",o:["Delante y a la izquierda","Detrás y a la derecha","Justo delante","A la derecha"],a:0,e:"Las 12 es el morro; las 10 está a la izquierda, por delante."},
+{q:"Si 5 máquinas fabrican 5 piezas en 5 minutos, ¿cuánto tardan 100 máquinas en fabricar 100 piezas?",o:["5 minutos","100 minutos","20 minutos","1 minuto"],a:0,e:"Cada máquina hace una pieza en 5 minutos."},
+{q:"Ana tiene el doble de edad que Luis. Dentro de 10 años sumarán 50. ¿Qué edad tiene Ana hoy?",o:["20","30","10","25"],a:0,e:"Hoy suman 30: Luis 10 y Ana 20."},
+{q:"¿Cuál no pertenece al grupo?",o:["Anticiclón","Cumulonimbo","Cirro","Estrato"],a:0,e:"Los otros tres son tipos de nubes."},
+{q:"Una flecha apunta al norte. La giras 270° en sentido horario. Ahora apunta al:",o:["Oeste","Este","Sur","Norte"],a:0,e:"90° este, 180° sur, 270° oeste."},
+{q:"Si hoy es miércoles, dentro de 10 días será:",o:["Sábado","Viernes","Domingo","Jueves"],a:0,e:"10 días = 1 semana + 3 días: miércoles + 3 = sábado."},
+{q:"Si AVION se codifica como BWJPO (cada letra +1), PISTA se codifica como:",o:["QJTUB","QJSUB","OHRSZ","QITUB"],a:0,e:"P→Q, I→J, S→T, T→U, A→B."}
+]},
+eng:{id:'eng',t:'Inglés',q:[
+{q:"«Cleared for take-off» significa:",o:["Autorizado a despegar","Despegue cancelado","Espere para despegar","Pista libre de tráfico"],a:0,e:"Autorización para despegar."},
+{q:"«Hold short of runway 27» significa:",o:["Espere fuera de la pista 27, sin entrar","Entre en la pista 27","Aterrice corto en la 27","Ruede por la pista 27"],a:0,e:"Hay que detenerse antes del punto de espera."},
+{q:"«Line up and wait» significa:",o:["Entre en la pista y espere","Haga cola en el rodaje","Alinéese con la final","Espere en la plataforma"],a:0,e:"Entras en la pista y esperas la autorización para despegar."},
+{q:"«Go around» significa:",o:["Frustre la aproximación y vuelva a subir","Haga un viraje de 360°","Ruede alrededor de la plataforma","Rodee la tormenta"],a:0,e:"Motor y al aire."},
+{q:"«Say again» significa:",o:["Repita","Dígalo más alto","Hable más despacio","Confirme"],a:0,e:"Se pide que repitan lo dicho."},
+{q:"«Unable» en una comunicación significa:",o:["No puedo cumplir esa instrucción","No le oigo","Estoy listo","Afirmativo"],a:0,e:"Se usa cuando no puedes cumplir lo que te piden."},
+{q:"«Squawk 7000» significa:",o:["Seleccione 7000 en el transpondedor","Suba a 7.000 ft","Llame en 7 minutos","Frecuencia 70,00"],a:0,e:"Squawk = código del transpondedor."},
+{q:"«Report final» significa:",o:["Notifique cuando esté en final","Envíe su informe final","Es su última comunicación","Aterrizaje autorizado"],a:0,e:"Report = notifique."},
+{q:"«Wingspan» se traduce como:",o:["Envergadura","Ala","Flap","Cola"],a:0,e:"Distancia entre las puntas de las alas."},
+{q:"«Throttle» es:",o:["El mando de gases","El timón","El freno","La mezcla"],a:0,e:"Controla la potencia del motor."},
+{q:"Lo contrario de «departure» es:",o:["Arrival","Delay","Boarding","Take-off"],a:0,e:"Salida ↔ llegada."},
+{q:"Completa: «We ___ to Madrid yesterday.»",o:["flew","fly","have flown","flying"],a:0,e:"Yesterday pide pasado simple: fly → flew."},
+{q:"Completa: «I have been a student pilot ___ two years.»",o:["for","since","during","from"],a:0,e:"For + periodo de tiempo; since + momento concreto."},
+{q:"Completa: «How long ___ you been waiting?»",o:["have","are","did","do"],a:0,e:"Presente perfecto continuo: have been + -ing."},
+{q:"Completa: «If the weather ___ better, we would fly.»",o:["were","is","will be","has been"],a:0,e:"Condicional de segundo tipo: if + pasado (were)."},
+{q:"Completa: «The flight was delayed ___ fog.»",o:["due to","because","so","although"],a:0,e:"Due to + sustantivo. Because necesita una oración (because there was fog)."},
+{q:"¿Qué frase es correcta?",o:["There are fewer passengers today.","There are less passengers today.","There is fewer passengers today.","There are few passenger today."],a:0,e:"Fewer con sustantivos contables en plural."},
+{q:"«Runway 27 is closed for maintenance until 1600 UTC.» ¿Cuándo vuelve a abrir la pista?",o:["A las 16:00 UTC","A las 16:00 hora local","Mañana","Está abierta"],a:0,e:"Until = hasta."},
+{q:"«Expect runway 09» significa:",o:["Prevea la pista 09","Espere en la pista 09","Aterrice en la 09","La 09 está cerrada"],a:0,e:"Expect = prevea; es información, no una autorización."},
+{q:"«Overhead the field» significa:",o:["Sobre el aeródromo","Fuera del aeródromo","En la plataforma","Al final de la pista"],a:0,e:"Overhead = en la vertical de."}
+]}};
+/* generador de razonamiento: series y rumbos */
+const h3=n=>String(((n%360)+360)%360||360).padStart(3,'0')+'°';
+const RT=[
+()=>{const a=rnd(2,30),d=pick([3,4,6,7,8,9,11,12,15]);const s=[0,1,2,3,4].map(i=>a+i*d);return{q:`Continúa la serie: ${s.join(', ')}, …`,a:a+5*d,d:[d,-d,1,2],e:`Se suma ${d} cada vez.`}},
+()=>{const a=rnd(1,5),r=pick([2,3]);const s=[0,1,2,3].map(i=>a*r**i);return{q:`Continúa la serie: ${s.join(', ')}, …`,a:a*r**4,d:[-a*r**3,a*r**3,r,-r],e:`Se multiplica por ${r} cada vez.`}},
+()=>{const a=rnd(5,20),x=rnd(3,9),y=rnd(1,x-1),s=[a,a+x,a+x-y,a+2*x-y,a+2*x-2*y];return{q:`Continúa la serie: ${s.join(', ')}, …`,a:a+3*x-2*y,d:[-x,-y-x,y,1],e:`Alterna +${x} y −${y}.`}},
+()=>{const h=rnd(0,35)*10,t=pick([30,45,60,90,120,135,150,180,210,270]),r=Math.random()<.5;return{q:`Vuelas rumbo ${h3(h)} y viras ${t}° a la ${r?'derecha':'izquierda'}. Nuevo rumbo:`,a:h+(r?t:-t),f:h3,d:[(r?-2:2)*t,10,-10,180],e:`${r?'Derecha suma':'Izquierda resta'}: ${h3(h)} ${r?'+':'−'} ${t}°. Si pasas de 360 resta 360.`}},
+()=>{const h=rnd(1,35)*10;return{q:`El rumbo recíproco (opuesto) de ${h3(h)} es:`,a:h+180,f:h3,d:[90,-90,10,-180+20],e:'Suma o resta 180°.'}},
+];
+function genFrom(T,mt){
+  for(let tries=0;tries<30;tries++){
+    const g=pick(T)(),f=g.f||(n=>nf(n)+(g.u||''));
     if(g.a<0&&!g.f&&!/°C/.test(g.q))continue;
-    const set=new Set([g.a]);let out=[g.a];
-    for(const d of g.d.concat(g.x!=null?[g.x-g.a]:[],[3,-3,5,-5,7,20,-20])){const v=g.a+d;if(out.length>=4)break;if(!set.has(v)&&(v>=0||/°C/.test(g.q))&&f(v)!==f(g.a)){set.add(v);out.push(v)}}
+    const set=new Set([f(g.a)]),out=[g.a];
+    for(const d of g.d.concat(g.x!=null?[g.x-g.a]:[],[3,-3,5,-5,7,20,-20,30])){if(out.length>=4)break;const v=g.a+d;if((v>=0||g.f||/°C/.test(g.q))&&!set.has(f(v))){set.add(f(v));out.push(v)}}
     if(out.length<4)continue;
-    return{q:g.q,o:out.map(f),a:0,e:g.e};
+    return{q:g.q,o:out.map(f),a:0,e:g.e,mt};
   }
-  return{q:'2 + 2 =',o:['4','3','5','6'],a:0,e:'Suma básica.'};
+  return{q:'2 + 2 =',o:['4','3','5','6'],a:0,e:'Suma básica.',mt};
 }
 
 /* ============ VISTAS ============ */
@@ -791,11 +849,13 @@ function vHome(){
 <div class="stats"><div class="stat"><b>${rl}/${totalLes}</b><span>lecciones leídas</span></div><div class="stat"><b>${passed}/${MODS.length}</b><span>tests aprobados</span></div><div class="stat"><b>${wr}</b><span>preguntas por repasar</span></div></div>
 <div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">Tema ${MODS.indexOf(next)} · ${next.t}</p>
 <button class="btn" id="cont">${ni>=0?'Continuar lección':'Hacer el test del tema'}</button></div>
+<button class="btn alt" id="acc">Prueba de acceso (simulacro)</button>
 <button class="btn alt" id="exam">Examen simulado</button>
 <button class="btn alt" id="rev" ${wr?'':'disabled'}>Repasar falladas (${wr})</button>
 ${P.exams.length?`<div class="card"><h3 style="margin-top:0">Últimos exámenes</h3>${P.exams.slice(-5).reverse().map(x=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${x.d} · ${x.n} preguntas</span><span class="pill ${x.p>=75?'ok':'bad'}">${x.p} %</span></div>`).join('')}</div>`:''}`;
   $('#cont').onclick=()=>ni>=0?go({v:'les',m:next.id,i:ni}):startQuiz('mod',next.id);
   $('#exam').onclick=()=>go({v:'tests'});
+  $('#acc').onclick=()=>startQuiz('acc');
   $('#rev').onclick=()=>startQuiz('wrong');
 }
 function vTemario(){
@@ -814,8 +874,8 @@ function vMod(){
 <div class="meter" style="margin-bottom:16px"><i style="width:${modPct(m)}%"></i></div>`+
   m.les.map((l,j)=>`<button class="mod" data-l="${j}"><span class="num ${P.read[lid(m,j)]?'done':''}">${P.read[lid(m,j)]?'✓':j+1}</span><span style="flex:1"><span class="t">${l.t}</span></span><span aria-hidden="true" class="muted">›</span></button>`).join('')+
   `<div class="card"><h3 style="margin-top:0">Test del tema</h3><p class="muted small" style="margin:0">${m.q.length} preguntas · aprobado con 75 %${b!=null?` · tu mejor nota: <b>${b} %</b>`:''}</p>
-<button class="btn" id="qz">${b!=null?'Repetir test':'Empezar test'}</button></div>${m.id==='mat'?'<div class="card"><h3 style="margin-top:0">Cálculo mental</h3><p class="muted small" style="margin:0">20 problemas nuevos cada vez, 10 minutos.</p><button class="btn alt" id="mm">Practicar cálculo mental</button></div>':''}`;
-  if(m.id==='mat')$('#mm').onclick=()=>startQuiz('mental');
+<button class="btn" id="qz">${b!=null?'Repetir test':'Empezar test'}</button></div>${m.id==='mat'?'<div class="card"><h3 style="margin-top:0">Cálculo mental</h3><p class="muted small" style="margin:0">20 problemas nuevos cada vez, 10 minutos.</p><button class="btn alt" id="mm">Practicar cálculo mental</button><button class="btn mag" id="acc">Hacer la prueba de acceso</button></div>':''}`;
+  if(m.id==='mat'){$('#mm').onclick=()=>startQuiz('mental');$('#acc').onclick=()=>startQuiz('acc')}
   app.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>go({v:'les',m:m.id,i:+x.dataset.l}));
   $('#qz').onclick=()=>startQuiz('mod',m.id);
 }
@@ -833,7 +893,13 @@ let exN=20,exMods='all',exTimed=true;
 function vTests(){
   navOn('tests');setTop('Tests y exámenes');
   const wr=Object.keys(P.wrong).filter(findQ).length;
-  app.innerHTML=`<div class="card"><h2>Examen simulado</h2><p class="muted small">Preguntas al azar de todo el temario, como en el examen teórico: aprobado con 75 %. Con tiempo, 1 minuto y medio por pregunta.</p>
+  const la=(P.acc||[]).slice(-1)[0];
+  app.innerHTML=`<div class="card"><h2>Prueba de acceso</h2><p class="muted small">Simulacro de selección para escuelas de piloto profesional y programas de cadetes: 4 secciones cronometradas, unos 33 minutos y sin calculadora.</p>
+<ul class="small" style="padding-left:1.2em;margin:6px 0"><li>Cálculo mental: 15 preguntas, 7 min</li><li>Matemáticas y física: 10 preguntas, 10 min</li><li>Razonamiento y orientación: 12 preguntas, 8 min</li><li>Inglés: 12 preguntas, 8 min</li></ul>
+${la?`<p class="small">Último intento: <span class="pill ${la.ok?'ok':'bad'}">${la.p} % · ${la.ok?'superado':'no superado'}</span></p>`:''}
+<button class="btn mag" id="acc">Empezar prueba de acceso</button>
+<div class="seg"><button id="praz">Practicar razonamiento</button><button id="peng">Practicar inglés</button></div></div>
+<div class="card"><h2>Examen simulado</h2><p class="muted small">Preguntas al azar de todo el temario, como en el examen teórico: aprobado con 75 %. Con tiempo, 1 minuto y medio por pregunta.</p>
 <b>Número de preguntas</b><div class="seg" id="sn">${[10,20,40].map(n=>`<button data-n="${n}" class="${n===exN?'on':''}">${n}</button>`).join('')}</div>
 <b>Contenido</b><div class="seg" id="sm"><button data-x="all" class="${exMods==='all'?'on':''}">Todo</button><button data-x="read" class="${exMods==='read'?'on':''}">Solo temas leídos</button></div>
 <b>Tiempo</b><div class="seg" id="st"><button data-t="1" class="${exTimed?'on':''}">Con reloj</button><button data-t="0" class="${!exTimed?'on':''}">Sin reloj</button></div>
@@ -847,29 +913,46 @@ function vTests(){
   $('#go').onclick=()=>startQuiz('exam');
   $('#rv').onclick=()=>startQuiz('wrong');
   $('#mm').onclick=()=>startQuiz('mental');
+  $('#acc').onclick=()=>startQuiz('acc');$('#praz').onclick=()=>startQuiz('mod','raz');$('#peng').onclick=()=>startQuiz('mod','eng');
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>startQuiz('mod',b.dataset.q));
 }
 
 /* ============ MOTOR DE TESTS ============ */
 function startQuiz(mode,mid){
   let keys=[],title='';
-  if(mode==='mod'){const m=MODS.find(x=>x.id===mid);keys=shuffle(m.q.map((_,i)=>m.id+'|'+i));title='Test: '+m.t}
+  if(mode==='mod'){const m=MODS.find(x=>x.id===mid)||EXTRA[mid];keys=shuffle(m.q.map((_,i)=>m.id+'|'+i));title='Test: '+m.t}
   else if(mode==='wrong'){keys=shuffle(Object.keys(P.wrong).filter(findQ));title='Repaso de falladas'}
+  else if(mode==='acc'){GEN.length=0;const g=(T,mt,n)=>{const r=[];for(let i=0;i<n;i++){GEN.push(genFrom(T,mt));r.push('gen|'+(GEN.length-1))}return r};
+    const mat=MODS.find(x=>x.id==='mat');
+    const parts=[['Cálculo mental','Sin calculadora: operaciones, porcentajes, tiempo, combustible y viento.',g(GT,'Cálculo mental',15),7],
+      ['Matemáticas y física','Problemas de nivel bachillerato aplicados al vuelo.',shuffle(mat.q.map((_,i)=>'mat|'+i)).slice(0,10),10],
+      ['Razonamiento y orientación','Series, lógica, analogías y rumbos.',shuffle(shuffle(EXTRA.raz.q.map((_,i)=>'raz|'+i)).slice(0,8).concat(g(RT,'Razonamiento y orientación',4))),8],
+      ['Inglés','Gramática, vocabulario y fraseología aeronáutica.',shuffle(EXTRA.eng.q.map((_,i)=>'eng|'+i)).slice(0,12),8]];
+    let from=0;Q={secs:parts.map(([t,d,ks,min])=>{const s={t,d,from,to:from+ks.length,ms:min*60000,min};from+=ks.length;return s})};keys=parts.flatMap(x=>x[2]);title='Prueba de acceso'}
   else if(mode==='mental'){GEN.length=0;for(let i=0;i<20;i++)GEN.push(genQ());keys=GEN.map((_,i)=>'gen|'+i);title='Cálculo mental'}
   else{let pool=MODS;if(exMods==='read'){pool=MODS.filter(m=>modRead(m)>0);if(!pool.length)pool=MODS}
     keys=shuffle(pool.flatMap(m=>m.q.map((_,i)=>m.id+'|'+i))).slice(0,exN);title='Examen simulado'}
   if(!keys.length)return;
-  Q={mode,mid,title,keys,i:0,ans:[],ord:keys.map(k=>shuffle([0,1,2,3].slice(0,findQ(k).q.o.length))),chosen:null,
-     end:mode==='mental'?Date.now()+600000:mode==='exam'&&exTimed?Date.now()+keys.length*90000:0};
+  const secs=mode==='acc'?Q.secs:null;
+  Q={secs,mode,mid,title,keys,i:0,ans:[],ord:keys.map(k=>shuffle([0,1,2,3].slice(0,findQ(k).q.o.length))),chosen:null,
+     end:mode==='acc'?0:mode==='mental'?Date.now()+600000:mode==='exam'&&exTimed?Date.now()+keys.length*90000:0};
   go({v:'quiz'});
 }
 function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const secOf=i=>Q.secs.findIndex(s=>i>=s.from&&i<s.to);
 function vQuiz(){
   navOn('tests');
-  const k=Q.keys[Q.i],{m,q}=findQ(k),ord=Q.ord[Q.i],done=Q.chosen!=null,exam=Q.mode==='exam';
+  if(Q.secs){const si=secOf(Q.i),s=Q.secs[si];if(!s.started){if(timer){clearInterval(timer);timer=null}Q.end=0;
+    setTop(Q.title,()=>askLeave());
+    app.innerHTML=`<div class="qhead"><span>Sección ${si+1} de ${Q.secs.length}</span></div><div class="meter"><i style="width:${Math.round(si/Q.secs.length*100)}%"></i></div>
+<div class="card" style="margin-top:14px"><h1>${s.t}</h1><p class="muted">${s.d}</p><p><b>${s.to-s.from} preguntas · ${s.min} minutos</b></p>
+<p class="small muted">Cuando se acabe el tiempo pasarás a la siguiente sección y las preguntas sin responder contarán como fallo. No verás si aciertas hasta el final.</p>
+<button class="btn mag" id="ss">Empezar sección</button></div>`;
+    $('#ss').onclick=()=>{s.started=1;Q.end=Date.now()+s.ms;vQuiz()};return}}
+  const k=Q.keys[Q.i],{m,q}=findQ(k),ord=Q.ord[Q.i],done=Q.chosen!=null,exam=Q.mode==='exam'||Q.mode==='acc';
   setTop(Q.title,()=>askLeave());
   const pct=Math.round(Q.i/Q.keys.length*100);
-  app.innerHTML=`<div class="qhead"><span>Pregunta ${Q.i+1} de ${Q.keys.length}</span>${Q.end?`<span class="pill" id="tm">${fmt(Q.end-Date.now())}</span>`:''}</div>
+  app.innerHTML=`<div class="qhead"><span>${Q.secs?(()=>{const s=Q.secs[secOf(Q.i)];return `${s.t} · ${Q.i-s.from+1} de ${s.to-s.from}`})():`Pregunta ${Q.i+1} de ${Q.keys.length}`}</span>${Q.end?`<span class="pill" id="tm">${fmt(Q.end-Date.now())}</span>`:''}</div>
 <div class="meter"><i style="width:${pct}%"></i></div><p class="small muted" style="margin:12px 0 0">${m.t}</p><div class="q">${q.q}</div>
 <div id="opts">${ord.map((oi,j)=>{let c='';if(done&&!exam){if(oi===q.a)c=Q.chosen===oi?'sel-ok':'right';else if(Q.chosen===oi)c='sel-bad'}else if(done&&exam&&Q.chosen===oi)c='pick';
 return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><b>${'ABCD'[j]}.</b> ${q.o[oi]}</button>`}).join('')}</div>
@@ -879,7 +962,7 @@ ${done?`<button class="btn" id="nq">${Q.i===Q.keys.length-1?'Ver resultado':'Sig
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{Q.chosen=+b.dataset.o;Q.ans[Q.i]=Q.chosen;
     if(!k.startsWith('gen|')){if(Q.chosen===q.a){if(P.wrong[k])delete P.wrong[k]}else P.wrong[k]=1;save()}vQuiz()});
   if(done)$('#nq').onclick=()=>{if(Q.i===Q.keys.length-1)finish();else{Q.i++;Q.chosen=null;vQuiz();window.scrollTo(0,0)}};
-  if(Q.end&&!timer)timer=setInterval(()=>{const t=$('#tm'),r=Q.end-Date.now();if(t)t.textContent=fmt(r);if(r<=0)finish()},500);
+  if(Q.end&&!timer)timer=setInterval(()=>{const t=$('#tm'),r=Q.end-Date.now();if(t)t.textContent=fmt(r);if(r<=0){if(Q.secs){clearInterval(timer);timer=null;const si=secOf(Q.i);if(si<Q.secs.length-1){Q.i=Q.secs[si+1].from;Q.chosen=null;vQuiz();window.scrollTo(0,0)}else finish()}else finish()}},500);
 }
 function askLeave(){
   const d=document.createElement('div');d.className='dlg';
@@ -893,15 +976,18 @@ function finish(){
   const n=Q.keys.length,ok=Q.keys.filter((k,i)=>Q.ans[i]===findQ(k).q.a).length,p=Math.round(ok/n*100);
   Q.keys.forEach((k,i)=>{if(Q.ans[i]==null&&!k.startsWith('gen|'))P.wrong[k]=1});
   if(Q.mode==='mod')P.best[Q.mid]=Math.max(P.best[Q.mid]||0,p);
+  if(Q.mode==='acc'){Q.secRes=Q.secs.map(s=>{let c=0;for(let i=s.from;i<s.to;i++)if(Q.ans[i]===findQ(Q.keys[i]).q.a)c++;return{t:s.t,c,n:s.to-s.from,p:Math.round(c/(s.to-s.from)*100)}});
+    Q.accPass=p>=70&&Q.secRes.every(x=>x.p>=50);const d=new Date();P.acc=(P.acc||[]).concat([{d:d.getDate()+'/'+(d.getMonth()+1),p,ok:Q.accPass}]).slice(-20)}
   if(Q.mode==='exam'){const d=new Date();P.exams.push({d:d.getDate()+'/'+(d.getMonth()+1),n,p});P.exams=P.exams.slice(-20)}
   save();Q.res={ok,n,p};go({v:'res'});
 }
 function vRes(){
   navOn('tests');setTop('Resultado');
-  const {ok,n,p}=Q.res,pass=p>=75,bad=Q.keys.map((k,i)=>({k,i})).filter(x=>Q.ans[x.i]!==findQ(x.k).q.a);
+  const {ok,n,p}=Q.res,acc=Q.mode==='acc',pass=acc?Q.accPass:p>=75,bad=Q.keys.map((k,i)=>({k,i})).filter(x=>Q.ans[x.i]!==findQ(x.k).q.a);
   app.innerHTML=`<div class="card" style="text-align:center"><span class="pill ${pass?'ok':'bad'}">${pass?'Aprobado':'Suspenso'}</span><div class="big">${p} %</div>
-<p class="muted">${ok} de ${n} correctas${Q.mode==='mental'?` · tiempo usado: ${fmt(Math.min(600000,600000-(Q.end-Date.now())))}`:' · necesitas 75 % para aprobar'}</p>
-<p>${pass?(p===100?'¡Perfecto! Ni un fallo.':'Buen trabajo. Repasa los fallos para afianzarlo.'):(Q.mode==='mental'?'Repasa los trucos de cálculo mental y vuelve a intentarlo: cada vez salen problemas nuevos.':'Vuelve a leer las lecciones y repite el test. Tus fallos se han guardado para repasarlos.')}</p></div>
+<p class="muted">${ok} de ${n} correctas${Q.mode==='mental'?` · tiempo usado: ${fmt(Math.min(600000,600000-(Q.end-Date.now())))}`:acc?' · criterio orientativo: 70 % global y al menos 50 % en cada sección':' · necesitas 75 % para aprobar'}</p>
+${acc?`<div style="text-align:left;margin:14px 0">${Q.secRes.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${x.t}</span><b style="white-space:nowrap;color:var(${x.p>=50?'--ok':'--bad'})">${x.c}/${x.n} · ${x.p} %</b></div><div class="meter"><i style="width:${x.p}%;background:var(${x.p>=50?'--ok':'--bad'})"></i></div></div>`).join('')}</div>`:''}
+<p>${acc?(pass?'Has superado el simulacro. Repite con preguntas nuevas para ganar velocidad.':'Refuerza las secciones en rojo y vuelve a intentarlo: cada simulacro mezcla preguntas distintas.'):pass?(p===100?'¡Perfecto! Ni un fallo.':'Buen trabajo. Repasa los fallos para afianzarlo.'):(Q.mode==='mental'?'Repasa los trucos de cálculo mental y vuelve a intentarlo: cada vez salen problemas nuevos.':'Vuelve a leer las lecciones y repite el test. Tus fallos se han guardado para repasarlos.')}</p></div>
 ${bad.length?`<div class="card"><h2>Revisa tus fallos</h2>${bad.map(({k,i})=>{const{q}=findQ(k),a=Q.ans[i];return `<div class="review"><b>${q.q}</b>
 ${a!=null?`<p class="small" style="margin:6px 0;color:var(--bad)">Tu respuesta: ${q.o[a]}</p>`:'<p class="small muted" style="margin:6px 0">Sin responder</p>'}
 <p class="small" style="margin:6px 0;color:var(--ok)">Correcta: ${q.o[q.a]}</p><p class="small muted" style="margin:0">${q.e}</p></div>`}).join('')}</div>`:''}
