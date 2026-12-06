@@ -79,6 +79,7 @@ figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:4px}
 .sig>b{display:block;font-size:13px;color:var(--blue);margin-bottom:2px}
 .sig div{margin:3px 0}.sig span{font-weight:700;color:var(--ink)}
 .sig.mini{margin:6px 0;padding:6px 10px}
+.tin{flex:1;min-height:50px;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.tin:focus{outline:none;border-color:var(--blue)}
 .glos td:first-child{white-space:nowrap;padding-right:12px}.glos td{font-size:15px}.exp.bad{background:var(--badbg)}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:14px}
 .big{font:700 clamp(56px,16vw,84px)/1 "Barlow Condensed",sans-serif;color:var(--blue);text-align:center;margin:6px 0}
@@ -866,22 +867,106 @@ const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)
 const nf=n=>n.toLocaleString('es-ES',{maximumFractionDigits:2});
 const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const dur=m=>(m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min');
-const GT=[
-()=>{const a=rnd(120,899),b=rnd(120,899),H=Math.floor(b/100)*100;return{q:`${nf(a)} + ${nf(b)} =`,a:a+b,d:[10,-10,100,-1],e:`Suma por partes: ${nf(a)} + ${H} = ${nf(a+H)}; después + ${b-H} = ${nf(a+b)}.`}},
-()=>{const a=rnd(400,999),b=rnd(110,a-50),H=Math.floor(b/100)*100;return{q:`${nf(a)} − ${nf(b)} =`,a:a-b,d:[10,-10,2,-20],e:`Resta por partes: ${nf(a)} − ${H} = ${nf(a-H)}; después − ${b-H} = ${nf(a-b)}.`}},
-()=>{const a=rnd(12,99),b=pick([5,9,11,25]);return{q:`${a} × ${b} =`,a:a*b,d:[b,-b,10,a],e:{5:`Truco × 5: ${a} × 10 = ${nf(a*10)} y ÷ 2 = ${nf(a*5)}.`,9:`Truco × 9: ${a} × 10 = ${nf(a*10)} y − ${a} = ${nf(a*9)}.`,11:`Truco × 11: ${a} × 10 + ${a} = ${nf(a*10)} + ${a} = ${nf(a*11)}.`,25:`Truco × 25: ${a} × 100 = ${nf(a*100)} y ÷ 4 = ${nf(a*25)}.`}[b]}},
-()=>{const a=rnd(12,49),b=rnd(3,9),T=Math.floor(a/10)*10,u=a%10;return{q:`${a} × ${b} =`,a:a*b,d:[b,-b,10,-10],e:`Descompón: ${T} × ${b} = ${T*b} y ${u} × ${b} = ${u*b}; ${T*b} + ${u*b} = ${a*b}.`}},
-()=>{const b=rnd(3,12),r=rnd(6,40);return{q:`${nf(b*r)} ÷ ${b} =`,a:r,d:[1,-1,2,10],e:`Piensa al revés: ¿qué número × ${b} da ${nf(b*r)}? ${b} × ${r} = ${nf(b*r)}, así que la respuesta es ${r}.`}},
-()=>{const p=pick([5,10,15,20,25,30,40,75]),n=pick([40,60,80,120,160,200,240,320,360,480]),t=n/10;const how={5:`5 % es la mitad: ${nf(t)} ÷ 2`,10:`el 10 % es correr la coma`,15:`15 % = 10 % + 5 % = ${nf(t)} + ${nf(t/2)}`,20:`20 % = 10 % × 2 = ${nf(t)} × 2`,25:`25 % es la cuarta parte: ${n} ÷ 4`,30:`30 % = 10 % × 3 = ${nf(t)} × 3`,40:`40 % = 10 % × 4 = ${nf(t)} × 4`,75:`75 % = el total menos una cuarta parte: ${n} − ${nf(n/4)}`}[p];return{q:`El ${p} % de ${n} es:`,a:n*p/100,d:[n/10,n*p/200,n*p/100+n/20,n*p/100-n/20],e:`El 10 % de ${n} es ${nf(t)}; ${how} = ${nf(n*p/100)}.`}},
-()=>{const v=pick([60,90,100,120,150,180,240]),t=pick([10,15,20,30,40,45,50]);return{q:`A ${v} kt, ¿cuántas NM recorres en ${t} minutos?`,a:v*t/60,u:' NM',d:[v*t/60+v/12,v*t/60-v/12,v*t/30,t],e:`${v} kt ÷ 60 = ${nf(v/60)} NM por minuto; × ${t} min = ${nf(v*t/60)} NM.`}},
-()=>{const v=pick([90,120,150,180]),t=pick([20,30,40,50,60,70,80,90]),d=v*t/60;return{q:`¿Cuánto tardas en recorrer ${nf(d)} NM a ${v} kt?`,a:t,f:dur,d:[10,-10,15,-5],e:`${v} kt son ${nf(v/60)} NM por minuto; ${nf(d)} ÷ ${nf(v/60)} = ${t} min (${dur(t)}).`}},
-()=>{const c=pick([20,24,28,30,32,36,40]),t=pick([30,45,75,90,105,120,135,150]);return{q:`Consumo ${c} L/h. ¿Cuánto gastas en ${dur(t)}?`,a:c*t/60,u:' L',d:[c/4,-c/4,c/2,-c/2],e:`Pasa el tiempo a horas: ${dur(t)} = ${nf(t/60)} h; ${c} × ${nf(t/60)} = ${nf(c*t/60)} L.`}},
-()=>{const s=rnd(36,88)*15,d=rnd(4,22)*5,h=Math.floor(d/60),m=d%60;return{q:`Sales a las ${hm(s)} y el vuelo dura ${dur(d)}. ¿A qué hora llegas?`,a:s+d,f:hm,d:[10,-10,60,-60],e:`${hm(s)}${h?` + ${h} h = ${hm(s+h*60)}`:''}${m?`; + ${m} min = ${hm(s+d)}`:''}. Si los minutos pasan de 60, suma una hora.`}},
-()=>{const g=pick([80,90,100,110,120,140]);return{q:`Régimen de descenso aproximado para una senda de 3° a ${g} kt:`,a:g*5,u:' ft/min',d:[100,-100,200],x:g*3,e:`Regla: velocidad respecto al suelo × 5. ${g} × 5 = ${g*5} ft/min.`}},
-()=>{const dist=pick([20,30,40,60]),off=rnd(1,4),err=off*60/dist;return Number.isInteger(err)?{q:`Tras ${dist} NM estás desviado ${off} NM de la derrota. Error (regla del 1 en 60):`,a:err,u:'°',d:[1,-1,off,2],e:`Error = desviación × 60 ÷ distancia: ${off} × 60 ÷ ${dist} = ${err}°.`}:{q:`Tras 60 NM estás desviado ${off} NM. Error (regla del 1 en 60):`,a:off,u:'°',d:[1,2,3,-1],e:`A 60 NM, cada NM de desviación es 1°: ${off} NM = ${off}°.`}},
-()=>{const w=pick([10,12,16,20,24,30]),ang=pick([30,60,90]),k={30:.5,60:.87,90:1}[ang],x=Math.round(w*k);return{q:`Viento de ${w} kt a ${ang}° de la pista. Componente cruzada aproximada:`,a:x,u:' kt',d:[w-x||2,Math.round(w/2)-x||3,-2,4],e:`Cruzado = viento × seno del ángulo. sen ${ang}° ≈ ${nf(k)}; ${w} × ${nf(k)} ≈ ${x} kt.`}},
-()=>{const c=pick([-10,0,5,10,15,20,25,30,35]);return{q:`${c} °C en grados Fahrenheit son:`,a:c*9/5+32,u:' °F',d:[-10,10,(c*2+30)-(c*9/5+32),4],e:`°F = °C × 1,8 + 32: ${c} × 1,8 = ${nf(c*1.8)}; + 32 = ${nf(c*1.8+32)} °F.`}},
+/* ============ GENERADORES DE MATEMÁTICAS POR TIPO Y NIVEL ============ */
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a*b/gcd(a,b);
+const frs=(n,d)=>{const g=gcd(n,d);return (n/g)+'/'+(d/g)};
+const nf6=n=>n.toLocaleString('es-ES',{maximumFractionDigits:6});
+const ok60=x=>Number.isInteger(x);
+const MC=[
+{id:'sum',t:'Sumas y restas',s:'De dos a cuatro cifras',g:L=>{const R=[[11,99],[101,999],[1001,9999]][L-1],P=[10,100,1000][L-1];let a=rnd(...R),b=rnd(...R);const add=Math.random()<.5;if(!add&&b>a)[a,b]=[b,a];const H=Math.floor(b/P)*P;
+  return add?{q:`${nf(a)} + ${nf(b)} =`,a:a+b,d:[10,-10,P,-1],h:'Suma por partes: primero la cifra grande del segundo número y después el resto.',e:`${nf(a)} + ${nf(H)} = ${nf(a+H)}; + ${nf(b-H)} = ${nf(a+b)}.`}
+  :{q:`${nf(a)} − ${nf(b)} =`,a:a-b,d:[10,-10,P,-2],h:'Resta por partes, o cuenta lo que falta desde el número pequeño hasta el grande.',e:`${nf(a)} − ${nf(H)} = ${nf(a-H)}; − ${nf(b-H)} = ${nf(a-b)}.`}}},
+{id:'mul',t:'Multiplicación',s:'Tablas, trucos (× 5, 9, 11, 25) y dos cifras',g:L=>{
+  if(L===1){const a=rnd(2,12),b=rnd(3,9);return{q:`${a} × ${b} =`,a:a*b,d:[b,-b,a,1],h:`Tabla del ${b}.`,e:`${a} × ${b} = ${a*b}.`}}
+  if(L===2){if(Math.random()<.5){const a=rnd(12,99),b=pick([5,9,11,25]);return{q:`${a} × ${b} =`,a:a*b,d:[b,-b,10,a],h:{5:'× 5 es × 10 y dividir entre 2.',9:'× 9 es × 10 y restar el número.',11:'× 11 es × 10 y sumar el número.',25:'× 25 es × 100 y dividir entre 4.'}[b],e:{5:`${a} × 10 = ${nf(a*10)}; ÷ 2 = ${nf(a*5)}.`,9:`${a} × 10 = ${nf(a*10)}; − ${a} = ${nf(a*9)}.`,11:`${a} × 10 + ${a} = ${nf(a*10)} + ${a} = ${nf(a*11)}.`,25:`${a} × 100 = ${nf(a*100)}; ÷ 4 = ${nf(a*25)}.`}[b]}}
+    const a=rnd(12,49),b=rnd(3,9),T=Math.floor(a/10)*10,u=a%10;return{q:`${a} × ${b} =`,a:a*b,d:[b,-b,10,-10],h:'Descompón el número grande en decenas y unidades.',e:`${T} × ${b} = ${T*b} y ${u} × ${b} = ${u*b}; ${T*b} + ${u*b} = ${a*b}.`}}
+  const a=rnd(12,49),b=rnd(12,29),T=Math.floor(b/10)*10,u=b%10;return{q:`${a} × ${b} =`,a:a*b,d:[10,-10,a,-b],h:`Descompón ${b} en ${T} + ${u} y multiplica ${a} por cada parte.`,e:`${a} × ${T} = ${nf(a*T)} y ${a} × ${u} = ${a*u}; ${nf(a*T)} + ${a*u} = ${nf(a*b)}.`}}},
+{id:'div',t:'División',s:'Exactas y con decimales',g:L=>{
+  if(L<3){const b=L===1?rnd(2,9):rnd(3,9),r=L===1?rnd(2,12):rnd(12,99);return{q:`${nf(b*r)} ÷ ${b} =`,a:r,d:[1,-1,2,10],h:`Piensa al revés: ¿qué número multiplicado por ${b} da ${nf(b*r)}?`,e:`${b} × ${r} = ${nf(b*r)}, así que ${nf(b*r)} ÷ ${b} = ${r}.`}}
+  const b=pick([4,5,8]);let n=rnd(10,99);while(n%b===0)n++;const q=Math.floor(n/b),r=n%b;return{q:`${n} ÷ ${b} =`,a:n/b,d:[1,-1,.5,-.25],h:`Divide la parte entera y luego convierte el resto en fracción de ${b}.`,e:`${n} ÷ ${b} = ${q} y sobran ${r}; ${r}/${b} = ${nf6(r/b)}. Resultado: ${nf6(n/b)}.`,f:nf6}}},
+{id:'pct',t:'Porcentajes',s:'Calcular, comparar y subir precios',g:L=>{
+  const n=pick([40,60,80,120,160,200,240,320,360,480]),t=n/10;
+  if(L===1){const p=pick([10,20,25,50]);return{q:`El ${p} % de ${n} es:`,a:n*p/100,d:[t,-t,n/20,n/4],h:'10 % = correr la coma un lugar; 50 % = la mitad; 25 % = la cuarta parte.',e:`${p} % de ${n} = ${n} × ${p} ÷ 100 = ${nf(n*p/100)}.`}}
+  if(L===2){const p=pick([5,15,30,40,75]);const how={5:`5 % es la mitad del 10 %: ${nf(t)} ÷ 2`,15:`15 % = 10 % + 5 % = ${nf(t)} + ${nf(t/2)}`,30:`30 % = 10 % × 3 = ${nf(t)} × 3`,40:`40 % = 10 % × 4 = ${nf(t)} × 4`,75:`75 % = el total menos una cuarta parte: ${n} − ${nf(n/4)}`}[p];return{q:`El ${p} % de ${n} es:`,a:n*p/100,d:[t,-t,n/20,-n/20],h:'Calcula primero el 10 % y combínalo.',e:`El 10 % de ${n} es ${nf(t)}; ${how} = ${nf(n*p/100)}.`}}
+  if(Math.random()<.5){const Y=pick([20,40,50,80,200,250,400]),p=pick([5,10,15,20,25,40,60,75,80]),X=Y*p/100;return{q:`¿Qué porcentaje es ${nf(X)} de ${Y}?`,a:p,u:' %',d:[5,-5,10,-10],h:'Divide la parte entre el total y multiplica por 100.',e:`${nf(X)} ÷ ${Y} = ${nf(p/100)}; × 100 = ${p} %.`}}
+  const N=pick([40,60,80,120,150,200,250]),p=pick([10,15,20,25,30]);return{q:`Un precio de ${N} € sube un ${p} %. ¿Precio nuevo?`,a:N*(1+p/100),u:' €',d:[-N*p/100,N*p/200,-N*p/200,10],h:'Calcula el aumento y súmalo al precio inicial.',e:`${p} % de ${N} = ${nf(N*p/100)}; ${N} + ${nf(N*p/100)} = ${nf(N*(1+p/100))} €.`}}},
+{id:'fra',t:'Fracciones y decimales',s:'Pasar a decimal, fracción de un número y sumar',g:L=>{
+  if(L===1){const [n,d]=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[1,8],[3,8],[5,8],[1,10],[3,5]]);return{q:`${n}/${d} en decimal es:`,a:n/d,f:nf6,d:[.05,-.05,.1,.125],h:'Divide el numerador entre el denominador (o recuerda la tabla de fracciones).',e:`${n} ÷ ${d} = ${nf6(n/d)}.`}}
+  if(L===2){const d=pick([3,4,5,6,8]),n=rnd(1,d-1),N=d*rnd(4,30);return{q:`¿Cuánto es ${n}/${d} de ${N}?`,a:N*n/d,d:[N/d,-N/d,1,-1],h:`Divide entre ${d} y multiplica por ${n}.`,e:`${N} ÷ ${d} = ${N/d}; × ${n} = ${N*n/d}.`}}
+  for(;;){const d1=pick([2,3,4,5,6,8]),d2=pick([2,3,4,5,6,8]);if(d1===d2)continue;const n1=rnd(1,d1-1),n2=rnd(1,d2-1),D=lcm(d1,d2),A=n1*D/d1,B=n2*D/d2,ok=frs(A+B,D);
+    const w=[frs(n1+n2,d1+d2),frs(A+B+1,D),frs(n1*n2,d1*d2),frs(A+B-1,D),frs(n1+n2,D)].filter((x,i,a)=>x!==ok&&!x.startsWith('0/')&&a.indexOf(x)===i);if(w.length<3)continue;
+    return{q:`${n1}/${d1} + ${n2}/${d2} =`,opts:[ok,...w.slice(0,3)],h:'Busca un denominador común, convierte las dos fracciones y suma los numeradores.',e:`Denominador común ${D}: ${n1}/${d1} = ${A}/${D} y ${n2}/${d2} = ${B}/${D}; ${A}/${D} + ${B}/${D} = ${A+B}/${D}${frs(A+B,D)!==(A+B)+'/'+D?' = '+ok:''}.`}}}},
+{id:'eq',t:'Ecuaciones y regla de tres',s:'Despejar x y proporciones directas e inversas',g:L=>{
+  if(L===1){const x=rnd(2,40),a=rnd(2,40);return{q:`x + ${a} = ${x+a}. ¿Cuánto vale x?`,a:x,d:[1,-1,a,2],h:'Pasa el número al otro lado restando.',e:`x = ${x+a} − ${a} = ${x}.`}}
+  if(L===2){const a=rnd(2,9),x=rnd(2,15),b=rnd(1,30),c=a*x+b;return{q:`${a}x + ${b} = ${c}. ¿Cuánto vale x?`,a:x,d:[1,-1,2,b],h:'Primero resta el número suelto y después divide entre lo que multiplica a x.',e:`${a}x = ${c} − ${b} = ${c-b}; x = ${c-b} ÷ ${a} = ${x}.`}}
+  if(Math.random()<.5){const r=pick([20,24,25,30,32,36,40]),H1=pick([2,3,4]),H2=pick([1.5,2.5,5,6]);return{q:`Si en ${H1} h gastas ${r*H1} L, ¿cuánto gastas en ${nf(H2)} h?`,a:r*H2,u:' L',d:[r,-r,r/2,-r/2],h:'Regla de tres directa: calcula cuánto se gasta en 1 hora.',e:`${r*H1} ÷ ${H1} = ${r} L/h; × ${nf(H2)} h = ${nf(r*H2)} L.`}}
+  for(;;){const V1=pick([90,100,120]),T1=pick([2,3,4]),V2=pick([60,80,150,160,180,200,240]),D=V1*T1,m=D*60/V2;if(!ok60(m)||V2===V1)continue;return{q:`A ${V1} kt tardas ${T1} h. ¿Cuánto tardas a ${V2} kt?`,a:m,f:dur,d:[30,-30,60,-15],h:'Regla de tres inversa: más velocidad, menos tiempo. Calcula primero la distancia.',e:`Distancia = ${V1} × ${T1} = ${D} NM; ${D} ÷ ${V2} = ${nf(m/60)} h = ${dur(m)}.`}}}},
+{id:'pow',t:'Potencias y raíces',s:'Cuadrados, raíces y notación científica',g:L=>{
+  if(L===1){const n=rnd(2,15);return{q:`${n}² =`,a:n*n,d:[n,-n,1,2*n],h:`${n}² es ${n} × ${n}.`,e:`${n} × ${n} = ${n*n}.`}}
+  if(L===2){if(Math.random()<.6){const n=rnd(4,20);return{q:`√${n*n} =`,a:n,d:[1,-1,2,-2],h:'¿Qué número multiplicado por sí mismo da ese resultado?',e:`${n} × ${n} = ${n*n}, así que √${n*n} = ${n}.`}}const n=rnd(2,6);return{q:`${n}³ =`,a:n**3,d:[n,-n,n*n,1],h:`${n}³ es ${n} × ${n} × ${n}.`,e:`${n} × ${n} = ${n*n}; × ${n} = ${n**3}.`}}
+  const m=rnd(11,99)/10,ex=pick([2,3,4,-2,-3]),a=m*10**ex;return{q:`${nf6(m)} × 10${({2:'²',3:'³',4:'⁴','-2':'⁻²','-3':'⁻³'})[ex]} =`,a:+a.toPrecision(6),f:nf6,d:[a*9,-a*.9,a*99],h:ex>0?'Exponente positivo: corre la coma a la derecha tantos lugares como indica.':'Exponente negativo: corre la coma a la izquierda.',e:`Corre la coma ${Math.abs(ex)} lugares a la ${ex>0?'derecha':'izquierda'}: ${nf6(+a.toPrecision(6))}.`}}},
+{id:'vdt',t:'Velocidad, distancia y tiempo',s:'Distancias, tiempos, encuentros y alcances',g:L=>{
+  if(L===1){const v=pick([60,120,180,240]),t=pick([10,15,20,30,45]);return{q:`A ${v} kt, ¿cuántas NM recorres en ${t} min?`,a:v*t/60,u:' NM',d:[v/12,-v/12,v*t/30-v*t/60,t],h:'Divide los nudos entre 60 para saber las NM por minuto.',e:`${v} ÷ 60 = ${v/60} NM/min; × ${t} = ${v*t/60} NM.`}}
+  if(L===2){if(Math.random()<.5){const v=pick([90,100,150]),t=pick([12,18,24,30,36,48]);return{q:`A ${v} kt, ¿cuántas NM recorres en ${t} min?`,a:v*t/60,u:' NM',d:[v/12,-v/12,10,-5],h:'Divide los nudos entre 60 para saber las NM por minuto.',e:`${v} ÷ 60 = ${nf(v/60)} NM/min; × ${t} = ${nf(v*t/60)} NM.`}}
+    const v=pick([90,120,150,180]),t=pick([20,30,40,50,70,80,90]),D=v*t/60;return{q:`¿Cuánto tardas en recorrer ${nf(D)} NM a ${v} kt?`,a:t,f:dur,d:[10,-10,15,-5],h:'Tiempo = distancia ÷ velocidad. Usa NM por minuto.',e:`${v} kt = ${nf(v/60)} NM/min; ${nf(D)} ÷ ${nf(v/60)} = ${t} min.`}}
+  const k=rnd(1,3);
+  if(k===1)for(;;){const v=pick([90,100,110,120,130,140,150,160]),t=pick([30,40,45,50,75,90]),D=v*t/60;if(!ok60(D))continue;return{q:`Recorres ${D} NM en ${dur(t)}. ¿Cuál es tu velocidad respecto al suelo?`,a:v,u:' kt',d:[10,-10,20,-20],h:'Velocidad = distancia ÷ tiempo (en horas).',e:`${dur(t)} = ${nf(t/60)} h; ${D} ÷ ${nf(t/60)} = ${v} kt.`}}
+  if(k===2)for(;;){const v1=pick([100,120,140]),v2=pick([80,100,160]),t=pick([30,60,90,120]),D=(v1+v2)*t/60;if(!ok60(D))continue;return{q:`Dos aviones separados ${D} NM vuelan uno hacia el otro a ${v1} y ${v2} kt. ¿Cuándo se cruzan?`,a:t,f:dur,d:[30,-15,15,60],h:'Si van de frente, sus velocidades se suman.',e:`Se acercan a ${v1} + ${v2} = ${v1+v2} kt; ${D} ÷ ${v1+v2} = ${nf(t/60)} h = ${dur(t)}.`}}
+  for(;;){const vA=pick([100,120]),dv=pick([20,30,40,60]),dl=pick([15,30,60]),lead=vA*dl/60,m=lead*60/dv;if(!ok60(m)||!ok60(lead))continue;return{q:`A sale a ${vA} kt. B sale ${dl} min después por la misma ruta a ${vA+dv} kt. ¿Cuánto tarda B en alcanzarlo?`,a:m,f:dur,d:[30,-15,15,60],h:'Calcula la ventaja de A cuando sale B y divídela entre la diferencia de velocidades.',e:`Ventaja: ${vA} × ${nf(dl/60)} h = ${lead} NM. B recorta ${dv} kt: ${lead} ÷ ${dv} = ${nf(m/60)} h = ${dur(m)}.`}}}},
+{id:'fuel',t:'Combustible',s:'Consumo, autonomía, kilos y galones',g:L=>{
+  if(L===1){const c=pick([20,25,30,40]),h=pick([2,3,4,5]);return{q:`Consumo ${c} L/h. ¿Cuánto gastas en ${h} h?`,a:c*h,u:' L',d:[c,-c,10,-10],h:'Consumo por hora × horas.',e:`${c} × ${h} = ${c*h} L.`}}
+  if(L===2){const c=pick([20,24,28,30,32,36,40]),t=pick([30,45,75,90,105,135,150]);return{q:`Consumo ${c} L/h. ¿Cuánto gastas en ${dur(t)}?`,a:c*t/60,u:' L',d:[c/4,-c/4,c/2,-c/2],h:'Pasa el tiempo a horas con decimales (15 min = 0,25 h).',e:`${dur(t)} = ${nf(t/60)} h; ${c} × ${nf(t/60)} = ${nf(c*t/60)} L.`}}
+  const k=rnd(1,3);
+  if(k===1)for(;;){const F=pick([80,100,120,150,160]),c=pick([20,25,30,40]),r=pick([30,45]),m=F*60/c-r;if(!ok60(m))continue;return{q:`Tienes ${F} L y gastas ${c} L/h. Debes guardar ${r} min de reserva. ¿Cuánto puedes volar?`,a:m,f:dur,d:[r,-30,60,-15],h:'Calcula la autonomía total y réstale la reserva.',e:`${F} ÷ ${c} = ${nf(F/c)} h = ${dur(F*60/c)}; − ${r} min = ${dur(m)}.`}}
+  if(k===2){const l=pick([50,80,100,120,150,200]);return{q:`¿Cuánto pesan ${l} L de AVGAS (0,72 kg/L)?`,a:+(l*.72).toFixed(1),u:' kg',d:[l*.08,-l*.1,l*.28,-l*.2],h:'Litros × densidad.',e:`${l} × 0,72 = ${nf(l*.72)} kg.`}}
+  const g=pick([10,20,25,40,50]);return{q:`${g} galones US son aproximadamente (1 gal = 3,785 L):`,a:Math.round(g*3.785),u:' L',x:Math.round(g*4.546),d:[Math.round(g*.5),-Math.round(g*.8),-Math.round(g*1.5)],tol:.02,h:'Multiplica por 3,785 (aproximadamente × 4 menos un 5 %).',e:`${g} × 3,785 = ${nf(g*3.785)} ≈ ${Math.round(g*3.785)} L.`}}},
+{id:'hora',t:'Horas y tiempos',s:'Llegadas, salidas y hora UTC',g:L=>{
+  const s=rnd(36,88)*5;
+  if(L===1){const d=pick([15,20,25,35,40,45,50]);return{q:`Sales a las ${hm(s)} y vuelas ${d} min. ¿A qué hora llegas?`,a:s+d,f:hm,d:[10,-10,60,-5],h:'Suma los minutos; si pasas de 60, suma una hora.',e:`${hm(s)} + ${d} min = ${hm(s+d)}.`}}
+  const d=rnd(7,28)*5,h=Math.floor(d/60),m=d%60;
+  if(L===2)return{q:`Sales a las ${hm(s)} y el vuelo dura ${dur(d)}. ¿A qué hora llegas?`,a:s+d,f:hm,d:[10,-10,60,-60],h:'Suma primero las horas y después los minutos.',e:`${hm(s)}${h?` + ${h} h = ${hm(s+h*60)}`:''}${m?`; + ${m} min = ${hm(s+d)}`:''}.`};
+  if(Math.random()<.5)return{q:`Llegas a las ${hm(s+d)} tras volar ${dur(d)}. ¿A qué hora saliste?`,a:s,f:hm,d:[10,-10,60,-60],h:'Resta la duración a la hora de llegada.',e:`${hm(s+d)}${h?` − ${h} h = ${hm(s+d-h*60)}`:''}${m?`; − ${m} min = ${hm(s)}`:''}.`};
+  const ver=Math.random()<.5,o=ver?2:1;return{q:`En ${ver?'verano':'invierno'} la España peninsular está en UTC+${o}. Son las ${hm(s)} hora local. ¿Qué hora es en UTC?`,a:s-o*60,f:hm,x:s+o*60,d:[60,-60,-120],h:'UTC = hora local − la diferencia horaria.',e:`${hm(s)} − ${o} h = ${hm(s-o*60)} UTC.`}}},
+{id:'conv',t:'Conversiones de unidades',s:'Pies, metros, nudos, km/h, °C, °F, kg y lb',g:L=>{
+  const T=[
+   ()=>{const ft=pick([1000,2000,3000,5000,10000]),a=Math.round(ft*.3048);return{q:`${nf(ft)} ft en metros son aproximadamente:`,a,u:' m',x:Math.round(ft*3.281),d:[Math.round(a*.1),-Math.round(a*.15)],tol:.03,h:'Pies × 0,3 (exacto: 0,3048).',e:`${nf(ft)} × 0,3048 ≈ ${nf(a)} m.`}},
+   ()=>{const kg=pick([10,20,50,75,80,100]),a=Math.round(kg*2.205);return{q:`${kg} kg en libras son aproximadamente:`,a,u:' lb',x:Math.round(kg/2.205),d:[Math.round(a*.1),-Math.round(a*.1)],tol:.03,h:'kg × 2,2.',e:`${kg} × 2,205 ≈ ${a} lb.`}},
+   ()=>{const c=pick([-10,0,5,10,15,20,25,30,35]);return{q:`${c} °C en °F son:`,a:c*9/5+32,u:' °F',d:[-10,10,(c*2+30)-(c*9/5+32),4],h:'°F = °C × 1,8 + 32.',e:`${c} × 1,8 = ${nf(c*1.8)}; + 32 = ${nf(c*1.8+32)} °F.`}},
+   ()=>{const m=pick([300,500,1000,1500,2000,3000]),a=Math.round(m*3.281);return{q:`${nf(m)} m en pies son aproximadamente:`,a,u:' ft',x:Math.round(m*.3048),d:[Math.round(a*.1),-Math.round(a*.12)],tol:.03,h:'Metros × 3,3 (exacto: 3,281).',e:`${nf(m)} × 3,281 ≈ ${nf(a)} ft.`}},
+   ()=>{const k=pick([60,80,90,100,120,150]),a=Math.round(k*1.852);return{q:`${k} kt en km/h son aproximadamente:`,a,u:' km/h',x:Math.round(k*1.609),d:[Math.round(a*.1),-Math.round(a*.2)],tol:.03,h:'Nudos × 1,85.',e:`${k} × 1,852 ≈ ${a} km/h.`}},
+   ()=>{const n=pick([10,25,50,100,150]),a=Math.round(n*1.852);return{q:`${n} NM en km son aproximadamente:`,a,u:' km',x:Math.round(n*1.609),d:[Math.round(a*.1),-Math.round(a*.15)],tol:.03,h:'NM × 1,852 (casi el doble).',e:`${n} × 1,852 ≈ ${a} km.`}},
+   ()=>{const f=pick([14,32,41,50,59,68,77,86,95]);return{q:`${f} °F en °C son:`,a:(f-32)*5/9,u:' °C',d:[5,-5,10,(f-32)/2-(f-32)*5/9||3],h:'°C = (°F − 32) × 5/9.',e:`${f} − 32 = ${f-32}; × 5/9 = ${nf((f-32)*5/9)} °C.`}},
+   ()=>{const s=pick([5,10,15,20,25]),a=Math.round(s*1.944);return{q:`${s} m/s en nudos son aproximadamente:`,a,u:' kt',d:[Math.round(a*.15),-Math.round(a*.2),-Math.round(a*.5)],tol:.05,h:'m/s × 2 (exacto: 1,944).',e:`${s} × 1,944 ≈ ${a} kt.`}}];
+  return pick(L===1?T.slice(0,3):L===2?T.slice(0,6):T)()}},
+{id:'nav',t:'Rumbos y navegación',s:'Virajes, recíprocos, 1 en 60, variación y viento',g:L=>{
+  const h=rnd(1,36)*10;
+  if(L===1){if(Math.random()<.5)return{q:`El rumbo recíproco (opuesto) de ${h3(h)} es:`,a:h+180,f:h3,d:[90,-90,10,20],h:'Suma o resta 180°.',e:`${h3(h)} ± 180° = ${h3(h+180)}.`};const t=pick([90,180]),r=Math.random()<.5;return{q:`Vuelas rumbo ${h3(h)} y viras ${t}° a la ${r?'derecha':'izquierda'}. Nuevo rumbo:`,a:h+(r?t:-t),f:h3,d:[(r?-2:2)*t,10,-10,90],h:'Derecha suma, izquierda resta; si pasas de 360 resta 360.',e:`${h3(h)} ${r?'+':'−'} ${t}° = ${h3(h+(r?t:-t))}.`}}
+  if(L===2){const k=rnd(1,3);
+    if(k===1){const t=pick([30,45,60,120,135,150,210,270]),r=Math.random()<.5;return{q:`Vuelas rumbo ${h3(h)} y viras ${t}° a la ${r?'derecha':'izquierda'}. Nuevo rumbo:`,a:h+(r?t:-t),f:h3,d:[(r?-2:2)*t,10,-10,180],h:'Derecha suma, izquierda resta; si pasas de 360 resta 360 y si bajas de 0 suma 360.',e:`${h3(h)} ${r?'+':'−'} ${t}° = ${h3(h+(r?t:-t))}.`}}
+    if(k===2)for(;;){const dist=pick([20,30,40,60]),off=rnd(1,4),err=off*60/dist;if(!ok60(err))continue;return{q:`Tras ${dist} NM estás desviado ${off} NM de la derrota. Error (regla del 1 en 60):`,a:err,u:'°',d:[1,-1,off,2],h:'Error = desviación × 60 ÷ distancia recorrida.',e:`${off} × 60 ÷ ${dist} = ${err}°.`}}
+    const tas=pick([90,100,110,120,130]),w=pick([10,15,20,25]),head=Math.random()<.5;return{q:`TAS ${tas} kt con ${w} kt de viento ${head?'de cara':'de cola'}. ¿Velocidad respecto al suelo (GS)?`,a:head?tas-w:tas+w,u:' kt',x:head?tas+w:tas-w,d:[5,-5,10],h:'Viento de cara resta; de cola suma.',e:`${tas} ${head?'−':'+'} ${w} = ${head?tas-w:tas+w} kt.`}}
+  if(Math.random()<.5){const v=rnd(2,9),W=Math.random()<.5,tc=rnd(1,35)*10+rnd(0,9);return{q:`Rumbo verdadero ${h3(tc)}, variación ${v}° ${W?'W (oeste)':'E (este)'}. ¿Rumbo magnético?`,a:W?tc+v:tc-v,f:h3,x:W?tc-v:tc+v,d:[10,-10,2*v+1],h:'Variación oeste se suma; variación este se resta.',e:`${h3(tc)} ${W?'+':'−'} ${v}° = ${h3(W?tc+v:tc-v)}.`}}
+  const ias=pick([90,100,110,120,140]),alt=pick([3,4,5,6,8,10]),a=Math.round(ias*(1+.02*alt));return{q:`IAS ${ias} kt a ${nf(alt*1000)} ft. TAS aproximada (sube un 2 % cada 1.000 ft):`,a,u:' kt',d:[-Math.round(ias*.02*alt),10,-5,5],h:`Suma un 2 % por cada 1.000 ft: ${alt} × 2 % = ${alt*2} %.`,e:`${alt} × 2 % = ${alt*2} %; ${ias} × ${nf(1+.02*alt)} ≈ ${a} kt.`}}},
+{id:'trig',t:'Viento y trigonometría',s:'Senos, componentes del viento y Pitágoras',g:L=>{
+  if(L===1){const [ang,sv]=pick([[30,'0,5'],[45,'0,71'],[60,'0,87'],[90,'1'],[0,'0']]),fn=Math.random()<.5;const cv={30:'0,87',45:'0,71',60:'0,5',90:'0',0:'1'}[ang],ok=fn?sv:cv;return{q:`${fn?'sen':'cos'} ${ang}° ≈`,opts:[ok,...['0','0,5','0,71','0,87','1'].filter(x=>x!==ok).sort(()=>Math.random()-.5).slice(0,3)],h:'Recuerda: sen 30 = 0,5; sen 45 = 0,71; sen 60 = 0,87. El coseno es el seno del ángulo complementario (90 − ángulo).',e:`${fn?'sen':'cos'} ${ang}° ≈ ${ok}.`}}
+  if(L===2){const w=pick([10,12,16,20,24,30]),ang=pick([30,45,60]),cross=Math.random()<.5,k=cross?{30:.5,45:.71,60:.87}[ang]:{30:.87,45:.71,60:.5}[ang],x=Math.round(w*k);return{q:`Viento de ${w} kt a ${ang}° de la pista. Componente ${cross?'cruzada':'de cara'} aproximada:`,a:x,u:' kt',x:Math.round(w*(cross?{30:.87,45:.71,60:.5}[ang]:{30:.5,45:.71,60:.87}[ang])),d:[w-x||2,-2,3],h:cross?'Cruzada = viento × seno del ángulo.':'De cara = viento × coseno del ángulo.',e:`${w} × ${nf(k)} ≈ ${x} kt.`}}
+  const [a,b,c]=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10]]),m=pick([2,3,5,10]),A=a*m,B=b*m;return{q:`Vuelas ${A} NM al norte y luego ${B} NM al este. ¿A qué distancia estás del punto de salida?`,a:c*m,u:' NM',x:A+B,d:[m,-m,2*m],h:'Pitágoras: √(a² + b²). Busca triángulos conocidos como 3-4-5 o 5-12-13.',e:`√(${A}² + ${B}²) = √(${A*A} + ${B*B}) = √${A*A+B*B} = ${c*m} NM.`}}},
+{id:'desc',t:'Ascensos y descensos',s:'Régimen, distancia y tiempo',g:L=>{
+  if(L===1){const g=pick([80,90,100,110,120,140]);return{q:`Régimen de descenso para una senda de 3° a ${g} kt de GS:`,a:g*5,u:' ft/min',x:g*3,d:[100,-100,200],h:'Regla: velocidad respecto al suelo × 5.',e:`${g} × 5 = ${g*5} ft/min.`}}
+  if(L===2){if(Math.random()<.5){const l=pick([1500,2000,2500,3000,4500,6000]);return{q:`Debes perder ${nf(l)} ft con una senda de 3°. ¿A cuántas NM empiezas a bajar?`,a:l/300,u:' NM',d:[1,-1,l/600,l/1000],h:'Una senda de 3° son unos 300 ft por NM.',e:`${nf(l)} ÷ 300 = ${nf(l/300)} NM.`}}
+    const r=pick([400,500,600,700,800]),t=pick([5,6,8,10,12]),f=pick([1000,1500,2000,2500]);return{q:`Subes de ${nf(f)} a ${nf(f+r*t)} ft a ${r} ft/min. ¿Cuánto tardas?`,a:t,u:' min',d:[1,-1,2,-2],h:'Diferencia de altitud ÷ régimen de ascenso.',e:`${nf(f+r*t)} − ${nf(f)} = ${nf(r*t)} ft; ÷ ${r} = ${t} min.`}}
+  const r=pick([500,600,750,1000]),t=pick([4,6,8,10]),to=pick([1500,2000,2500,3000]),from=to+r*t,gs=pick([90,120,150]);
+  return Math.random()<.5?{q:`Estás a ${nf(from)} ft y debes llegar a ${nf(to)} ft bajando a ${r} ft/min. ¿Cuánto tardas?`,a:t,u:' min',d:[1,-1,2,-2],h:'Altitud que pierdes ÷ régimen de descenso.',e:`${nf(from)} − ${nf(to)} = ${nf(r*t)} ft; ÷ ${r} = ${t} min.`}
+   :{q:`Debes bajar de ${nf(from)} a ${nf(to)} ft a ${r} ft/min, con ${gs} kt de GS. ¿A cuántas NM del punto debes empezar?`,a:t*gs/60,u:' NM',x:t,d:[gs/60,-gs/60,5],h:'Calcula los minutos de descenso y multiplícalos por las NM que recorres en un minuto.',e:`${nf(r*t)} ft ÷ ${r} = ${t} min; ${gs} kt = ${nf(gs/60)} NM/min; ${t} × ${nf(gs/60)} = ${nf(t*gs/60)} NM.`}}},
+{id:'ser',t:'Series numéricas',s:'Encuentra el patrón',g:L=>{
+  if(L===1){const a=rnd(1,20),d=pick([2,3,4,5,6,7,8,9,10,11,12,15]);return{q:`Continúa la serie: ${[0,1,2,3,4].map(i=>a+i*d).join(', ')}, …`,a:a+5*d,d:[d,-d,1,2],h:'Mira cuánto aumenta de un número al siguiente.',e:`Se suma ${d} cada vez: ${a+4*d} + ${d} = ${a+5*d}.`}}
+  if(L===2){if(Math.random()<.5){const a=rnd(1,5),r=pick([2,3]);return{q:`Continúa la serie: ${[0,1,2,3].map(i=>a*r**i).join(', ')}, …`,a:a*r**4,d:[-a*r**3,a*r**3,r,-r],h:'¿Se suma siempre lo mismo o se multiplica?',e:`Se multiplica por ${r}: ${a*r**3} × ${r} = ${a*r**4}.`}}
+    const a=rnd(5,20),x=rnd(3,9),y=rnd(1,x-1);return{q:`Continúa la serie: ${[a,a+x,a+x-y,a+2*x-y,a+2*x-2*y].join(', ')}, …`,a:a+3*x-2*y,d:[-x,-y-x,y,1],h:'Mira los saltos de dos en dos: puede que se alternen dos operaciones.',e:`Alterna +${x} y −${y}; toca sumar: ${a+2*x-2*y} + ${x} = ${a+3*x-2*y}.`}}
+  if(Math.random()<.5){const a=rnd(1,10),d=rnd(1,5),c=rnd(1,3),s=[a];for(let i=1;i<6;i++)s.push(s[i-1]+d+c*(i-1));return{q:`Continúa la serie: ${s.slice(0,5).join(', ')}, …`,a:s[5],d:[-c,c,d,-1],h:'Calcula las diferencias entre términos y busca el patrón en ellas.',e:`Las diferencias son ${[0,1,2,3].map(i=>d+c*i).join(', ')}: aumentan ${c} cada vez. Siguiente diferencia ${d+4*c}: ${s[4]} + ${d+4*c} = ${s[5]}.`}}
+  const a=rnd(1,4),r=2,b=pick([1,2,-1]),s=[a];for(let i=1;i<6;i++)s.push(s[i-1]*r+b);if(s[0]<=0)return MC[14].g(2);return{q:`Continúa la serie: ${s.slice(0,5).join(', ')}, …`,a:s[5],d:[-b-1,1-b,s[4],2],h:'Prueba a multiplicar y luego sumar o restar algo fijo.',e:`Cada término es el anterior × 2 ${b>0?'+':'−'} ${Math.abs(b)}: ${s[4]} × 2 ${b>0?'+':'−'} ${Math.abs(b)} = ${s[5]}.`}}}
 ];
+const MCI=Object.fromEntries(MC.map(c=>[c.id,c]));
+const GT=MC.filter(c=>c.id!=='ser').map(c=>()=>Object.assign(c.g(2),{cat:c.id}));
 function genQ(){return genFrom(GT,'Cálculo mental')}
 /* ============ BANCOS DE LA PRUEBA DE ACCESO ============ */
 const EXTRA={
@@ -942,17 +1027,55 @@ const RT=[
 ];
 function genFrom(T,mt){
   for(let tries=0;tries<30;tries++){
-    const g=pick(T)(),f=g.f||(n=>nf(n)+(g.u||''));
+    const g=pick(T)();
+    if(g.opts)return{q:g.q,o:g.opts,a:0,e:g.e,mt,h:g.h,cat:g.cat,ty:{k:'str',v:g.opts[0]}};
+    const f=g.f||(n=>nf(n)+(g.u||''));
     if(g.a<0&&!g.f&&!/°C/.test(g.q))continue;
     const set=new Set([f(g.a)]),out=[g.a];
     for(const d of g.d.concat(g.x!=null?[g.x-g.a]:[],[3,-3,5,-5,7,20,-20,30])){if(out.length>=4)break;const v=g.a+d;if((v>=0||g.f||/°C/.test(g.q))&&!set.has(f(v))){set.add(f(v));out.push(v)}}
     if(out.length<4)continue;
-    return{q:g.q,o:out.map(f),a:0,e:g.e,mt};
+    return{q:g.q,o:out.map(f),a:0,e:g.e,mt,h:g.h,cat:g.cat,ty:{k:g.f===hm?'hm':g.f===dur?'dur':g.f===h3?'hdg':'num',v:g.a,tol:g.tol||0}};
   }
-  return{q:'2 + 2 =',o:['4','3','5','6'],a:0,e:'Suma básica.',mt};
+  return{q:'2 + 2 =',o:['4','3','5','6'],a:0,e:'Suma básica.',mt,ty:{k:'num',v:4,tol:0}};
 }
+function parseIn(k,s){s=String(s).trim().toLowerCase();if(!s)return null;
+  if(k==='str')return s.replace(/\s/g,'').replace(/\./g,',');
+  if(k==='hm'){const m=s.match(/^(\d{1,2})\s*[:.,h ]?\s*(\d{2})$/);return m?(+m[1])*60+(+m[2]):null}
+  if(k==='dur'){let m=s.match(/^(\d+)\s*(?:h|:)\s*(\d{1,2})?\s*(?:min|m)?$/);if(m)return (+m[1])*60+(+(m[2]||0));m=s.match(/^(\d+)\s*(?:min|m)?$/);if(m)return +m[1];m=s.match(/^(\d+)[.,](\d+)\s*h?$/);if(m)return Math.round(parseFloat(m[1]+'.'+m[2])*60);return null}
+  let t=s.replace(/[^0-9.,\-]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');const n=parseFloat(t);return isNaN(n)?null:n}
+function checkIn(ty,v){if(v==null)return false;
+  if(ty.k==='str')return v===String(ty.v).replace(/\s/g,'');
+  if(ty.k==='hm')return ((v-ty.v)%1440+1440)%1440===0;
+  if(ty.k==='dur')return v===ty.v;
+  if(ty.k==='hdg')return ((v-ty.v)%360+360)%360===0;
+  return Math.abs(v-ty.v)<=Math.max(Math.abs(ty.v)>=1?.005:Math.abs(ty.v)*1e-3,(ty.tol||0)*Math.abs(ty.v))}
+const PH={hm:'Hora, p. ej. 16:25',dur:'p. ej. 1:30 o 90 (min)',hdg:'Grados, p. ej. 270',str:'p. ej. 5/6 o 0,5',num:'Tu resultado'};
+const IM={hm:'text',dur:'text',str:'text',hdg:'numeric',num:'decimal'};
 
 /* ============ VISTAS ============ */
+const mst=id=>(P.mstat||{})[id]||{n:0,ok:0};
+const macc=id=>{const x=mst(id);return x.n?Math.round(x.ok/x.n*100):null};
+function weakCats(){const st=MC.map(c=>({id:c.id,a:macc(c.id),n:mst(c.id).n}));const untried=st.filter(x=>x.n<3);if(untried.length)return untried.slice(0,3).map(x=>x.id);return st.sort((a,b)=>a.a-b.a).slice(0,3).map(x=>x.id)}
+let mCfg={L:2,n:20,typed:false};
+function vMates(){
+  navOn('tests');setTop('Practicar matemáticas',()=>go({v:'tests'}));
+  const tot=MC.reduce((a,c)=>a+mst(c.id).n,0),okc=MC.reduce((a,c)=>a+mst(c.id).ok,0),wk=weakCats();
+  app.innerHTML=`<p class="muted">Problemas nuevos cada vez, con pista y explicación paso a paso. Elige un tipo de problema o deja que la app te ponga tus puntos débiles.</p>
+${tot?`<div class="stats"><div class="stat"><b>${tot}</b><span>problemas hechos</span></div><div class="stat"><b>${Math.round(okc/tot*100)} %</b><span>aciertos</span></div><div class="stat"><b>${MC.filter(c=>(macc(c.id)??0)>=80&&mst(c.id).n>=5).length}/${MC.length}</b><span>tipos dominados</span></div></div>`:''}
+<div class="card"><b>Nivel</b><div class="seg" id="lv">${['Fácil','Normal','Difícil'].map((t,i)=>`<button data-l="${i+1}" class="${mCfg.L===i+1?'on':''}">${t}</button>`).join('')}</div>
+<b>Cómo responder</b><div class="seg" id="ty"><button data-t="0" class="${!mCfg.typed?'on':''}">Elegir opción</button><button data-t="1" class="${mCfg.typed?'on':''}">Escribir resultado</button></div>
+<b>Preguntas por sesión</b><div class="seg" id="nn">${[10,20,30].map(n=>`<button data-n="${n}" class="${mCfg.n===n?'on':''}">${n}</button>`).join('')}</div>
+<button class="btn mag" id="wk">Mis puntos débiles: ${wk.map(x=>MCI[x].t.toLowerCase()).join(', ')}</button>
+<button class="btn alt" id="mx">Mezcla de todo</button></div>
+<h2>Por tipo de problema</h2>`+MC.map(c=>{const a=macc(c.id),n=mst(c.id).n;return `<button class="mod" data-c="${c.id}"><span style="flex:1"><span class="t">${c.t}</span><span class="s" style="display:block">${c.s}${n?` · ${n} hechos`:''}</span>${n?`<span class="meter"><i style="width:${a}%;background:var(${a>=80?'--ok':a>=50?'--blue':'--bad'})"></i></span>`:''}</span>${n?`<span class="pill ${a>=80?'ok':a<50?'bad':''}">${a} %</span>`:'<span class="pill">Nuevo</span>'}</button>`}).join('')+
+`<p class="small muted">Con "Escribir resultado" puedes poner decimales con coma o punto, horas como 16:25 y duraciones como 1:30 o en minutos. En las conversiones vale un resultado aproximado.</p>`;
+  app.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{mCfg.L=+b.dataset.l;vMates()});
+  app.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{mCfg.typed=b.dataset.t==='1';vMates()});
+  app.querySelectorAll('#nn button').forEach(b=>b.onclick=()=>{mCfg.n=+b.dataset.n;vMates()});
+  $('#wk').onclick=()=>startQuiz('prac',Object.assign({},mCfg,{cats:wk,title:'Puntos débiles'}));
+  $('#mx').onclick=()=>startQuiz('prac',Object.assign({},mCfg,{cats:MC.map(c=>c.id),title:'Mezcla de matemáticas'}));
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>startQuiz('prac',Object.assign({},mCfg,{cats:[b.dataset.c],title:MCI[b.dataset.c].t})));
+}
 function vHome(){
   navOn('home');setTop('Curso de piloto · PPL(A)');
   const p=coursePct(),rl=Object.keys(P.read).length,wr=Object.keys(P.wrong).filter(findQ).length;
@@ -964,6 +1087,7 @@ function vHome(){
 <div class="stats"><div class="stat"><b>${rl}/${totalLes}</b><span>lecciones leídas</span></div><div class="stat"><b>${passed}/${MODS.length}</b><span>tests aprobados</span></div><div class="stat"><b>${wr}</b><span>preguntas por repasar</span></div></div>
 <div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">Tema ${MODS.indexOf(next)} · ${next.t}</p>
 <button class="btn" id="cont">${ni>=0?'Continuar lección':'Hacer el test del tema'}</button></div>
+<button class="btn alt" id="pmh">Practicar matemáticas</button>
 <button class="btn alt" id="acc">Prueba de acceso (simulacro)</button>
 <button class="btn alt" id="exam">Examen simulado</button>
 <button class="btn alt" id="rev" ${wr?'':'disabled'}>Repasar falladas (${wr})</button>
@@ -971,6 +1095,7 @@ ${P.exams.length?`<div class="card"><h3 style="margin-top:0">Últimos exámenes<
   $('#cont').onclick=()=>ni>=0?go({v:'les',m:next.id,i:ni}):startQuiz('mod',next.id);
   $('#exam').onclick=()=>go({v:'tests'});
   $('#acc').onclick=()=>startQuiz('acc');
+  $('#pmh').onclick=()=>go({v:'mates'});
   $('#rev').onclick=()=>startQuiz('wrong');
 }
 function vTemario(){
@@ -989,8 +1114,8 @@ function vMod(){
 <div class="meter" style="margin-bottom:16px"><i style="width:${modPct(m)}%"></i></div>`+
   m.les.map((l,j)=>`<button class="mod" data-l="${j}"><span class="num ${P.read[lid(m,j)]?'done':''}">${P.read[lid(m,j)]?'✓':j+1}</span><span style="flex:1"><span class="t">${l.t}</span></span><span aria-hidden="true" class="muted">›</span></button>`).join('')+
   `<div class="card"><h3 style="margin-top:0">Test del tema</h3><p class="muted small" style="margin:0">${m.q.length} preguntas · aprobado con 75 %${b!=null?` · tu mejor nota: <b>${b} %</b>`:''}</p>
-<button class="btn" id="qz">${b!=null?'Repetir test':'Empezar test'}</button></div>${m.id==='mat'?'<div class="card"><h3 style="margin-top:0">Cálculo mental</h3><p class="muted small" style="margin:0">20 problemas nuevos cada vez, 10 minutos.</p><button class="btn alt" id="mm">Practicar cálculo mental</button><button class="btn mag" id="acc">Hacer la prueba de acceso</button></div>':''}`;
-  if(m.id==='mat'){$('#mm').onclick=()=>startQuiz('mental');$('#acc').onclick=()=>startQuiz('acc')}
+<button class="btn" id="qz">${b!=null?'Repetir test':'Empezar test'}</button></div>${m.id==='mat'?'<div class="card"><h3 style="margin-top:0">Cálculo mental</h3><p class="muted small" style="margin:0">20 problemas nuevos cada vez, 10 minutos.</p><button class="btn" id="pmm">Practicar matemáticas por tipo y nivel</button><button class="btn alt" id="mm">Practicar cálculo mental</button><button class="btn mag" id="acc">Hacer la prueba de acceso</button></div>':''}`;
+  if(m.id==='mat'){$('#pmm').onclick=()=>go({v:'mates'});$('#mm').onclick=()=>startQuiz('mental');$('#acc').onclick=()=>startQuiz('acc')}
   app.querySelectorAll('[data-l]').forEach(x=>x.onclick=()=>go({v:'les',m:m.id,i:+x.dataset.l}));
   $('#qz').onclick=()=>startQuiz('mod',m.id);
 }
@@ -1009,7 +1134,8 @@ function vTests(){
   navOn('tests');setTop('Tests y exámenes');
   const wr=Object.keys(P.wrong).filter(findQ).length;
   const la=(P.acc||[]).slice(-1)[0];
-  app.innerHTML=`<div class="card"><h2>Prueba de acceso</h2><p class="muted small">Simulacro de selección para escuelas de piloto profesional y programas de cadetes: 4 secciones cronometradas, unos 33 minutos y sin calculadora.</p>
+  app.innerHTML=`<div class="card"><h2>Practicar matemáticas</h2><p class="muted small">15 tipos de problemas (operaciones, porcentajes, fracciones, ecuaciones, tiempo, combustible, rumbos, viento, descensos…) en 3 niveles, con pistas, explicación y estadísticas de tus puntos débiles.</p><button class="btn" id="pm">Practicar matemáticas</button></div>
+<div class="card"><h2>Prueba de acceso</h2><p class="muted small">Simulacro de selección para escuelas de piloto profesional y programas de cadetes: 4 secciones cronometradas, unos 33 minutos y sin calculadora.</p>
 <ul class="small" style="padding-left:1.2em;margin:6px 0"><li>Cálculo mental: 15 preguntas, 7 min</li><li>Matemáticas y física: 10 preguntas, 10 min</li><li>Razonamiento y orientación: 12 preguntas, 8 min</li><li>Inglés: 12 preguntas, 8 min</li></ul>
 ${la?`<p class="small">Último intento: <span class="pill ${la.ok?'ok':'bad'}">${la.p} % · ${la.ok?'superado':'no superado'}</span></p>`:''}
 <button class="btn mag" id="acc">Empezar prueba de acceso</button>
@@ -1028,6 +1154,7 @@ ${la?`<p class="small">Último intento: <span class="pill ${la.ok?'ok':'bad'}">$
   $('#go').onclick=()=>startQuiz('exam');
   $('#rv').onclick=()=>startQuiz('wrong');
   $('#mm').onclick=()=>startQuiz('mental');
+  $('#pm').onclick=()=>go({v:'mates'});
   $('#acc').onclick=()=>startQuiz('acc');$('#praz').onclick=()=>startQuiz('mod','raz');$('#peng').onclick=()=>startQuiz('mod','eng');
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>startQuiz('mod',b.dataset.q));
 }
@@ -1044,12 +1171,13 @@ function startQuiz(mode,mid){
       ['Razonamiento y orientación','Series, lógica, analogías y rumbos.',shuffle(shuffle(EXTRA.raz.q.map((_,i)=>'raz|'+i)).slice(0,8).concat(g(RT,'Razonamiento y orientación',4))),8],
       ['Inglés','Gramática, vocabulario y fraseología aeronáutica.',shuffle(EXTRA.eng.q.map((_,i)=>'eng|'+i)).slice(0,12),8]];
     let from=0;Q={secs:parts.map(([t,d,ks,min])=>{const s={t,d,from,to:from+ks.length,ms:min*60000,min};from+=ks.length;return s})};keys=parts.flatMap(x=>x[2]);title='Prueba de acceso'}
+  else if(mode==='prac'){GEN.length=0;for(let i=0;i<mid.n;i++){const c=mid.cats[i%mid.cats.length];GEN.push(genFrom([()=>Object.assign(MCI[c].g(mid.L),{cat:c})],MCI[c].t))}keys=shuffle(GEN.map((_,i)=>'gen|'+i));title=mid.title+' · '+['fácil','normal','difícil'][mid.L-1]}
   else if(mode==='mental'){GEN.length=0;for(let i=0;i<20;i++)GEN.push(genQ());keys=GEN.map((_,i)=>'gen|'+i);title='Cálculo mental'}
   else{let pool=MODS;if(exMods==='read'){pool=MODS.filter(m=>modRead(m)>0);if(!pool.length)pool=MODS}
     keys=shuffle(pool.flatMap(m=>m.q.map((_,i)=>m.id+'|'+i))).slice(0,exN);title='Examen simulado'}
   if(!keys.length)return;
   const secs=mode==='acc'?Q.secs:null;
-  Q={secs,mode,mid,title,keys,i:0,ans:[],ord:keys.map(k=>shuffle([0,1,2,3].slice(0,findQ(k).q.o.length))),chosen:null,
+  Q={secs,typed:mode==='prac'&&mid.typed,tt:[],streak:0,best:0,hint:false,mode,mid,title,keys,i:0,ans:[],ord:keys.map(k=>shuffle([0,1,2,3].slice(0,findQ(k).q.o.length))),chosen:null,
      end:mode==='acc'?0:mode==='mental'?Date.now()+600000:mode==='exam'&&exTimed?Date.now()+keys.length*90000:0};
   go({v:'quiz'});
 }
@@ -1064,19 +1192,24 @@ function vQuiz(){
 <p class="small muted">Cuando se acabe el tiempo pasarás a la siguiente sección y las preguntas sin responder contarán como fallo. ${/Cálculo|Matemáticas/.test(s.t)?'Tras cada respuesta verás si es correcta y una breve explicación del cálculo.':'No verás si aciertas hasta el final.'}</p>
 <button class="btn mag" id="ss">Empezar sección</button></div>`;
     $('#ss').onclick=()=>{s.started=1;Q.end=Date.now()+s.ms;vQuiz()};return}}
-  const k=Q.keys[Q.i],{m,q}=findQ(k),ord=Q.ord[Q.i],done=Q.chosen!=null,isMath=k.startsWith('mat|')||(k.startsWith('gen|')&&GEN[+k.split('|')[1]].mt==='Cálculo mental'),exam=(Q.mode==='exam'||Q.mode==='acc')&&!isMath;
+  const k=Q.keys[Q.i],{m,q}=findQ(k),ord=Q.ord[Q.i],done=Q.chosen!=null,isMath=Q.mode==='prac'||k.startsWith('mat|')||(k.startsWith('gen|')&&GEN[+k.split('|')[1]].mt==='Cálculo mental'),exam=(Q.mode==='exam'||Q.mode==='acc')&&!isMath;
   setTop(Q.title,()=>askLeave());
   const pct=Math.round(Q.i/Q.keys.length*100);
-  app.innerHTML=`<div class="qhead"><span>${Q.secs?(()=>{const s=Q.secs[secOf(Q.i)];return `${s.t} · ${Q.i-s.from+1} de ${s.to-s.from}`})():`Pregunta ${Q.i+1} de ${Q.keys.length}`}</span>${Q.end?`<span class="pill" id="tm">${fmt(Q.end-Date.now())}</span>`:''}</div>
+  app.innerHTML=`<div class="qhead"><span>${Q.secs?(()=>{const s=Q.secs[secOf(Q.i)];return `${s.t} · ${Q.i-s.from+1} de ${s.to-s.from}`})():`Pregunta ${Q.i+1} de ${Q.keys.length}`}</span>${Q.end?`<span class="pill" id="tm">${fmt(Q.end-Date.now())}</span>`:''}${Q.mode==='prac'&&Q.streak>1?`<span class="pill ok">Racha: ${Q.streak}</span>`:''}</div>
 <div class="meter"><i style="width:${pct}%"></i></div><p class="small muted" style="margin:12px 0 0">${m.t}</p><div class="q">${q.q}</div>${sigHTML((done?[q.q,...q.o,(!exam||isMath)?q.e:'']:[q.q]).join(' · '))}
-<div id="opts">${ord.map((oi,j)=>{let c='';if(done&&!exam){if(oi===q.a)c=Q.chosen===oi?'sel-ok':'right';else if(Q.chosen===oi)c='sel-bad'}else if(done&&exam&&Q.chosen===oi)c='pick';
+${Q.mode==='prac'&&!done&&q.h?(Q.hint?`<div class="tip"><b>Pista</b>${q.h}</div>`:'<button class="btn alt" id="hn" style="min-height:44px;font-size:15px">Ver pista</button>'):''}
+${Q.typed&&q.ty?(done?`<div class="exp" style="background:var(--tip)">Tu respuesta: <b>${String(Q.tt[Q.i]).replace(/[&<>"]/g,'')}</b></div>`:`<form id="tf" style="display:flex;gap:8px;margin:0 0 12px"><input id="ti" class="tin" inputmode="${IM[q.ty.k]}" autocomplete="off" placeholder="${PH[q.ty.k]}" aria-label="Tu respuesta"><button class="btn" style="width:auto;margin:0;flex:none">Comprobar</button></form>`):''}
+<div id="opts" ${Q.typed&&q.ty?'hidden':''}>${ord.map((oi,j)=>{let c='';if(done&&!exam){if(oi===q.a)c=Q.chosen===oi?'sel-ok':'right';else if(Q.chosen===oi)c='sel-bad'}else if(done&&exam&&Q.chosen===oi)c='pick';
 return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><b>${'ABCD'[j]}.</b> ${q.o[oi]}</button>`}).join('')}</div>
 ${done&&!exam?`<div class="exp ${Q.chosen===q.a?'ok':'bad'}"><b>${Q.chosen===q.a?'¡Correcto!':'Incorrecto. La respuesta correcta es '+q.o[q.a]+'.'}</b><br>${isMath?'<b>Cómo se calcula:</b> ':''}${q.e}</div>`:''}
 ${done?`<button class="btn" id="nq">${Q.i===Q.keys.length-1?'Ver resultado':'Siguiente'}</button>`:''}`;
+  const rec=okk=>{const it=k.startsWith('gen|')&&GEN[+k.split('|')[1]];if(it&&it.cat){P.mstat=P.mstat||{};const x=P.mstat[it.cat]=P.mstat[it.cat]||{n:0,ok:0};x.n++;if(okk)x.ok++;save()}Q.streak=okk?Q.streak+1:0;Q.best=Math.max(Q.best,Q.streak)};
+  if($('#hn'))$('#hn').onclick=()=>{Q.hint=true;vQuiz()};
+  if($('#tf')){const ti=$('#ti');ti.focus();$('#tf').onsubmit=ev=>{ev.preventDefault();const raw=ti.value.trim();if(!raw)return;const okk=checkIn(q.ty,parseIn(q.ty.k,raw));Q.tt[Q.i]=raw;Q.chosen=okk?q.a:-1;Q.ans[Q.i]=Q.chosen;rec(okk);vQuiz()}}
   if(exam&&done)app.querySelectorAll('.opt').forEach(b=>b.style.opacity=b.classList.contains('pick')?1:.6);
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{Q.chosen=+b.dataset.o;Q.ans[Q.i]=Q.chosen;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{Q.chosen=+b.dataset.o;Q.ans[Q.i]=Q.chosen;rec(Q.chosen===q.a);
     if(!k.startsWith('gen|')){if(Q.chosen===q.a){if(P.wrong[k])delete P.wrong[k]}else P.wrong[k]=1;save()}vQuiz()});
-  if(done)$('#nq').onclick=()=>{if(Q.i===Q.keys.length-1)finish();else{Q.i++;Q.chosen=null;vQuiz();window.scrollTo(0,0)}};
+  if(done)$('#nq').onclick=()=>{if(Q.i===Q.keys.length-1)finish();else{Q.i++;Q.chosen=null;Q.hint=false;vQuiz();window.scrollTo(0,0)}};
   if(Q.end&&!timer)timer=setInterval(()=>{const t=$('#tm'),r=Q.end-Date.now();if(t)t.textContent=fmt(r);if(r<=0){if(Q.secs){clearInterval(timer);timer=null;const si=secOf(Q.i);if(si<Q.secs.length-1){Q.i=Q.secs[si+1].from;Q.chosen=null;vQuiz();window.scrollTo(0,0)}else finish()}else finish()}},500);
 }
 function askLeave(){
@@ -1101,12 +1234,14 @@ function vRes(){
   const {ok,n,p}=Q.res,acc=Q.mode==='acc',pass=acc?Q.accPass:p>=75,bad=Q.keys.map((k,i)=>({k,i})).filter(x=>Q.ans[x.i]!==findQ(x.k).q.a);
   app.innerHTML=`<div class="card" style="text-align:center"><span class="pill ${pass?'ok':'bad'}">${pass?'Aprobado':'Suspenso'}</span><div class="big">${p} %</div>
 <p class="muted">${ok} de ${n} correctas${Q.mode==='mental'?` · tiempo usado: ${fmt(Math.min(600000,600000-(Q.end-Date.now())))}`:acc?' · criterio orientativo: 70 % global y al menos 50 % en cada sección':' · necesitas 75 % para aprobar'}</p>
+${Q.mode==='prac'?(()=>{const by={};Q.keys.forEach((k,i)=>{const it=GEN[+k.split('|')[1]];const b=by[it.cat]=by[it.cat]||{c:0,n:0};b.n++;if(Q.ans[i]===it.a)b.c++});const ks=Object.keys(by);return `<p class="small muted">Mejor racha: ${Q.best} seguidas</p>`+(ks.length>1?`<div style="text-align:left;margin:14px 0">${ks.map(c=>{const x=by[c],pc=Math.round(x.c/x.n*100);return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${MCI[c].t}</span><b style="white-space:nowrap;color:var(${pc>=75?'--ok':'--bad'})">${x.c}/${x.n}</b></div><div class="meter"><i style="width:${pc}%;background:var(${pc>=75?'--ok':'--bad'})"></i></div></div>`}).join('')}</div>`:'')})():''}
 ${acc?`<div style="text-align:left;margin:14px 0">${Q.secRes.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${x.t}</span><b style="white-space:nowrap;color:var(${x.p>=50?'--ok':'--bad'})">${x.c}/${x.n} · ${x.p} %</b></div><div class="meter"><i style="width:${x.p}%;background:var(${x.p>=50?'--ok':'--bad'})"></i></div></div>`).join('')}</div>`:''}
-<p>${acc?(pass?'Has superado el simulacro. Repite con preguntas nuevas para ganar velocidad.':'Refuerza las secciones en rojo y vuelve a intentarlo: cada simulacro mezcla preguntas distintas.'):pass?(p===100?'¡Perfecto! Ni un fallo.':'Buen trabajo. Repasa los fallos para afianzarlo.'):(Q.mode==='mental'?'Repasa los trucos de cálculo mental y vuelve a intentarlo: cada vez salen problemas nuevos.':'Vuelve a leer las lecciones y repite el test. Tus fallos se han guardado para repasarlos.')}</p></div>
+<p>${acc?(pass?'Has superado el simulacro. Repite con preguntas nuevas para ganar velocidad.':'Refuerza las secciones en rojo y vuelve a intentarlo: cada simulacro mezcla preguntas distintas.'):pass?(p===100?'¡Perfecto! Ni un fallo.':'Buen trabajo. Repasa los fallos para afianzarlo.'):(Q.mode==='mental'||Q.mode==='prac'?'Repasa los trucos de cálculo mental y vuelve a intentarlo: cada vez salen problemas nuevos.':'Vuelve a leer las lecciones y repite el test. Tus fallos se han guardado para repasarlos.')}</p></div>
 ${bad.length?`<div class="card"><h2>Revisa tus fallos</h2>${bad.map(({k,i})=>{const{q}=findQ(k),a=Q.ans[i];return `<div class="review"><b>${q.q}</b>${sigHTML([q.q,...q.o,q.e].join(' · '),'mini')}
-${a!=null?`<p class="small" style="margin:6px 0;color:var(--bad)">Tu respuesta: ${q.o[a]}</p>`:'<p class="small muted" style="margin:6px 0">Sin responder</p>'}
+${a!=null?`<p class="small" style="margin:6px 0;color:var(--bad)">Tu respuesta: ${a===-1?String(Q.tt[i]).replace(/[&<>"]/g,''):q.o[a]}</p>`:'<p class="small muted" style="margin:6px 0">Sin responder</p>'}
 <p class="small" style="margin:6px 0;color:var(--ok)">Correcta: ${q.o[q.a]}</p><p class="small muted" style="margin:0">${q.e}</p></div>`}).join('')}</div>`:''}
-<button class="btn" id="again">Repetir</button><button class="btn alt" id="home">Volver al inicio</button>`;
+<button class="btn" id="again">Repetir</button>${Q.mode==='prac'?'<button class="btn alt" id="bm">Elegir otro tipo de problema</button>':''}<button class="btn alt" id="home">Volver al inicio</button>`;
+  if($('#bm'))$('#bm').onclick=()=>go({v:'mates'});
   const {mode,mid}=Q;
   $('#again').onclick=()=>startQuiz(mode,mid);
   $('#home').onclick=()=>go({v:'home'});
@@ -1114,7 +1249,7 @@ ${a!=null?`<p class="small" style="margin:6px 0;color:var(--bad)">Tu respuesta: 
 
 function render(){
   try{
-    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
+    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
   }catch(e){app.innerHTML='<div class="card"><h2>Algo ha fallado</h2><p class="muted">'+String(e.message).replace(/[&<>]/g,'')+'</p></div>';console.error(e)}
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(V.v==='quiz'&&Q&&Q.i>0){askLeave();return}go({v:b.dataset.v})});
