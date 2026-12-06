@@ -79,6 +79,19 @@ figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:4px}
 .sig>b{display:block;font-size:13px;color:var(--blue);margin-bottom:2px}
 .sig div{margin:3px 0}.sig span{font-weight:700;color:var(--ink)}
 .sig.mini{margin:6px 0;padding:6px 10px}
+.simv{position:relative;height:clamp(230px,44vh,420px);border-radius:16px;overflow:hidden;background:#a9d3f5;touch-action:none;user-select:none;-webkit-user-select:none}
+.simv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ovt{position:absolute;left:10px;top:10px;right:120px;font-size:14px;font-weight:600;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);line-height:1.3}
+.ovw{position:absolute;left:50%;top:30%;transform:translateX(-50%);background:#d01f1f;color:#fff;font:700 22px "Barlow Condensed",sans-serif;padding:4px 14px;border-radius:8px;letter-spacing:.04em}
+.ovb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.ovb button{min-height:40px;min-width:92px;border:0;border-radius:10px;background:rgba(10,20,32,.6);color:#fff;font-weight:600;font-size:14px}
+.joy{position:absolute;left:12px;bottom:12px;width:clamp(110px,30vw,150px);aspect-ratio:1;border-radius:50%;background:rgba(10,20,32,.28);border:2px solid rgba(255,255,255,.55);touch-action:none}
+.joy i{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.thr{position:absolute;right:14px;bottom:12px;width:46px;height:clamp(110px,24vh,170px);border-radius:12px;background:rgba(10,20,32,.35);border:2px solid rgba(255,255,255,.55);touch-action:none}
+.thr i{position:absolute;left:3px;right:3px;height:28px;border-radius:8px;background:#1a1a1a;border:2px solid #fff}
+.thr span{position:absolute;right:52px;bottom:0;color:#fff;font-weight:700;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.7);white-space:nowrap}
+.simdata{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.simdata span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--mut)}.simdata b{color:var(--ink)}
+canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;background:#0b1118;border-radius:16px}
 .tin{flex:1;min-height:50px;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.tin:focus{outline:none;border-color:var(--blue)}
 .glos td:first-child{white-space:nowrap;padding-right:12px}.glos td{font-size:15px}.exp.bad{background:var(--badbg)}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:14px}
@@ -86,7 +99,7 @@ figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:4px}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
 .seg button{flex:1 1 0;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600}
 .seg button.on{border-color:var(--blue);color:var(--blue);background:var(--tip)}
-nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.bot button{background:none;border:0;min-height:62px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav.bot button svg{width:24px;height:24px}
 nav.bot button.on{color:var(--blue);font-weight:600}
@@ -107,6 +120,7 @@ nav.bot button.on{color:var(--blue);font-weight:600}
 <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
 <button data-v="temario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a2 2 0 0 0-2 2"/><path d="M20 5v13h-6"/></svg>Temario</button>
 <button data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tests</button>
+<button data-v="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 13h5l2-2 2 2 2-2 2 2h5"/><path d="M12 3v3"/></svg>Simulador</button>
 <button data-v="espana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 6-5 2-2-1-1 1z"/><path d="M3 21h18"/></svg>Requisitos</button>
 </nav>
 <script>
@@ -850,7 +864,7 @@ function setTop(title,back){
   $('#topRow').innerHTML=(back?'<button class="back" id="bk" aria-label="Volver">‹</button>':'')+`<div class="brand">${title}</div>`;
   if(back)$('#bk').onclick=back;
 }
-function go(v){if(timer){clearInterval(timer);timer=null}V=v;render();window.scrollTo(0,0)}
+function go(v){if(timer){clearInterval(timer);timer=null}if(SIM){SIM.stop();SIM=null}V=v;render();window.scrollTo(0,0)}
 function navOn(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t))}
 
 function gauge(p){
@@ -1052,6 +1066,185 @@ function checkIn(ty,v){if(v==null)return false;
 const PH={hm:'Hora, p. ej. 16:25',dur:'p. ej. 1:30 o 90 (min)',hdg:'Grados, p. ej. 270',str:'p. ej. 5/6 o 0,5',num:'Tu resultado'};
 const IM={hm:'text',dur:'text',str:'text',hdg:'numeric',num:'decimal'};
 
+/* ============ SIMULADOR DE VUELO ============ */
+let SIM=null;
+const D2R=Math.PI/180,R2D=180/Math.PI,KT2FPS=1.68781,KT2MS=0.514444,G_KT=19.07,RWY_L=1200,RWY_W=30;
+const vs0=f=>48-8*f/30;
+const loadN=S=>1/Math.max(.2,Math.cos(S.ph*D2R));
+const alphaReq=S=>15*(vs0(S.fl)/Math.max(S.V,5))**2*loadN(S);
+const thrustA=S=>4.6*S.thr*Math.max(0,1-(S.V/175)**2);
+const dragA=S=>2.2*(S.V/120)**2+1.1*(55/Math.max(S.V,30))**2*loadN(S)**2+.9*(S.fl/30)*(S.V/80)**2;
+function simState(o){const S=Object.assign({th:0,ph:0,psi:0,V:0,h:0,x:0,y:0,thr:0,fl:0,ground:false,stalled:false,vs:0,rate:0,t:0,wd:1,gam:0},o);
+  if(!S.ground&&o.gam!=null){S.th=o.gam+alphaReq(S);S.thr=Math.min(1,Math.max(0,(dragA(S)+G_KT*Math.sin(o.gam*D2R))/(4.6*(1-(S.V/175)**2))));S.gam=o.gam;S.vs=S.V*KT2FPS*Math.sin(o.gam*D2R)*60}
+  return S}
+function simStep(S,dt,I){
+  S.t+=dt;S.thr=I.thr;S.fl=I.fl;
+  if(S.ground){
+    S.ph=0;if(S.V>1)S.psi+=I.a*8*dt;
+    const brake=(S.landed||S.thr<.02)&&S.V>0?2.5:0;
+    S.V=Math.max(0,S.V+(thrustA(S)-.3-2.2*(S.V/120)**2-brake)*dt);
+    if(S.V>40)S.th=Math.min(15,Math.max(0,S.th+I.e*8*dt));else S.th=Math.max(0,S.th-5*dt);
+    S.gam=0;S.vs=0;S.rate=S.V>1?I.a*8:0;
+    if(!S.landed&&S.V>vs0(S.fl)+2&&S.th-alphaReq(S)>.5)S.ground=false;
+  }else{
+    S.th=Math.max(-35,Math.min(35,S.th+I.e*10*dt));
+    S.ph=Math.max(-80,Math.min(80,S.ph+(I.a*35-S.ph*.03)*dt));
+    const al=alphaReq(S);
+    if(al>16&&!S.stalled){S.stalled=true;S.stT=0;S.wd=Math.random()<.5?-1:1;S.stallH=S.h}else if(S.stalled){S.stT+=dt;if(S.stT>2&&al<12&&S.th<8)S.stalled=false}
+    let gt=S.stalled?Math.min(S.th-16,0)-20-Math.min(14,Math.max(0,al-16)*1.5):S.th-al;gt=Math.max(-60,Math.min(40,gt));const gam=S.gam+(gt-S.gam)*Math.min(1,dt/(S.stalled?.6:.12));
+    if(S.stalled){S.th-=(12-Math.max(0,I.e)*5)*dt;S.ph+=S.wd*10*dt}
+    S.V=Math.max(10,S.V+(thrustA(S)-dragA(S)-G_KT*Math.sin(gam*D2R))*dt);
+    S.rate=9.81*Math.tan(S.ph*D2R)/(S.V*KT2MS)*R2D;S.psi+=S.rate*dt;
+    S.h+=S.V*KT2FPS*Math.sin(gam*D2R)*dt;S.gam=gam;
+    S.vs+=(S.V*KT2FPS*Math.sin(gam*D2R)*60-S.vs)*Math.min(1,dt*1.5);
+    if(S.h<=0){const vsi=S.V*KT2FPS*Math.sin(gam*D2R)*60,onR=Math.abs(S.x)<=RWY_W/2&&S.y>=0&&S.y<=RWY_L;
+      S.h=0;S.touch={vs:Math.round(vsi),bank:Math.round(Math.abs(S.ph)),onR,y:Math.round(S.y),V:Math.round(S.V),pitch:S.th};
+      if(vsi<-700||Math.abs(S.ph)>15||S.th<-3)S.crash='Impacto demasiado fuerte o con mala actitud ('+Math.round(vsi)+' ft/min, '+Math.round(Math.abs(S.ph))+'° de alabeo).';
+      else if(!onR)S.crash='Has tomado tierra fuera de la pista.';
+      else{S.ground=true;S.landed=true;S.ph=0;S.stalled=false}}
+  }
+  S.psi=((S.psi%360)+360)%360;
+  const gs=S.V*KT2MS*Math.cos(S.gam*D2R);S.x+=gs*Math.sin(S.psi*D2R)*dt;S.y+=gs*Math.cos(S.psi*D2R)*dt;
+  if(S.ground&&!S.landed&&Math.abs(S.x)>RWY_W/2)S.crash='Te has salido de la pista durante la carrera de despegue.';
+  if(S.ground&&S.landed&&S.V>5&&(Math.abs(S.x)>RWY_W/2||S.y>RWY_L))S.crash='Te has salido de la pista en la carrera de aterrizaje.';
+}
+const angD=(a,b)=>{let d=((a-b)%360+540)%360-180;return Math.abs(d)};
+const SIMM=[
+{id:'libre',t:'Vuelo libre',d:'Vuela a tu aire a 3.000 ft. Prueba virajes, ascensos, la pérdida o vuelve a la pista para aterrizar.',init:()=>simState({V:105,h:3000,y:-9000,psi:0,gam:0}),
+ check:()=>({st:'run',msg:'Vuelo libre: la pista está al norte (rumbo 360).',p:0})},
+{id:'despegue',t:'1. Despegue',d:'Potencia a fondo, mantén el eje de la pista, rota a 55 kt y sube a 1.000 ft con rumbo 360.',init:()=>simState({ground:true,y:40,psi:0}),
+ check:S=>S.h>=1000?(angD(S.psi,0)<=15?{st:'ok',msg:'¡Despegue correcto! Has llegado a 1.000 ft con rumbo '+h3(Math.round(S.psi))+'.'}:{st:'fail',msg:'Has subido, pero con rumbo '+h3(Math.round(S.psi))+': mantén el eje de pista (360 ± 15°).'})
+  :{st:'run',msg:S.ground?(S.V<50?'Gases a fondo y mantén el centro de la pista.':'A 55 kt tira suavemente del mando para rotar.'):'Sube a unos 75 kt (VY) hasta 1.000 ft.',p:S.h/1000}},
+{id:'recto',t:'2. Vuelo recto y nivelado',d:'Mantén 3.000 ± 100 ft y rumbo 090 ± 10° durante 60 segundos en total.',init:()=>simState({V:105,h:3000,psi:90,y:-20000,gam:0}),
+ check:(S,dt,M)=>{const ok=Math.abs(S.h-3000)<=100&&angD(S.psi,90)<=10;if(ok)M.acc=(M.acc||0)+dt;if(Math.abs(S.h-3000)>500)return{st:'fail',msg:'Te has desviado más de 500 ft. Mira el horizonte artificial y el altímetro.'};
+  return M.acc>=60?{st:'ok',msg:'¡Muy bien! 60 s dentro de tolerancia.'}:{st:'run',msg:(ok?'Dentro de tolerancia':'Fuera de tolerancia')+' · '+Math.floor(M.acc||0)+' / 60 s',p:(M.acc||0)/60}}},
+{id:'ascenso',t:'3. Ascenso',d:'Sube de 1.500 a 4.000 ft manteniendo entre 70 y 85 kt (cerca de VY) al menos el 60 % del tiempo.',init:()=>simState({V:90,h:1500,y:-20000,gam:0}),
+ check:(S,dt,M)=>{M.tt=(M.tt||0)+dt;if(S.V>=70&&S.V<=85)M.tin=(M.tin||0)+dt;const pc=Math.round((M.tin||0)/M.tt*100);
+  if(S.h>=4000)return pc>=60?{st:'ok',msg:'¡Ascenso correcto! '+pc+' % del tiempo entre 70 y 85 kt.'}:{st:'fail',msg:'Has llegado, pero solo el '+pc+' % del tiempo entre 70 y 85 kt. Controla la velocidad con el morro.'};
+  if(S.h<800)return{st:'fail',msg:'Has bajado demasiado.'};return{st:'run',msg:'Potencia a fondo y morro arriba hasta 75 kt · '+pc+' % en velocidad',p:(S.h-1500)/2500}}},
+{id:'viraje',t:'4. Viraje',d:'Vira hasta rumbo 270 manteniendo 3.000 ± 150 ft y termina con las alas niveladas.',init:()=>simState({V:100,h:3000,psi:0,y:-20000,gam:0}),
+ check:(S,dt,M)=>{if(Math.abs(S.h-3000)>300)return{st:'fail',msg:'Te has desviado más de 300 ft. En viraje hay que tirar un poco del mando.'};
+  if(angD(S.psi,270)<=5&&Math.abs(S.ph)<5)return Math.abs(S.h-3000)<=150?{st:'ok',msg:'¡Viraje perfecto a 270!'}:{st:'run',msg:'Rumbo correcto: corrige la altitud a 3.000 ft.',p:.95};
+  return{st:'run',msg:'Alabea unos 15-20°, tira un poco para no perder altura y nivela al llegar a 270.',p:1-angD(S.psi,270)/90}}},
+{id:'perdida',t:'5. Pérdida y recuperación',d:'Gases a ralentí, levanta el morro hasta la pérdida y recupera: morro abajo, potencia y nivelar, perdiendo menos de 500 ft.',init:()=>simState({V:90,h:4000,y:-20000,gam:0}),
+ check:(S,dt,M)=>{if(S.stalled&&M.sh==null)M.sh=S.h;if(S.h<1000)return{st:'fail',msg:'Has bajado de 1.000 ft sin recuperar.'};
+  if(M.sh==null)return{st:'run',msg:'Reduce gases a ralentí y sube el morro poco a poco hasta la pérdida.',p:0};
+  if(!S.stalled&&S.vs>=0&&S.V>60){const l=Math.max(0,Math.round(M.sh-S.h));return l<=500?{st:'ok',msg:'¡Recuperada perdiendo '+l+' ft!'}:{st:'fail',msg:'Recuperada, pero perdiste '+l+' ft. Baja el morro antes y da potencia.'}}
+  return{st:'run',msg:S.stalled?'¡PÉRDIDA! Morro abajo, potencia a fondo, alas niveladas.':'Sigue: recupera velocidad y vuelve a subir con suavidad.',p:.5}}},
+{id:'aterrizaje',t:'6. Aproximación y aterrizaje',d:'Estás en final a 4 NM y 1.300 ft. Sigue la senda de 3° (PAPI: 2 blancas y 2 rojas) y aterriza con suavidad.',init:()=>simState({V:85,h:1300,y:-7400,psi:0,fl:20,gam:-3}),
+ check:S=>{if(S.landed)return S.touch.vs>=-500&&S.touch.bank<=8?{st:'ok',msg:'¡Aterrizaje correcto! Toma a '+S.touch.vs+' ft/min, '+S.touch.V+' kt, a '+S.touch.y+' m del umbral.'}:{st:'fail',msg:'Has aterrizado, pero duro ('+S.touch.vs+' ft/min). Recoge el morro (flare) justo antes de tocar.'};
+  const d=Math.max(1,-S.y),ang=Math.atan2(S.h*.3048,d+300)*R2D;return{st:'run',msg:S.y<0?`Senda ${ang>3.5?'alta':ang<2.5?'baja':'correcta'} (${nf(ang)}°) · ${nf(d/1852)} NM al umbral · régimen ideal ≈ ${Math.round(S.V*5/10)*10} ft/min`:'Sobre la pista: reduce gases y recoge el morro suavemente.',p:1-d/7400}}}
+];
+function simDrawWorld(c,S){
+  const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
+  if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);const F=W*.9,cx=W/2,cy=H*.45;
+  const th=S.th*D2R,ph=S.ph*D2R,ps=S.psi*D2R,cs=Math.cos(ps),sn=Math.sin(ps),ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph),alt=S.h*.3048+1.5;
+  const cam=(x,y,z)=>{const dx=x-S.x,dy=y-S.y,dz=z-alt,X1=dx*cs-dy*sn,Y1=dx*sn+dy*cs,f=Y1*ct+dz*st,u=-Y1*st+dz*ct;return[X1*cp-u*sp,X1*sp+u*cp,f]};
+  const prj=p=>[cx+F*p[0]/p[2],cy-F*p[1]/p[2]],NEAR=2;
+  const clip=pts=>{const o=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];if(a[2]>=NEAR)o.push(a);if((a[2]>=NEAR)!==(b[2]>=NEAR)){const t=(NEAR-a[2])/(b[2]-a[2]);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,NEAR])}}return o};
+  const poly=(w,fill)=>{const q=clip(w.map(p=>cam(...p)));if(q.length<3)return;ctx.beginPath();q.map(prj).forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
+  const line=(a,b,col,lw)=>{let A=cam(...a),B=cam(...b);if(A[2]<NEAR&&B[2]<NEAR)return;if(A[2]<NEAR){const t=(NEAR-A[2])/(B[2]-A[2]);A=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,NEAR]}if(B[2]<NEAR){const t=(NEAR-B[2])/(A[2]-B[2]);B=[B[0]+(A[0]-B[0])*t,B[1]+(A[1]-B[1])*t,NEAR]}const p=prj(A),q=prj(B);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.stroke()};
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-ph);const off=F*Math.tan(th),Rr=W+H;
+  let g=ctx.createLinearGradient(0,off-H,0,off);g.addColorStop(0,'#2f7fd6');g.addColorStop(1,'#a9d3f5');ctx.fillStyle=g;ctx.fillRect(-Rr,off-Rr*2,Rr*2,Rr*2);
+  g=ctx.createLinearGradient(0,off,0,off+H);g.addColorStop(0,'#7c9a5a');g.addColorStop(1,'#4d7334');ctx.fillStyle=g;ctx.fillRect(-Rr,off,Rr*2,Rr*2);ctx.restore();
+  const mx=[];for(let a=0;a<=360;a+=10){const hh=600+420*Math.sin(a*D2R*3)+260*Math.sin(a*D2R*7+1);mx.push([S.x+40000*Math.sin(a*D2R),S.y+40000*Math.cos(a*D2R),hh])}
+  ctx.beginPath();let started=false;for(const p of mx){const q=cam(...p);if(q[2]<NEAR){started=false;continue}const s=prj(q);if(!started){const b=cam(p[0],p[1],0);if(b[2]>NEAR){const s0=prj(b);ctx.moveTo(s0[0],s0[1])}else ctx.moveTo(s[0],s[1]);started=true}ctx.lineTo(s[0],s[1])}
+  ctx.strokeStyle='rgba(70,95,120,.55)';ctx.lineWidth=2;ctx.stroke();
+  const gx=Math.round(S.x/1000)*1000,gy=Math.round(S.y/1000)*1000;
+  for(let i=-8;i<=8;i++){line([gx+i*1000,gy-8000,0],[gx+i*1000,gy+8000,0],'rgba(40,70,30,.28)',1);line([gx-8000,gy+i*1000,0],[gx+8000,gy+i*1000,0],'rgba(40,70,30,.28)',1)}
+  poly([[-60,-150,0],[60,-150,0],[60,RWY_L+150,0],[-60,RWY_L+150,0]],'#8fae6a');
+  poly([[-RWY_W/2,0,0],[RWY_W/2,0,0],[RWY_W/2,RWY_L,0],[-RWY_W/2,RWY_L,0]],'#3a3f45');
+  for(let y=60;y<RWY_L-40;y+=60)line([0,y,0],[0,y+30,0],'#f4f4f4',1.5);
+  for(let i=0;i<8;i++){const x=-13+i*3.6+(i>3?2:0);poly([[x,6,0],[x+1.8,6,0],[x+1.8,36,0],[x,36,0]],'#f4f4f4')}
+  poly([[-9,300,0],[-4,300,0],[-4,345,0],[-9,345,0]],'#f4f4f4');poly([[4,300,0],[9,300,0],[9,345,0],[4,345,0]],'#f4f4f4');
+  const pa=Math.atan2(alt-1,Math.hypot(S.x+30,S.y-300))*R2D;
+  [3.5,3.17,2.83,2.5].forEach((lim,i)=>{const q=cam(-26-i*9,300,1);if(q[2]<NEAR)return;const s=prj(q),r=Math.max(1.5,Math.min(6,180/q[2]));ctx.beginPath();ctx.arc(s[0],s[1],r,0,7);ctx.fillStyle=pa>lim?'#ffffff':'#ff2a2a';ctx.fill()});
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(cx-1,cy-1,2,2);
+  ctx.strokeStyle='#ffb020';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-40,cy);ctx.lineTo(cx-14,cy);ctx.lineTo(cx-7,cy+6);ctx.moveTo(cx+40,cy);ctx.lineTo(cx+14,cy);ctx.lineTo(cx+7,cy+6);ctx.stroke();
+}
+function gBase(ctx,x,y,r,label){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle='#141c25';ctx.fill();ctx.lineWidth=Math.max(2,r*.05);ctx.strokeStyle='#2c3a4a';ctx.stroke();ctx.fillStyle='#93a5b8';ctx.font=`600 ${Math.max(10,r*.17)}px Barlow,sans-serif`;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(label,x,y+r+4)}
+function needle(ctx,x,y,len,a,w,col){ctx.save();ctx.translate(x,y);ctx.rotate(a*D2R);ctx.beginPath();ctx.moveTo(-w/2,len*.12);ctx.lineTo(0,-len);ctx.lineTo(w/2,len*.12);ctx.closePath();ctx.fillStyle=col||'#fff';ctx.fill();ctx.restore()}
+function tick(ctx,x,y,r,a,l,w,col){const s=Math.sin(a*D2R),c=-Math.cos(a*D2R);ctx.beginPath();ctx.moveTo(x+s*r,y+c*r);ctx.lineTo(x+s*(r-l),y+c*(r-l));ctx.strokeStyle=col||'#fff';ctx.lineWidth=w;ctx.stroke()}
+function txt(ctx,x,y,r,a,t,sz){ctx.fillStyle='#fff';ctx.font=`600 ${sz}px Barlow,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t,x+Math.sin(a*D2R)*r,y-Math.cos(a*D2R)*r)}
+function arc(ctx,x,y,r,a0,a1,col,w){ctx.beginPath();ctx.arc(x,y,r,(a0-90)*D2R,(a1-90)*D2R);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
+function simDrawPanel(c,S){
+  const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
+  if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const cw=W/3,ch=H/2,r=Math.min(cw*.42,ch*.36),P=(i)=>[cw*(i%3)+cw/2,ch*Math.floor(i/3)+ch*.44];
+  const fs=Math.max(9,r*.2);
+  {const [x,y]=P(0),A=v=>-150+Math.min(200,Math.max(0,v))*1.5;gBase(ctx,x,y,r,'Velocidad (kt)');
+   arc(ctx,x,y,r*.86,A(40),A(85),'#f4f4f4',r*.08);arc(ctx,x,y,r*.94,A(48),A(129),'#2fbf5b',r*.08);arc(ctx,x,y,r*.94,A(129),A(163),'#f2c230',r*.08);tick(ctx,x,y,r,A(163),r*.22,3,'#ff3b30');
+   for(let v=0;v<=200;v+=10)tick(ctx,x,y,r*.8,A(v),v%20?r*.06:r*.12,1.5);for(let v=40;v<=180;v+=20)txt(ctx,x,y,r*.55,A(v),v,fs);needle(ctx,x,y,r*.78,A(S.V),r*.09)}
+  {const [x,y]=P(1);gBase(ctx,x,y,r,'Horizonte artificial');ctx.save();ctx.beginPath();ctx.arc(x,y,r*.95,0,7);ctx.clip();ctx.translate(x,y);ctx.rotate(-S.ph*D2R);const k=r/25,o=S.th*k;
+   ctx.fillStyle='#3d8ee0';ctx.fillRect(-2*r,-3*r+o,4*r,3*r);ctx.fillStyle='#8a5a33';ctx.fillRect(-2*r,o,4*r,3*r);ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-2*r,o);ctx.lineTo(2*r,o);ctx.stroke();
+   for(let p=-20;p<=20;p+=5){if(!p)continue;const yy=o-p*k,w=p%10?r*.18:r*.32;ctx.beginPath();ctx.moveTo(-w,yy);ctx.lineTo(w,yy);ctx.lineWidth=1;ctx.stroke()}ctx.restore();
+   [-60,-30,-20,-10,0,10,20,30,60].forEach(a=>tick(ctx,x,y,r*.95,a,a%30?r*.08:r*.15,1.5));ctx.save();ctx.translate(x,y);ctx.rotate(-S.ph*D2R);ctx.beginPath();ctx.moveTo(0,-r*.8);ctx.lineTo(-r*.07,-r*.68);ctx.lineTo(r*.07,-r*.68);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
+   ctx.strokeStyle='#ffb020';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-r*.55,y);ctx.lineTo(x-r*.18,y);ctx.lineTo(x-r*.09,y+r*.09);ctx.moveTo(x+r*.55,y);ctx.lineTo(x+r*.18,y);ctx.lineTo(x+r*.09,y+r*.09);ctx.stroke()}
+  {const [x,y]=P(2);gBase(ctx,x,y,r,'Altímetro (ft)');for(let i=0;i<50;i++)tick(ctx,x,y,r*.92,i*7.2,i%5?r*.06:r*.13,1.5);for(let i=0;i<10;i++)txt(ctx,x,y,r*.66,i*36,i,fs*1.1);
+   ctx.fillStyle='#0a0f14';ctx.fillRect(x-r*.36,y+r*.2,r*.72,r*.26);ctx.fillStyle='#fff';ctx.font=`700 ${fs}px Barlow,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(Math.round(S.h/10)*10,x,y+r*.33);
+   needle(ctx,x,y,r*.5,(S.h%10000)/10000*360,r*.12);needle(ctx,x,y,r*.82,(S.h%1000)/1000*360,r*.07)}
+  {const [x,y]=P(3);gBase(ctx,x,y,r,'Coordinador de virajes');tick(ctx,x-0,y,r*.9,-90-20,r*.15,2.5);tick(ctx,x,y,r*.9,90+20,r*.15,2.5);tick(ctx,x,y,r*.9,-90,r*.12,1.5);tick(ctx,x,y,r*.9,90,r*.12,1.5);
+   txt(ctx,x-r*.62,y+r*.42,0,0,'L',fs);txt(ctx,x+r*.62,y+r*.42,0,0,'R',fs);ctx.save();ctx.translate(x,y);ctx.rotate(Math.max(-35,Math.min(35,S.rate/3*20))*D2R);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-r*.6,0);ctx.lineTo(r*.6,0);ctx.moveTo(0,-r*.15);ctx.lineTo(0,0);ctx.stroke();ctx.beginPath();ctx.arc(0,0,r*.07,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.restore();
+   ctx.fillStyle='#0a0f14';ctx.fillRect(x-r*.4,y+r*.5,r*.8,r*.18);ctx.beginPath();ctx.arc(x,y+r*.59,r*.08,0,7);ctx.fillStyle='#e8e8e8';ctx.fill()}
+  {const [x,y]=P(4);gBase(ctx,x,y,r,'Rumbo');ctx.save();ctx.translate(x,y);ctx.rotate(-S.psi*D2R);for(let a=0;a<360;a+=5){tick(ctx,0,0,r*.92,a,a%10?r*.06:r*.12,1.5)}
+   for(let a=0;a<360;a+=30)txt(ctx,0,0,r*.66,a,{0:'N',90:'E',180:'S',270:'W'}[a]||a/10,fs*1.05);ctx.restore();
+   ctx.strokeStyle='#ffb020';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y-r*.35);ctx.lineTo(x,y+r*.3);ctx.moveTo(x-r*.28,y-r*.05);ctx.lineTo(x+r*.28,y-r*.05);ctx.moveTo(x-r*.12,y+r*.25);ctx.lineTo(x+r*.12,y+r*.25);ctx.stroke();tick(ctx,x,y,r*.98,0,r*.12,3,'#ffb020')}
+  {const [x,y]=P(5),A=v=>-90+Math.max(-2000,Math.min(2000,v))/2000*170;gBase(ctx,x,y,r,'Variómetro (ft/min)');for(let v=-2000;v<=2000;v+=100)tick(ctx,x,y,r*.92,A(v),v%500?r*.06:r*.13,1.5);
+   [[0,'0'],[500,'5'],[1000,'10'],[1500,'15'],[2000,'20'],[-500,'5'],[-1000,'10'],[-1500,'15']].forEach(([v,t])=>txt(ctx,x,y,r*.66,A(v),t,fs));txt(ctx,x+r*.3,y-r*.25,0,0,'UP',fs*.8);txt(ctx,x+r*.3,y+r*.25,0,0,'DN',fs*.8);needle(ctx,x,y,r*.82,A(S.vs),r*.08)}
+}
+function vSim(){
+  navOn('sim');setTop('Simulador de vuelo');const done=P.sim||{};
+  app.innerHTML=`<p class="muted">Pilota una avioneta de escuela con los mismos instrumentos que estudias en el curso. Elige una misión: la app te guía y evalúa cómo lo haces.</p>
+<div class="card"><h3 style="margin-top:0">Controles</h3><ul class="small" style="padding-left:1.2em;margin:0">
+<li><b>Mando (círculo de la izquierda):</b> arrastra hacia <b>abajo para subir el morro</b> (tirar) y hacia arriba para bajarlo (empujar). A los lados, alabeas.</li>
+<li><b>Gases (barra de la derecha):</b> arriba más potencia. <b>Flaps:</b> botón 0 / 10 / 20 / 30°.</li>
+<li><b>Teclado:</b> flechas (↓ tirar, ↑ empujar, ← →), + y − para gases, F para flaps y P para pausa.</li>
+<li>El timón se coordina solo. Si te sueltas, el avión mantiene la actitud (como si estuviera compensado).</li></ul></div>`+
+  SIMM.map(m=>`<button class="mod" data-s="${m.id}"><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.d}</span></span>${done[m.id]?'<span class="pill ok">Superada</span>':''}</button>`).join('')+
+  `<p class="small muted">Modelo de vuelo simplificado con fines educativos: no sustituye a las clases con instructor ni a un simulador certificado.</p>`;
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go({v:'simrun',m:b.dataset.s}));
+}
+function vSimRun(){
+  navOn('sim');const M=SIMM.find(x=>x.id===V.m)||SIMM[0];setTop(M.t,()=>go({v:'sim'}));
+  app.innerHTML=`<div class="simv"><canvas id="cw" aria-label="Vista exterior"></canvas>
+<div class="ovt" id="ovm"></div><div class="ovw" id="ovw" hidden>PÉRDIDA</div>
+<div class="ovb"><button id="bf">Flaps 0°</button><button id="bp">Pausa</button></div>
+<div class="joy" id="joy" aria-label="Mando de vuelo"><i id="knob"></i></div>
+<div class="thr" id="thr" aria-label="Gases"><i id="thk"></i><span id="thv">0 %</span></div></div>
+<div class="meter" style="margin:8px 0 4px"><i id="mp" style="width:0%"></i></div>
+<div class="simdata" id="sd"></div>
+<canvas id="cp" class="panel" aria-label="Panel de instrumentos"></canvas>
+<div id="res"></div>`;
+  let S=M.init(),Mx={},I={e:0,a:0,thr:S.thr,fl:S.fl},keys={},paused=false,last=performance.now(),run=true,ended=false,raf=0;
+  const cw=$('#cw'),cp=$('#cp'),knob=$('#knob'),joy=$('#joy'),thr=$('#thr'),thk=$('#thk');
+  const setThr=v=>{I.thr=Math.max(0,Math.min(1,v));thk.style.bottom=`calc(${I.thr*100}% - ${I.thr*28}px)`;$('#thv').textContent=Math.round(I.thr*100)+' %'};setThr(I.thr);
+  const setFl=f=>{I.fl=f;$('#bf').textContent='Flaps '+f+'°'};setFl(I.fl);
+  $('#bf').onclick=()=>setFl((I.fl+10)%40);$('#bp').onclick=()=>{paused=!paused;$('#bp').textContent=paused?'Seguir':'Pausa'};
+  let jid=null;const jmove=ev=>{const r=joy.getBoundingClientRect(),dx=(ev.clientX-r.left-r.width/2)/(r.width/2),dy=(ev.clientY-r.top-r.height/2)/(r.height/2),m=Math.hypot(dx,dy),k=m>1?1/m:1;I.a=dx*k;I.e=dy*k;knob.style.transform=`translate(${dx*k*r.width/2}px,${dy*k*r.height/2}px)`};
+  joy.onpointerdown=ev=>{jid=ev.pointerId;joy.setPointerCapture(jid);jmove(ev)};joy.onpointermove=ev=>{if(ev.pointerId===jid)jmove(ev)};
+  joy.onpointerup=joy.onpointercancel=ev=>{if(ev.pointerId!==jid)return;jid=null;I.a=0;I.e=0;knob.style.transform=''};
+  let tid=null;const tmove=ev=>{const r=thr.getBoundingClientRect();setThr(1-(ev.clientY-r.top-14)/(r.height-28))};
+  thr.onpointerdown=ev=>{tid=ev.pointerId;thr.setPointerCapture(tid);tmove(ev)};thr.onpointermove=ev=>{if(ev.pointerId===tid)tmove(ev)};thr.onpointerup=thr.onpointercancel=()=>{tid=null};
+  const kd=ev=>{if(V.v!=='simrun')return;const k=ev.key;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(k))ev.preventDefault();keys[k]=true;
+    if(k==='+'||k==='=')setThr(I.thr+.1);if(k==='-')setThr(I.thr-.1);if(k==='f'||k==='F')setFl((I.fl+10)%40);if(k==='p'||k==='P')$('#bp').click()};
+  const ku=ev=>{keys[ev.key]=false};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+  const finishSim=res=>{ended=true;if(res.st==='ok'){P.sim=P.sim||{};P.sim[M.id]=1;save()}
+    $('#res').innerHTML=`<div class="dlg"><div class="card" role="dialog" aria-modal="true"><span class="pill ${res.st==='ok'?'ok':'bad'}">${res.st==='ok'?'Misión superada':'Misión no superada'}</span><h2 style="margin-top:8px">${M.t}</h2><p>${res.msg}</p><button class="btn" id="rr">Repetir</button><button class="btn alt" id="ro">Elegir otra misión</button></div></div>`;
+    $('#rr').onclick=()=>go({v:'simrun',m:M.id});$('#ro').onclick=()=>go({v:'sim'})};
+  const loop=now=>{if(!run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!paused&&!ended){const kb={e:(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0),a:(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0)};const In={e:jid!=null?I.e:kb.e,a:jid!=null?I.a:kb.a,thr:I.thr,fl:I.fl};
+      for(let i=0;i<4;i++)simStep(S,dt/4,In);
+      if(S.crash)finishSim({st:'fail',msg:S.crash});else{const r=M.check(S,dt,Mx);$('#ovm').textContent=r.msg;$('#mp').style.width=Math.max(0,Math.min(100,(r.p||0)*100))+'%';if(r.st!=='run')finishSim(r)}}
+    $('#ovw').hidden=!S.stalled;
+    if(!S.stalled&&!S.ground&&S.V>163){$('#ovw').hidden=false;$('#ovw').textContent='VNE SUPERADA'}else $('#ovw').textContent='PÉRDIDA';
+    simDrawWorld(cw,S);simDrawPanel(cp,S);
+    $('#sd').innerHTML=[['Potencia',Math.round(I.thr*100)+' %'],['RPM',Math.round(S.ground&&S.V<1?700+I.thr*1600:700+I.thr*1600+S.V*4)],['Flaps',S.fl+'°'],['GS',Math.round(S.V*Math.cos(S.gam*D2R))+' kt'],['Al umbral',nf(Math.hypot(S.x,S.y)/1852)+' NM']].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('');
+    raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+  SIM={stop:()=>{run=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku)}};
+}
 /* ============ VISTAS ============ */
 const mst=id=>(P.mstat||{})[id]||{n:0,ok:0};
 const macc=id=>{const x=mst(id);return x.n?Math.round(x.ok/x.n*100):null};
@@ -1087,6 +1280,7 @@ function vHome(){
 <div class="stats"><div class="stat"><b>${rl}/${totalLes}</b><span>lecciones leídas</span></div><div class="stat"><b>${passed}/${MODS.length}</b><span>tests aprobados</span></div><div class="stat"><b>${wr}</b><span>preguntas por repasar</span></div></div>
 <div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">Tema ${MODS.indexOf(next)} · ${next.t}</p>
 <button class="btn" id="cont">${ni>=0?'Continuar lección':'Hacer el test del tema'}</button></div>
+<button class="btn alt" id="simh">Simulador de vuelo</button>
 <button class="btn alt" id="pmh">Practicar matemáticas</button>
 <button class="btn alt" id="acc">Prueba de acceso (simulacro)</button>
 <button class="btn alt" id="exam">Examen simulado</button>
@@ -1096,6 +1290,7 @@ ${P.exams.length?`<div class="card"><h3 style="margin-top:0">Últimos exámenes<
   $('#exam').onclick=()=>go({v:'tests'});
   $('#acc').onclick=()=>startQuiz('acc');
   $('#pmh').onclick=()=>go({v:'mates'});
+  $('#simh').onclick=()=>go({v:'sim'});
   $('#rev').onclick=()=>startQuiz('wrong');
 }
 function vTemario(){
@@ -1249,7 +1444,7 @@ ${a!=null?`<p class="small" style="margin:6px 0;color:var(--bad)">Tu respuesta: 
 
 function render(){
   try{
-    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
+    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,sim:vSim,simrun:vSimRun,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
   }catch(e){app.innerHTML='<div class="card"><h2>Algo ha fallado</h2><p class="muted">'+String(e.message).replace(/[&<>]/g,'')+'</p></div>';console.error(e)}
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(V.v==='quiz'&&Q&&Q.i>0){askLeave();return}go({v:b.dataset.v})});
