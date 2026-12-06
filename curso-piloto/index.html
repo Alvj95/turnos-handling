@@ -106,6 +106,43 @@ canvas.map{width:100%;height:170px;display:block;border-radius:16px;margin-top:8
 .ped button.hint{border-color:#e0a100;box-shadow:0 0 0 3px #ffd23a;animation:pul .7s infinite alternate}
 @keyframes pul{from{opacity:.35}to{opacity:1}}
 .stars{color:#e0a100;font-size:18px;letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;color:var(--line)}
+/* Simulador a pantalla completa: vertical y horizontal */
+body.fly{padding-bottom:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body.fly nav.bot{display:none}
+body.fly .top{padding:6px 10px;flex:none}
+body.fly .top .brand{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body.fly main{padding:6px 8px;flex:1;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:5px}
+body.fly .simv{flex:1 1 auto;height:auto;min-height:200px;border-radius:12px}
+.tb{display:flex;gap:4px;flex:none}.tb button{min-height:36px;min-width:38px;border:0;border-radius:8px;background:rgba(10,20,32,.45);color:#fff;font-weight:600;font-size:14px;padding:0 9px}
+.tb #bx{display:none}
+body.fly .coach{position:absolute;left:6px;right:6px;top:6px;margin:0;background:rgba(10,20,32,.74);color:#fff;border:0;font-size:14px;min-height:0;padding:6px 8px;z-index:3}
+body.fly .coach:has(#cmsg:empty){display:none}
+body.fly canvas.map{position:absolute;right:8px;left:auto;top:var(--ct,64px);width:112px;height:80px;margin:0;border-radius:12px;opacity:.92;border:2px solid rgba(255,255,255,.6);z-index:2}
+body.fly .ped{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;gap:6px;z-index:2}
+body.fly .ped button{flex:none;min-height:40px;padding:0 10px;font-size:14px;background:rgba(10,20,32,.55);color:#fff;border-color:rgba(255,255,255,.5)}
+body.fly .joy{width:112px}
+body.fly .thr{height:96px}
+body.fly .ovw{top:auto;bottom:45%;z-index:4}
+body.fly .objh{margin:0;font-size:13px}
+body.fly .objl{display:flex;gap:4px;margin:0;flex-wrap:wrap}
+body.fly .objl li{flex:none;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 8px 2px 3px;gap:4px}
+body.fly .ic{width:18px;height:18px;font-size:11px}
+body.fly .simdata{margin:0;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:none}
+body.fly .simdata span{flex:none;font-size:12px;padding:1px 8px;white-space:nowrap}
+body.fly canvas.panel{flex:none;height:192px;aspect-ratio:auto;max-height:none;border-radius:12px}
+body.fly .dlg .card{max-height:calc(100dvh - 24px);overflow:auto}
+body.fly .dlg .objl{flex-direction:column}
+body.fly.land .top{display:none}
+body.fly.land main{max-width:none;display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:8px;row-gap:4px}
+body.fly.land .simv{grid-column:1;grid-row:1/5;min-height:0}
+body.fly.land .objh{grid-column:2;grid-row:1}body.fly.land .objl{grid-column:2;grid-row:2;align-content:start}body.fly.land .simdata{grid-column:2;grid-row:3}
+body.fly.land canvas.panel{grid-column:2;grid-row:4;height:100%;min-height:0}
+body.fly.land .tb{position:absolute;right:6px;top:var(--ct,64px);z-index:3;flex-direction:column}
+body.fly.land .tb #bx{display:block}
+body.fly.land .tb button{min-height:32px}
+body.fly.land canvas.map{width:118px;height:90px;left:8px;right:auto}
+body.fly.land .joy{width:96px}body.fly.land .thr{height:90px}
+body.fly.land .ped{left:auto;right:140px;transform:none;flex-direction:column}
 canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;background:#0b1118;border-radius:16px}
 .tin{flex:1;min-height:50px;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.tin:focus{outline:none;border-color:var(--blue)}
 .glos td:first-child{white-space:nowrap;padding-right:12px}.glos td{font-size:15px}.exp.bad{background:var(--badbg)}
@@ -1303,7 +1340,7 @@ function simCoach(S,I,M,mis){let c=mis.coach?mis.coach(S,I,M):null;if(!c)return{
   if(!o.e)o.e=0;return o}
 function simDrawMap(c,S){
   const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
-  if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#16251a';ctx.fillRect(0,0,W,H);
   const d=Math.hypot(S.x,S.y-RWY_L/2),rng=[2000,4000,8000,16000,32000].find(v=>v>d*1.25)||32000,k=Math.min(W,H)/2/rng,cx=W/2,cy=H/2,P=(x,y)=>[cx+(x-0)*k,cy-(y-RWY_L/2)*k];
   ctx.strokeStyle='rgba(255,255,255,.12)';ctx.lineWidth=1;for(const f of [.5,1]){ctx.beginPath();ctx.arc(cx,cy,rng*f*k,0,7);ctx.stroke()}
@@ -1317,7 +1354,7 @@ function simDrawMap(c,S){
 }
 function simDrawWorld(c,S){
   const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
-  if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);const sk=S.buf?(S.stalled?3.5:1.6):0,F=W*.9,cx=W/2+(Math.random()-.5)*sk*2,cy=H*.45+(Math.random()-.5)*sk*2;
   const th=S.th*D2R,ph=S.ph*D2R,ps=S.psi*D2R,cs=Math.cos(ps),sn=Math.sin(ps),ct=Math.cos(th),st=Math.sin(th),cp=Math.cos(ph),sp=Math.sin(ph),alt=S.h*.3048+1.5;
   const cam=(x,y,z)=>{const dx=x-S.x,dy=y-S.y,dz=z-alt,X1=dx*cs-dy*sn,Y1=dx*sn+dy*cs,f=Y1*ct+dz*st,u=-Y1*st+dz*ct;return[X1*cp-u*sp,X1*sp+u*cp,f]};
@@ -1350,7 +1387,7 @@ function txt(ctx,x,y,r,a,t,sz){ctx.fillStyle='#fff';ctx.font=`600 ${sz}px Barlow
 function arc(ctx,x,y,r,a0,a1,col,w){ctx.beginPath();ctx.arc(x,y,r,(a0-90)*D2R,(a1-90)*D2R);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
 function simDrawPanel(c,S){
   const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
-  if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+  if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   const cw=W/3,ch=H/2,r=Math.min(cw*.42,ch*.36),P=(i)=>[cw*(i%3)+cw/2,ch*Math.floor(i/3)+ch*.44];
   const fs=Math.max(9,r*.2);
@@ -1410,26 +1447,29 @@ function vSim(){
 function vSimRun(){
   navOn('sim');const M=SIMM.find(x=>x.id===V.m)||SIMM[0],li=simLi(),LV=SIML[li];setTop(M.t,()=>go({v:'sim'}));
   app.innerHTML=`<div class="simv"><canvas id="cw" aria-label="Vista exterior"></canvas>
-<div class="ovt" id="ovm"></div><div class="ovw" id="ovw" hidden></div>
-<div class="ovb"><button id="bf">Flaps 0°</button><button id="bs">Sonido</button><button id="bp">Pausa</button></div>
+<div class="ovt" id="ovm" hidden></div><div class="ovw" id="ovw" hidden></div>
+<div class="coach" id="coach"><span class="pill">${li<2?'Instructor':'Misión'}</span><span id="cmsg"></span></div>
+<canvas id="cm" class="map" aria-label="Mapa"></canvas>
+<div class="tb" id="tb"><button id="bx" aria-label="Salir del vuelo">◀</button><button id="bf">Flaps 0°</button><button id="bs" aria-label="Sonido">🔊</button><button id="bp" aria-label="Pausa">❚❚</button></div>
 <div class="joy" id="joy" aria-label="Mando de vuelo"><b class="ja u">▲</b><b class="ja d">▼</b><b class="ja l">◀</b><b class="ja r">▶</b><i id="knob"></i></div>
-<div class="thr" id="thr" aria-label="Gases"><b class="ta u">▲</b><b class="ta d">▼</b><i id="thk"></i><span id="thv">0 %</span></div></div>
-<div class="ped"><button id="pl" aria-label="Pedal izquierdo">◀ Pedal izq.</button><button id="pr" aria-label="Pedal derecho">Pedal dcho. ▶</button></div>
-<div class="coach" id="coach"><span class="pill">${li<2?'Instructor':'Difícil'}</span><span id="cmsg">${li<2?'':'Sin instructor: vuela por tu cuenta.'}</span></div>
-<div class="meter" style="margin:8px 0 4px"><i id="mp" style="width:0%"></i></div>
+<div class="thr" id="thr" aria-label="Gases"><b class="ta u">▲</b><b class="ta d">▼</b><i id="thk"></i><span id="thv">0 %</span></div>
+<div class="ped"><button id="pl" aria-label="Pedal izquierdo">◀ Pedal</button><button id="pr" aria-label="Pedal derecho">Pedal ▶</button></div></div>
+<div class="meter" hidden><i id="mp" style="width:0%"></i></div>
 <div class="objh"><b>Objetivos · nivel ${LV.n}</b><span class="small muted" id="ovs"></span></div><ul class="objl" id="obj"></ul>
 <div class="simdata" id="sd"></div>
 <canvas id="cp" class="panel" aria-label="Panel de instrumentos"></canvas>
-<canvas id="cm" class="map" aria-label="Mapa"></canvas>
 <div id="res"></div>`;
+  document.body.classList.add('fly');const mq=matchMedia('(min-aspect-ratio: 1/1)'),tb=$('#tb'),sv=$('.simv');
+  const lay=()=>{const L=mq.matches;document.body.classList.toggle('land',L);if(L)sv.appendChild(tb);else $('#topRow').appendChild(tb)};lay();mq.addEventListener('change',lay);
+  $('#bx').onclick=()=>go({v:'sim'});
   let S=M.init(),Mx={k:LV.k},cT=0,I={e:0,a:0,r:0,thr:S.thr,fl:S.fl},keys={},paused=true,last=performance.now(),run=true,ended=false,raf=0,snd=P.simSnd!==0,au=null,ped=0;
   if(li===0){S.turb=0;if(S.wind)S.wind={d:S.wind.d,k:Math.round(S.wind.k*.6)}}else if(li===2){S.turb=Math.max(S.turb,.5);if(S.wind)S.wind={d:S.wind.d,k:Math.round(S.wind.k*1.2)}}
   const st={gmax:1,gmin:1,vmax:S.V,vmin:1e9,hmin:S.h,hmax:S.h,stalls:0,spins:0,t:0};
   const cw=$('#cw'),cp=$('#cp'),cm=$('#cm'),knob=$('#knob'),joy=$('#joy'),thr=$('#thr'),thk=$('#thk');
   const setThr=v=>{I.thr=clamp(v,0,1);thk.style.bottom=`calc(${I.thr*100}% - ${I.thr*28}px)`;$('#thv').textContent=Math.round(I.thr*100)+' %'};setThr(I.thr);
   const setFl=f=>{I.fl=f;$('#bf').textContent='Flaps '+f+'°'};setFl(I.fl);
-  const setSnd=v=>{snd=v;P.simSnd=v?1:0;save();$('#bs').textContent=v?'Sonido sí':'Sonido no'};setSnd(snd);
-  $('#bf').onclick=()=>setFl((I.fl+10)%40);$('#bp').onclick=()=>{if(ended)return;paused=!paused;$('#bp').textContent=paused?'Seguir':'Pausa'};$('#bs').onclick=()=>setSnd(!snd);
+  const setSnd=v=>{snd=v;P.simSnd=v?1:0;save();$('#bs').textContent=v?'🔊':'🔇';$('#bs').setAttribute('aria-label',v?'Sonido activado':'Sonido desactivado')};setSnd(snd);
+  $('#bf').onclick=()=>setFl((I.fl+10)%40);$('#bp').onclick=()=>{if(ended)return;paused=!paused;$('#bp').textContent=paused?'▶':'❚❚';$('#bp').setAttribute('aria-label',paused?'Seguir':'Pausa')};$('#bs').onclick=()=>setSnd(!snd);
   let jid=null;const jmove=ev=>{const r=joy.getBoundingClientRect(),dx=(ev.clientX-r.left-r.width/2)/(r.width/2),dy=(ev.clientY-r.top-r.height/2)/(r.height/2),m=Math.hypot(dx,dy),k=m>1?1/m:1;I.a=dx*k;I.e=dy*k;knob.style.transform=`translate(${dx*k*r.width/2}px,${dy*k*r.height/2}px)`};
   joy.onpointerdown=ev=>{jid=ev.pointerId;joy.setPointerCapture(jid);jmove(ev)};joy.onpointermove=ev=>{if(ev.pointerId===jid)jmove(ev)};
   joy.onpointerup=joy.onpointercancel=ev=>{if(ev.pointerId!==jid)return;jid=null;I.a=0;I.e=0;knob.style.transform=''};
@@ -1440,8 +1480,8 @@ function vSimRun(){
     if(k==='+'||k==='=')setThr(I.thr+.1);if(k==='-')setThr(I.thr-.1);if(k==='f'||k==='F')setFl((I.fl+10)%40);if(k==='p'||k==='P')$('#bp').click();if(k==='s'||k==='S')setSnd(!snd)};
   const ku=ev=>{const k=ev.key;keys[k.length===1?k.toLowerCase():k]=false};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
   const dlg=(html)=>{$('#res').innerHTML=`<div class="dlg"><div class="card" role="dialog" aria-modal="true">${html}</div></div>`};
-  dlg(`<span class="pill">Briefing</span><h2 style="margin-top:8px">${M.t}</h2><p class="muted">${M.d}</p><ol class="small" style="padding-left:1.2em">${M.b.map(x=>`<li style="margin-bottom:4px">${x}</li>`).join('')}</ol>${M.ob(S,Mx).length?`<h3>Para superarla</h3><ul class="small" style="padding-left:1.2em;margin-top:0">${M.ob(S,Mx).map(o=>`<li>${o.t.replace(/ \([^)]*\)$/,'')}</li>`).join('')}</ul>`:''}<p class="small"><b>Nivel ${LV.n}:</b> ${LV.d}</p><button class="btn" id="go">Empezar</button><button class="btn alt" id="bk">Volver a las misiones</button>`);
-  $('#go').onclick=()=>{$('#res').innerHTML='';paused=false;$('#bp').textContent='Pausa';last=performance.now();if(!au)au=simAudio()};$('#bk').onclick=()=>go({v:'sim'});
+  dlg(`<span class="pill">Briefing</span><h2 style="margin-top:8px">${M.t}</h2><p class="muted">${M.d}</p><ol class="small" style="padding-left:1.2em">${M.b.map(x=>`<li style="margin-bottom:4px">${x}</li>`).join('')}</ol>${M.ob(S,Mx).length?`<h3>Para superarla</h3><ul class="small" style="padding-left:1.2em;margin-top:0">${M.ob(S,Mx).map(o=>`<li>${o.t.replace(/ \([^)]*\)$/,'')}</li>`).join('')}</ul>`:''}<p class="small"><b>Nivel ${LV.n}:</b> ${LV.d}</p><button class="btn" id="go">Empezar</button><button class="btn alt" id="bkm">Volver a las misiones</button>`);
+  $('#go').onclick=()=>{$('#res').innerHTML='';paused=false;$('#bp').textContent='❚❚';last=performance.now();if(!au)au=simAudio()};$('#bkm').onclick=()=>go({v:'sim'});
   const finishSim=res=>{ended=true;if(au)au.set(0,0,false,false);showObj();clearHints();if(res.st==='ok'){P.simL=P.simL||{};P.simL[M.id]=Math.max(P.simL[M.id]||0,li+1);save()}
     const mm=Math.floor(st.t/60)+':'+String(Math.floor(st.t%60)).padStart(2,'0');
     dlg(`<span class="pill ${res.st==='ok'?'ok':'bad'}">${res.st==='ok'?'Misión superada':'Misión no superada'}</span><h2 style="margin-top:8px">${M.t}</h2><p class="small muted" style="margin:0">Nivel ${LV.n}</p><p>${res.msg}</p>
@@ -1453,9 +1493,10 @@ ${res.st==='ok'?(li<2?`<p class="small"><b>¡Bien hecho!</b> Ahora prueba en niv
   const ico=o=>o===true?'<span class="ic ok">✓</span>':o===false?'<span class="ic bad">✗</span>':'<span class="ic">○</span>';
   const showObj=()=>{const L=M.ob(S,Mx);$('#obj').innerHTML=L.length?L.map(o=>`<li>${ico(o.ok)}<span>${o.t}</span></li>`).join(''):'<li><span class="small muted">Vuelo libre: sin objetivos.</span></li>';$('#ovs').textContent=L.length?L.filter(o=>o.ok===true).length+' de '+L.length+' cumplidos':''};
   const hintEls=[...document.querySelectorAll('.ja,.ta')],clearHints=()=>{hintEls.forEach(e=>e.classList.remove('on'));['#pl','#pr'].forEach(id=>$(id).classList.remove('hint'))};
-  const showCoach=(In)=>{if(li===2)return;const c=simCoach(S,In,Mx,M);$('#cmsg').textContent=c.m||'';clearHints();if(li!==0||ended)return;
+  const showCoach=(In)=>{if(li===2){$('#cmsg').textContent=Mx.msg||'';return}const c=simCoach(S,In,Mx,M);$('#cmsg').textContent=c.m||'';clearHints();if(li!==0||ended)return;
     const on=(sel)=>document.querySelector(sel).classList.add('on');if(c.e>0)on('.ja.d');if(c.e<0)on('.ja.u');if(c.a>0)on('.ja.r');if(c.a<0)on('.ja.l');if(c.thr>0)on('.ta.u');if(c.thr<0)on('.ta.d');if(c.r>0)$('#pr').classList.add('hint');if(c.r<0)$('#pl').classList.add('hint')};
   showObj();
+  const coachEl=$('#coach'),fitCoach=()=>{const h=coachEl.offsetHeight;sv.style.setProperty('--ct',(h?h+12:8)+'px')};new ResizeObserver(fitCoach).observe(coachEl);
   const ovw=$('#ovw'),setW=(t,c)=>{if(!t){ovw.hidden=true;return}ovw.hidden=false;ovw.textContent=t;ovw.className='ovw'+(c?' '+c:'')};
   const loop=now=>{if(!run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
     if(!paused&&!ended){const kb={e:(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0),a:(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),r:(keys.x?1:0)-(keys.z?1:0)};
@@ -1463,14 +1504,14 @@ ${res.st==='ok'?(li<2?`<p class="small"><b>¡Bien hecho!</b> Ahora prueba en niv
       for(let i=0;i<4;i++)simStep(S,dt/4,In);
       st.t+=dt;if(!S.ground){st.gmax=Math.max(st.gmax,S.nz);st.gmin=Math.min(st.gmin,S.nz);st.vmin=Math.min(st.vmin,S.V)}st.vmax=Math.max(st.vmax,S.V);st.hmin=Math.min(st.hmin,S.h);st.hmax=Math.max(st.hmax,S.h);
       if(S.stalled&&!wasSt&&!S.spin)st.stalls++;if(S.spin&&!wasSp)st.spins++;
-      if(S.crash)finishSim({st:'fail',msg:S.crash});else{const r=M.check(S,dt,Mx);$('#ovm').textContent=r.msg;$('#mp').style.width=clamp((r.p||0)*100,0,100)+'%';cT-=dt;if(cT<=0&&r.st==='run'){cT=.4;showObj();showCoach(In)}if(r.st!=='run')finishSim(r)}
+      if(S.crash)finishSim({st:'fail',msg:S.crash});else{const r=M.check(S,dt,Mx);Mx.msg=r.msg;$('#mp').style.width=clamp((r.p||0)*100,0,100)+'%';cT-=dt;if(cT<=0&&r.st==='run'){cT=.4;showObj();showCoach(In)}if(r.st!=='run')finishSim(r)}
       if(au&&!ended)au.set(simRpm(S,I),S.eng===false?0:I.thr,S.warn&&!S.ground,snd)}
     if(S.spin)setW('BARRENA');else if(S.stalled)setW('PÉRDIDA');else if(S.eng===false&&!S.ground&&Mx.fail&&S.t<12)setW('FALLO DE MOTOR');else if(!S.ground&&S.V>VNE)setW('VNE SUPERADA');else if(S.nz>3.8)setW('CARGA '+nf(S.nz)+' g');else if(S.warn&&!S.ground)setW('AVISO DE PÉRDIDA','am');else setW('');
     simDrawWorld(cw,S);simDrawPanel(cp,S);simDrawMap(cm,S);
     $('#sd').innerHTML=[['Potencia',S.eng===false?'—':Math.round(I.thr*100)+' %'],['RPM',simRpm(S,I)],['Flaps',S.fl+'°'],['Carga',nf(S.nz)+' g'],['Ángulo de ataque',Math.round(S.al)+'°'],['GS',Math.round(S.ground?(S.gsk??S.V):S.V*Math.cos(S.gam*D2R))+' kt'],['A la pista',nf(Math.hypot(S.x,S.y)/1852)+' NM']].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('');
     raf=requestAnimationFrame(loop)};
   raf=requestAnimationFrame(loop);
-  SIM={stop:()=>{run=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);if(au)au.close()}};
+  SIM={stop:()=>{run=false;document.body.classList.remove('fly','land');mq.removeEventListener('change',lay);cancelAnimationFrame(raf);window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);if(au)au.close()}};
 }
 /* ============ VISTAS ============ */
 const mst=id=>(P.mstat||{})[id]||{n:0,ok:0};
