@@ -94,6 +94,18 @@ figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:4px}
 .ovw.am{background:#f2b705;color:#1b1400}
 .ped{display:flex;gap:8px;margin-top:8px;touch-action:none;user-select:none;-webkit-user-select:none}.ped button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:600;font-size:15px;touch-action:none}.ped button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 canvas.map{width:100%;height:170px;display:block;border-radius:16px;margin-top:8px}
+.coach{display:flex;gap:8px;align-items:flex-start;background:var(--tip);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-top:8px;font-size:15px;font-weight:600;line-height:1.35;min-height:3.3em}
+.coach .pill{flex:none;background:var(--blue);color:#fff}
+.objh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px}
+.objl{list-style:none;padding:0;margin:6px 0 8px;display:grid;gap:5px}.objl li{display:flex;gap:8px;align-items:center;font-size:14px}
+.ic{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;font-weight:700;background:var(--line);color:var(--mut)}.ic.ok{background:var(--ok);color:#fff}.ic.bad{background:var(--bad);color:#fff}
+.ja,.ta{position:absolute;color:#ffd23a;font-size:24px;line-height:1;opacity:0;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none;z-index:2}
+.ja.on,.ta.on{opacity:1;animation:pul .7s infinite alternate}
+.ja.u{top:3px;left:50%;transform:translateX(-50%)}.ja.d{bottom:3px;left:50%;transform:translateX(-50%)}.ja.l{left:4px;top:50%;transform:translateY(-50%)}.ja.r{right:4px;top:50%;transform:translateY(-50%)}
+.ta.u{left:-30px;top:0}.ta.d{left:-30px;bottom:0}
+.ped button.hint{border-color:#e0a100;box-shadow:0 0 0 3px #ffd23a;animation:pul .7s infinite alternate}
+@keyframes pul{from{opacity:.35}to{opacity:1}}
+.stars{color:#e0a100;font-size:18px;letter-spacing:1px;white-space:nowrap}.stars i{font-style:normal;color:var(--line)}
 canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;background:#0b1118;border-radius:16px}
 .tin{flex:1;min-height:50px;font:inherit;font-size:18px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}.tin:focus{outline:none;border-color:var(--blue)}
 .glos td:first-child{white-space:nowrap;padding-right:12px}.glos td{font-size:15px}.exp.bad{background:var(--badbg)}
@@ -1071,7 +1083,7 @@ const IM={hm:'text',dur:'text',str:'text',hdg:'numeric',num:'decimal'};
 
 /* ============ SIMULADOR DE VUELO ============ */
 let SIM=null;
-const D2R=Math.PI/180,R2D=180/Math.PI,KT2FPS=1.68781,KT2MS=0.514444,G_KT=19.07,RWY_L=1200,RWY_W=30,VNE=163,AL_CR=16;
+const D2R=Math.PI/180,R2D=180/Math.PI,KT2FPS=1.68781,KT2MS=0.514444,G_KT=19.07,RWY_L=1600,RWY_W=30,VNE=163,AL_CR=16;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const vs0=f=>48-8*f/30;
 const alphaReq=S=>15*(vs0(S.fl)/Math.max(S.V,5))**2/Math.max(.2,Math.cos(S.ph*D2R));
@@ -1088,7 +1100,7 @@ function simStep(S,dt,I){
   let wx=0,wy=0;if(S.wind){const a=(S.wind.d+180)*D2R;wx=S.wind.k*KT2MS*Math.sin(a);wy=S.wind.k*KT2MS*Math.cos(a)}
   if(S.ground){
     S.ph=0;S.slip=0;S.al=S.th;S.nz=1;S.warn=false;S.buf=false;if(S.V>1)S.psi+=(I.a*6+r*10)*dt;
-    const brake=(S.landed||S.thr<.02)&&S.V>0?2.5:0;
+    const brake=S.V>0?(S.landed?5:S.thr<.02?2.5:0):0;
     S.V=Math.max(0,S.V+(thrustA(S)-.3-2.2*(S.V/120)**2-brake)*dt);
     if(S.V>40)S.th=clamp(S.th+I.e*8*dt,0,15);else S.th=Math.max(0,S.th-5*dt);
     S.gam=0;S.vs=0;S.rate=S.V>1?I.a*6+r*10:0;
@@ -1115,8 +1127,8 @@ function simStep(S,dt,I){
     if(LW>5.7)S.crash='Fallo estructural: has tirado con demasiada fuerza a alta velocidad ('+nf(LW)+' g; el límite de una avioneta de categoría normal es +3,8 g).';
     if(S.V>200)S.crash='Fallo estructural por exceso de velocidad: has superado con creces la VNE ('+VNE+' kt).';
     S.gam=clamp(S.gam+(9.81/Vms)*(LW*Math.cos(S.ph*D2R)-Math.cos(S.gam*D2R))*R2D*dt,-89,89);
-    S.V=Math.max(10,S.V+(thrustA(S)-dragA(S,LW)-G_KT*Math.sin(S.gam*D2R))*dt);
-    S.rate=9.81*LW*Math.sin(S.ph*D2R)/(Vms*Math.cos(S.gam*D2R))*R2D+r*4;S.psi+=S.rate*dt;S.slip=r;
+    {const dV=thrustA(S)-dragA(S,LW)-G_KT*Math.sin(S.gam*D2R);S.V=Math.max(10,S.V+dV*dt);S.acc=(S.acc||0)+(dV-(S.acc||0))*Math.min(1,dt*2)}
+    const b0=S.beta||0;S.beta=clamp(b0+(r?r*10:-b0*1.5)*dt,-15,15);S.rate=9.81*LW*Math.sin(S.ph*D2R)/(Vms*Math.cos(S.gam*D2R))*R2D;S.psi+=S.rate*dt+(S.beta-b0);S.slip=r;
     S.h+=(S.V*KT2FPS*Math.sin(S.gam*D2R)+S.gw*3.28)*dt;
     S.warn=al>13.5;S.buf=al>14.5||S.stalled;
   }
@@ -1126,93 +1138,169 @@ function simStep(S,dt,I){
       S.h=0;S.touch={vs:Math.round(vsi),bank:Math.round(Math.abs(S.ph)),onR,y:Math.round(S.y),x:Math.round(S.x),V:Math.round(S.V),pitch:S.th,crab};
       if(S.spin||vsi<-700||Math.abs(S.ph)>15||S.th<-3)S.crash='Impacto demasiado fuerte o con mala actitud ('+Math.round(vsi)+' ft/min, '+Math.round(Math.abs(S.ph))+'° de alabeo).';
       else if(!onR)S.crash='Has tomado tierra fuera de la pista.';
-      else{S.ground=true;S.landed=true;S.ph=0;S.stalled=false;S.gam=0}}
+      else{S.ground=true;S.landed=true;S.ph=0;S.stalled=false;S.gam=0;S.beta=0}}
   }
   S.psi=((S.psi%360)+360)%360;
   if(S.ground){const gs=(S.gsk??S.V)*KT2MS;S.x+=gs*Math.sin(S.psi*D2R)*dt;S.y+=gs*Math.cos(S.psi*D2R)*dt}
-  else{const gs=S.V*KT2MS*Math.cos(S.gam*D2R);S.x+=(gs*Math.sin(S.psi*D2R)+wx)*dt;S.y+=(gs*Math.cos(S.psi*D2R)+wy)*dt}
+  else{const gs=S.V*KT2MS*Math.cos(S.gam*D2R),tk=(S.psi-(S.beta||0))*D2R;S.x+=(gs*Math.sin(tk)+wx)*dt;S.y+=(gs*Math.cos(tk)+wy)*dt}
   if(S.t-(S.trT||-9)>1){S.trT=S.t;S.trail.push([S.x,S.y]);if(S.trail.length>900)S.trail.shift()}
   if(S.ground&&!S.landed&&Math.abs(S.x)>RWY_W/2)S.crash='Te has salido de la pista durante la carrera de despegue.';
   if(S.ground&&S.landed&&S.V>5&&(Math.abs(S.x)>RWY_W/2||S.y>RWY_L))S.crash='Te has salido de la pista en la carrera de aterrizaje.';
 }
 const angD=(a,b)=>{let d=((a-b)%360+540)%360-180;return Math.abs(d)};
-const landEval=(S,maxCrab)=>{const T=S.touch;if(T.vs<-500||T.bank>8)return{st:'fail',msg:'Has aterrizado, pero duro ('+T.vs+' ft/min, '+T.bank+'° de alabeo). Recoge el morro (flare) justo antes de tocar.'};
-  if(maxCrab&&T.crab>maxCrab)return{st:'fail',msg:'Has tocado con el morro desviado '+T.crab+'° respecto a la pista (cangrejo). Justo antes de tocar, alinea el morro con el eje usando el pedal.'};
+const hErr=(from,to)=>((to-from)%360+540)%360-180;
+const SIML=[{n:'Fácil',k:1.5,d:'El instructor te dice qué hacer y te marca con flechas qué control mover. Márgenes amplios y sin turbulencia.'},{n:'Normal',k:1,d:'El instructor te corrige con mensajes, sin flechas. Márgenes de examen.'},{n:'Difícil',k:.7,d:'Sin ayudas, con turbulencia y márgenes estrictos.'}];
+const landLim=M=>Math.round(Math.min(650,500*M.k));
+const landEval=(S,M,maxCrab)=>{const T=S.touch,L=landLim(M);if(T.vs<-L)return{st:'fail',msg:'Has aterrizado, pero duro ('+T.vs+' ft/min; máximo '+L+'). Recoge el morro (flare) justo antes de tocar.'};if(T.bank>8*M.k)return{st:'fail',msg:'Has tocado con las alas inclinadas ('+T.bank+'°; máximo '+Math.round(8*M.k)+'°). Nivela las alas antes de tocar.'};
+  if(maxCrab&&T.crab>maxCrab)return{st:'fail',msg:'Has tocado con el morro desviado '+T.crab+'° respecto a la pista (cangrejo; máximo '+Math.round(maxCrab)+'°). Justo antes de tocar, alinea el morro con el eje usando el pedal.'};
   if(Math.abs(T.x)>8)return{st:'ok',msg:'Aterrizaje válido ('+T.vs+' ft/min), aunque a '+Math.abs(T.x)+' m del eje. Intenta tocar sobre la línea central.'};
   return{st:'ok',msg:'¡Aterrizaje correcto! Toma a '+T.vs+' ft/min, '+T.V+' kt, a '+T.y+' m del umbral.'}};
+const longFail=S=>!S.landed&&S.y>RWY_L*.45&&S.h>25?{st:'fail',msg:'Has llegado demasiado alto o largo: ya has pasado casi la mitad de la pista sin tocar. En un avión real harías motor y al aire (frustrar la toma). Sigue la senda del PAPI y repite.'}:null;
+const gpH=S=>Math.tan(3*D2R)*(Math.max(0,-S.y)+300)/.3048;
 const glideMsg=S=>{const d=Math.max(1,-S.y),ang=Math.atan2(S.h*.3048,d+300)*R2D;return S.y<0?`Senda ${ang>3.5?'alta':ang<2.5?'baja':'correcta'} (${nf(ang)}°) · ${nf(d/1852)} NM al umbral`:'Sobre la pista: reduce gases y recoge el morro suavemente.'};
-const stallCheck=(lim)=>(S,dt,M)=>{if(S.stalled&&M.sh==null)M.sh=S.h;if(M.sh!=null)M.mh=Math.min(M.mh??1e9,S.h);if(S.h<1000)return{st:'fail',msg:'Has bajado de 1.000 ft sin recuperar.'};
+const crabA=S=>S.wind?Math.asin(clamp(S.wind.k*Math.sin(S.wind.d*D2R)/Math.max(40,S.V),-1,1))*R2D:0;
+const landObs=(S,M,crab)=>[{t:'Sigue la senda de 3° (PAPI 2 blancas y 2 rojas)',ok:S.landed?true:S.y<0?Math.abs(S.h-gpH(S))<120*M.k:null},{t:'Alineado con la pista (±'+Math.round(20*M.k)+' m)',ok:Math.abs(S.x)<20*M.k},
+  {t:'Toma suave (menos de '+landLim(M)+' ft/min)',ok:S.landed?S.touch.vs>=-landLim(M):null},...(crab?[{t:'Morro alineado al tocar (menos de '+Math.round(crab)+'°)',ok:S.landed?S.touch.crab<=crab:null}]:[])];
+/* Instructor para la aproximación y el aterrizaje */
+const coachLand=(S,I,M,align)=>{if(S.ground)return{m:S.V>5?'En tierra: gases a ralentí y mantén el centro de la pista.':'¡Avión detenido!',thr:I.thr>.05?-1:0};
+  if(M.allowGA&&(S.y>RWY_L*.45&&S.h>25||M.ga))return(M.ga=S.h<300)?{m:'¡Toma demasiado larga! Motor y al aire: gases a fondo, morro a unos 8° y flaps a 10°.',thr:I.thr<.95?1:0,e:S.th<7?1:S.th>10?-1:0,a:Math.abs(S.ph)>4?-Math.sign(S.ph):0}:(M.turn=0,{m:'Motor y al aire completado: empieza otro circuito.'});
+  if((S.h<25&&S.y>-150)||(S.y>-30&&S.h<70)){const th=I.thr>.05?-1:0,low=S.h<25,fl=low&&S.vs<-250&&S.th<8;
+    const td=crabA(S)-clamp(S.x/10,-20,20),trk=S.psi-(S.beta||0),bErr=-td-(S.beta||0),tErr=hErr(trk,td),r=align&&low&&Math.abs(bErr)>1?Math.sign(bErr):0,a=Math.abs(tErr)>1.5?Math.sign(tErr):Math.abs(S.ph)>4?-Math.sign(S.ph):0,ms=[];
+    const e=fl?1:!low&&S.th>3?-1:!low&&S.th<-2?1:0;
+    if(th)ms.push('Sobre la pista: gases a ralentí.');if(fl)ms.push('¡Flare! Sube el morro poco a poco hasta unos 6-8°.');else if(!low)ms.push(e<0?'Baja un poco el morro (unos 0-2°) y prepárate para el flare a unos 20 ft.':e>0?'Sube un poco el morro (unos 0-2°).':'Mantén el morro así; a unos 20 ft empieza el flare.');
+    if(r)ms.push('Pedal '+(r>0?'DERECHO':'IZQUIERDO')+' para alinear el morro con la pista.');if(a&&Math.abs(tErr)>1.5)ms.push('Mando a la '+(a<0?'izquierda':'derecha')+(align?' (ala hacia el viento)':'')+' para volver al centro.');
+    return{m:ms.length?ms.join(' '):'Bien: mantén el morro arriba y deja que toque.',e,thr:th,r,a}}
+  const T=Object.assign({},S,{V:72,ph:0}),thrN=S.eng===false?null:clamp((dragA(T,1)-G_KT*Math.sin(3*D2R))/(4.6*(1-(72/175)**2)),0,1);
+  return{t:{thrN,vsNom:S.y<0?-S.V*KT2FPS*60*Math.sin(3*D2R):0,V:72,vt:6,pitchSpeed:true,thMin:-6,thMax:5,h:gpH(S),ht:60,altThr:true,psi:crabA(S)-clamp(S.x/6,-30,30),maxb:20,fl:S.y>-3000&&!(gpH(S)-S.h<-60&&I.thr<=.01)?20:null}}};
+const stallCoach=(fl)=>(S,I,M)=>{if(M.sh==null){if(I.thr>.05)return{m:'Primero, gases a ralentí.',thr:-1};if(S.vs<-150)return{m:'Estás perdiendo altura: sube un poco el morro.',e:1};return{m:S.warn?'Suena el aviso de pérdida: sigue tirando suavemente hasta que el avión entre en pérdida.':'Levanta el morro poco a poco para mantener la altitud mientras baja la velocidad.',e:1}}
+  if(S.stalled)return{m:'¡PÉRDIDA! Empuja (morro abajo)'+(Math.abs(S.ph)>8?', nivela las alas':'')+' y gases a fondo.',e:-1,a:Math.abs(S.ph)>8?-Math.sign(S.ph):0,thr:I.thr<.95?1:0};
+  if(fl&&S.fl>20)return{m:'Sube los flaps a 20° (botón Flaps).'};
+  if(I.thr<.95)return{m:'Gases a fondo.',thr:1};
+  if(S.al>13)return{m:'¡Cuidado! No tires tanto o volverás a entrar en pérdida.',e:-1};
+  if(Math.abs(S.ph)>8)return{m:'Nivela las alas.',a:-Math.sign(S.ph)};
+  return{m:S.vs<0?'Recoge el morro con suavidad hasta dejar de bajar.':'Bien: sigue así.',e:S.vs<0?1:0}};
+const stallCheck=(S,dt,M)=>{const lim=Math.round(300*M.k);if(S.stalled&&M.sh==null)M.sh=S.h;if(M.sh!=null)M.mh=Math.min(M.mh??1e9,S.h);if(S.h<1000)return{st:'fail',msg:'Has bajado de 1.000 ft sin recuperar.'};
   if(S.spin)return{st:'fail',msg:'El avión ha entrado en barrena por seguir tirando con un ala caída. Practica la misión de barrena para aprender a salir.'};
-  if(M.sh==null)return{st:'run',msg:S.warn?'Suena el aviso de pérdida: sigue levantando el morro poco a poco, sin perder altitud.':'Gases a ralentí y levanta el morro poco a poco para mantener la altitud mientras pierdes velocidad.',p:Math.max(0,(90-S.V)/45)*.5};
-  if(!S.stalled&&S.vs>=0&&S.V>60){const l=Math.max(0,Math.round(M.sh-M.mh));return l<=lim?{st:'ok',msg:'¡Recuperada perdiendo '+l+' ft!'+(S.stCount>1?' Ojo: has tenido una pérdida secundaria por tirar demasiado pronto.':'')}:{st:'fail',msg:'Recuperada, pero perdiste '+l+' ft (máximo '+lim+'). Baja el morro en cuanto entres en pérdida y da potencia.'}}
-  return{st:'run',msg:S.stalled?'¡PÉRDIDA! Morro abajo, alas niveladas, potencia a fondo.':'Ya vuela: recoge el morro con suavidad (sin volver a entrar en pérdida) hasta dejar de descender.',p:.6}};
+  if(M.sh==null)return{st:'run',msg:'Fase 1: provoca la pérdida (gases a ralentí y morro arriba manteniendo la altitud).',p:Math.max(0,(90-S.V)/45)*.5};
+  if(!S.stalled&&S.vs>=0&&S.V>60){const l=Math.max(0,Math.round(M.sh-M.mh));return l<=lim?{st:'ok',msg:'¡Recuperada perdiendo '+l+' ft (máximo '+lim+')!'+(S.stCount>1?' Ojo: has tenido una pérdida secundaria por tirar demasiado pronto.':'')}:{st:'fail',msg:'Recuperada, pero perdiste '+l+' ft (máximo '+lim+'). Baja el morro en cuanto entres en pérdida y da potencia.'}}
+  return{st:'run',msg:S.stalled?'Fase 2: ¡PÉRDIDA! Recupera.':'Fase 3: sal del descenso sin volver a entrar en pérdida.',p:.6}};
+const stallObs=(S,M)=>{const lim=Math.round(300*M.k),l=M.sh!=null?Math.max(0,Math.round(M.sh-(M.mh??S.h))):0;return[{t:'Entrar en pérdida',ok:M.sh!=null?true:null},{t:'Recuperar: sin pérdida y sin descender',ok:M.sh==null?null:!S.stalled&&S.vs>=0?true:null},{t:'Perder menos de '+lim+' ft'+(M.sh!=null?' (llevas '+l+')':''),ok:M.sh==null?null:l<=lim}]};
 const SIMM=[
 {id:'libre',g:'Vuelo libre',t:'Vuelo libre',d:'Vuela a tu aire a 3.000 ft. Prueba virajes, ascensos, la pérdida o vuelve a la pista para aterrizar.',init:()=>simState({V:105,h:3000,y:-9000,psi:0,gam:0}),
  b:['La pista está al norte (rumbo 360), a unas 5 NM. Mira el mapa.','Prueba lo que quieras: virajes, pérdidas, barrenas, planeos o una aproximación.','Para aterrizar: alinéate con la pista, flaps 20-30, unos 65-70 kt y sigue el PAPI.'],
- check:S=>({st:'run',msg:'Vuelo libre · '+nf(Math.hypot(S.x,S.y)/1852)+' NM a la pista',p:0})},
+ check:S=>({st:'run',msg:'Vuelo libre · '+nf(Math.hypot(S.x,S.y)/1852)+' NM a la pista',p:0}),ob:()=>[],
+ coach:(S,I,M)=>S.y<-2500&&S.h<1800&&angD(S.psi,0)<40?coachLand(S,I,M):{m:'Vuelo libre: aquí no hay objetivos. Si te acercas a la pista alineado y por debajo de 1.800 ft, te ayudaré a aterrizar.'}},
 {id:'despegue',g:'Maniobras básicas',t:'1. Despegue',d:'Potencia a fondo, mantén el eje de la pista, rota a 55 kt y sube a 1.000 ft con rumbo 360.',init:()=>simState({ground:true,y:40,psi:0}),
  b:['Gases a fondo (barra de la derecha arriba).','Mantén el centro de la pista con los pedales o el mando lateral.','A 55 kt tira suavemente: unos 10° de morro arriba. El avión se va al aire solo.','Sube a 75 kt (VY, la de mejor régimen de ascenso).'],
- check:S=>S.h>=1000?(angD(S.psi,0)<=15?{st:'ok',msg:'¡Despegue correcto! Has llegado a 1.000 ft con rumbo '+h3(Math.round(S.psi))+'.'}:{st:'fail',msg:'Has subido, pero con rumbo '+h3(Math.round(S.psi))+': mantén el eje de pista (360 ± 15°).'})
-  :{st:'run',msg:S.ground?(S.V<50?'Gases a fondo y mantén el centro de la pista.':'A 55 kt tira suavemente del mando para rotar.'):'Sube a unos 75 kt (VY) hasta 1.000 ft.',p:S.h/1000}},
-{id:'recto',g:'Maniobras básicas',t:'2. Vuelo recto y nivelado',d:'Mantén 3.000 ± 100 ft y rumbo 090 ± 10° durante 60 segundos en total.',init:()=>simState({V:105,h:3000,psi:90,y:-20000,gam:0,turb:.4}),
+ check:(S,dt,M)=>S.h>=1000?(angD(S.psi,0)<=15*M.k?{st:'ok',msg:'¡Despegue correcto! Has llegado a 1.000 ft con rumbo '+h3(Math.round(S.psi)%360)+'.'}:{st:'fail',msg:'Has subido, pero con rumbo '+h3(Math.round(S.psi)%360)+': mantén el eje de pista (360 ± '+Math.round(15*M.k)+'°).'})
+  :{st:'run',msg:S.ground?(S.V<50?'Carrera de despegue: '+Math.round(S.V)+' kt':'Rotación a 55 kt'):'Ascenso inicial · '+Math.round(S.h)+' ft',p:S.h/1000},
+ ob:(S,M)=>[{t:'Mantener el eje de la pista',ok:S.ground?Math.abs(S.x)<6:true},{t:'Despegar (rotar a 55 kt)',ok:S.ground?null:true},{t:'Rumbo 360 ± '+Math.round(15*M.k)+'°',ok:angD(S.psi,0)<=15*M.k},{t:'Llegar a 1.000 ft ('+Math.round(S.h)+')',ok:S.h>=1000?true:null}],
+ coach:(S,I)=>{if(S.ground){if(I.thr<.95)return{m:'Gases a fondo: lleva la barra de potencia arriba del todo.',thr:1};{const c=Math.abs(S.x)>3?-Math.sign(S.x):angD(S.psi,0)>3?Math.sign(hErr(S.psi,0)):0;if(c)return{m:'Te desvías del centro: corrige hacia la '+(c<0?'izquierda':'derecha')+' con el pedal o el mando.',r:c,a:c}}
+   return S.V<53?{m:'Bien. Espera a 55 kt para rotar ('+Math.round(S.V)+' kt).'}:{m:'¡55 kt! Tira suavemente del mando para levantar el morro.',e:1}}
+  if(S.h<200)return S.th<6?{m:'Ya vuelas: mantén el morro unos 8° arriba y deja que el avión acelere.',e:1}:S.th>11?{m:'Demasiado morro arriba: bájalo un poco (unos 8°).',e:-1}:{m:'¡En el aire! Mantén unos 8° de morro arriba y las alas niveladas.',a:Math.abs(S.ph)>4?-Math.sign(S.ph):0}
+  return{t:{thr:1,V:75,vt:5,pitchSpeed:true,psi:0,maxb:10}}}},
+{id:'recto',g:'Maniobras básicas',t:'2. Vuelo recto y nivelado',d:'Mantén 3.000 ft y rumbo 090 durante 60 segundos en total.',init:()=>simState({V:105,h:3000,psi:90,y:-20000,gam:0,turb:.4}),
  b:['Hay turbulencia ligera: el avión se moverá solo.','Mira fuera: el morro sobre el horizonte. Comprueba altímetro y rumbo cada pocos segundos.','Corrige con movimientos pequeños: con el mando, poco y pronto.'],
- check:(S,dt,M)=>{const ok=Math.abs(S.h-3000)<=100&&angD(S.psi,90)<=10;if(ok)M.acc=(M.acc||0)+dt;if(Math.abs(S.h-3000)>500)return{st:'fail',msg:'Te has desviado más de 500 ft. Mira el horizonte artificial y el altímetro.'};
-  return M.acc>=60?{st:'ok',msg:'¡Muy bien! 60 s dentro de tolerancia.'}:{st:'run',msg:(ok?'Dentro de tolerancia':'Fuera de tolerancia')+' · '+Math.floor(M.acc||0)+' / 60 s',p:(M.acc||0)/60}}},
-{id:'ascenso',g:'Maniobras básicas',t:'3. Ascenso',d:'Sube de 1.500 a 4.000 ft manteniendo entre 70 y 85 kt (cerca de VY) al menos el 60 % del tiempo.',init:()=>simState({V:90,h:1500,y:-20000,gam:0}),
+ check:(S,dt,M)=>{const ok=Math.abs(S.h-3000)<=100*M.k&&angD(S.psi,90)<=10*M.k;if(ok)M.acc=(M.acc||0)+dt;if(Math.abs(S.h-3000)>500)return{st:'fail',msg:'Te has desviado más de 500 ft. Mira el horizonte artificial y el altímetro.'};
+  return M.acc>=60?{st:'ok',msg:'¡Muy bien! 60 s dentro de tolerancia.'}:{st:'run',msg:(ok?'Dentro de tolerancia':'Fuera de tolerancia: el tiempo no cuenta')+' · '+Math.floor(M.acc||0)+' / 60 s',p:(M.acc||0)/60}},
+ ob:(S,M)=>[{t:'Altitud 3.000 ± '+Math.round(100*M.k)+' ft ('+Math.round(S.h)+')',ok:Math.abs(S.h-3000)<=100*M.k},{t:'Rumbo 090 ± '+Math.round(10*M.k)+'° ('+h3(Math.round(S.psi)%360)+')',ok:angD(S.psi,90)<=10*M.k},{t:'60 s dentro de los márgenes ('+Math.floor(M.acc||0)+')',ok:(M.acc||0)>=60?true:null}],
+ coach:()=>({t:{h:3000,ht:40,psi:90,maxb:10}})},
+{id:'ascenso',g:'Maniobras básicas',t:'3. Ascenso',d:'Sube de 1.500 a 4.000 ft manteniendo la velocidad cerca de VY (75 kt) al menos el 60 % del tiempo.',init:()=>simState({V:90,h:1500,y:-20000,gam:0}),
  b:['Potencia a fondo.','La velocidad se controla con el morro: si vas rápido, sube el morro; si vas lento, bájalo.','Espera unos segundos a que el anemómetro se estabilice antes de corregir otra vez.'],
- check:(S,dt,M)=>{M.tt=(M.tt||0)+dt;if(S.V>=70&&S.V<=85)M.tin=(M.tin||0)+dt;const pc=Math.round((M.tin||0)/M.tt*100);
-  if(S.h>=4000)return pc>=60?{st:'ok',msg:'¡Ascenso correcto! '+pc+' % del tiempo entre 70 y 85 kt.'}:{st:'fail',msg:'Has llegado, pero solo el '+pc+' % del tiempo entre 70 y 85 kt. Controla la velocidad con el morro.'};
-  if(S.h<800)return{st:'fail',msg:'Has bajado demasiado.'};return{st:'run',msg:'Potencia a fondo y morro arriba hasta 75 kt · '+pc+' % en velocidad',p:(S.h-1500)/2500}}},
-{id:'viraje',g:'Maniobras básicas',t:'4. Viraje',d:'Vira hasta rumbo 270 manteniendo 3.000 ± 150 ft y termina con las alas niveladas.',init:()=>simState({V:100,h:3000,psi:0,y:-20000,gam:0}),
+ check:(S,dt,M)=>{const lo=Math.round(77.5-7.5*M.k),hi=Math.round(77.5+7.5*M.k);M.tt=(M.tt||0)+dt;if(S.V>=lo&&S.V<=hi)M.tin=(M.tin||0)+dt;const pc=Math.round((M.tin||0)/M.tt*100);
+  if(S.h>=4000)return pc>=60?{st:'ok',msg:'¡Ascenso correcto! '+pc+' % del tiempo entre '+lo+' y '+hi+' kt.'}:{st:'fail',msg:'Has llegado, pero solo el '+pc+' % del tiempo entre '+lo+' y '+hi+' kt. Controla la velocidad con el morro.'};
+  if(S.h<800)return{st:'fail',msg:'Has bajado demasiado.'};return{st:'run',msg:'Ascenso · '+pc+' % del tiempo en velocidad',p:(S.h-1500)/2500}},
+ ob:(S,M)=>{const lo=Math.round(77.5-7.5*M.k),hi=Math.round(77.5+7.5*M.k),pc=M.tt?Math.round((M.tin||0)/M.tt*100):0;return[{t:'Velocidad '+lo+'–'+hi+' kt ('+Math.round(S.V)+')',ok:S.V>=lo&&S.V<=hi},{t:'Al menos 60 % del tiempo en velocidad ('+pc+' %)',ok:M.tt>5?pc>=60:null},{t:'Llegar a 4.000 ft ('+Math.round(S.h)+')',ok:S.h>=4000?true:null}]},
+ coach:()=>({t:{thr:1,V:77,vt:4,pitchSpeed:true,psi:0,maxb:10}})},
+{id:'viraje',g:'Maniobras básicas',t:'4. Viraje',d:'Vira hasta rumbo 270 manteniendo 3.000 ft y termina con las alas niveladas.',init:()=>simState({V:100,h:3000,psi:0,y:-20000,gam:0}),
  b:['Alabea a la izquierda unos 15-20° (viraje normal).','En viraje la sustentación se inclina: tira un poco del mando para no perder altura.','Empieza a nivelar las alas unos 5-10° antes del rumbo 270.'],
- check:(S,dt,M)=>{if(Math.abs(S.h-3000)>300)return{st:'fail',msg:'Te has desviado más de 300 ft. En viraje hay que tirar un poco del mando.'};
-  if(angD(S.psi,270)<=5&&Math.abs(S.ph)<5)return Math.abs(S.h-3000)<=150?{st:'ok',msg:'¡Viraje perfecto a 270!'}:{st:'run',msg:'Rumbo correcto: corrige la altitud a 3.000 ft.',p:.95};
-  return{st:'run',msg:'Alabea unos 15-20°, tira un poco para no perder altura y nivela al llegar a 270.',p:1-angD(S.psi,270)/90}}},
-{id:'escarpado',g:'Maniobras básicas',t:'5. Viraje escarpado (45°)',d:'Haz un viraje completo de 360° con 45° de alabeo, manteniendo 3.000 ± 100 ft.',init:()=>simState({V:105,h:3000,psi:0,y:-20000,gam:0}),
+ check:(S,dt,M)=>{if(Math.abs(S.h-3000)>300*M.k)return{st:'fail',msg:'Te has desviado más de '+Math.round(300*M.k)+' ft. En viraje hay que tirar un poco del mando.'};
+  if(angD(S.psi,270)<=5*M.k&&Math.abs(S.ph)<5*M.k)return Math.abs(S.h-3000)<=150*M.k?{st:'ok',msg:'¡Viraje perfecto a 270!'}:{st:'run',msg:'Rumbo correcto: corrige la altitud a 3.000 ft.',p:.95};
+  return{st:'run',msg:'Viraje a rumbo 270 · faltan '+Math.round(angD(S.psi,270))+'°',p:1-angD(S.psi,270)/90}},
+ ob:(S,M)=>[{t:'Altitud 3.000 ± '+Math.round(150*M.k)+' ft ('+Math.round(S.h)+')',ok:Math.abs(S.h-3000)<=150*M.k},{t:'Llegar a rumbo 270 ('+h3(Math.round(S.psi)%360)+')',ok:angD(S.psi,270)<=5*M.k?true:null},{t:'Alas niveladas al final',ok:angD(S.psi,270)<=5*M.k?Math.abs(S.ph)<5*M.k:null}],
+ coach:()=>({t:{psi:270,maxb:20,h:3000,ht:50}})},
+{id:'escarpado',g:'Maniobras básicas',t:'5. Viraje escarpado (45°)',d:'Haz un viraje completo de 360° con 45° de alabeo, manteniendo 3.000 ft.',init:()=>simState({V:105,h:3000,psi:0,y:-20000,gam:0}),
  b:['Con 45° de alabeo el factor de carga es 1,41 g y la velocidad de pérdida sube un 19 %.','Alabea hasta 45°, da un poco más de potencia y tira con firmeza para no perder altura.','Usa el horizonte artificial: el ala del avión 45° sobre la línea del horizonte.','Empieza a nivelar unos 20° antes de completar la vuelta.'],
- check:(S,dt,M)=>{const dev=Math.abs(S.h-3000);if(dev>300)return{st:'fail',msg:'Te has desviado más de 300 ft. Con 45° de alabeo hay que tirar más y añadir potencia.'};if(S.stalled)return{st:'fail',msg:'Has entrado en pérdida en el viraje: con 45° la velocidad de pérdida sube un 19 %.'};
-  M.turn=(M.turn||0)+Math.abs(S.rate)*dt;if(Math.abs(S.ph)>15){M.tt=(M.tt||0)+dt;if(Math.abs(S.ph)>=38&&Math.abs(S.ph)<=52)M.tin=(M.tin||0)+dt}M.md=Math.max(M.md||0,dev);
+ check:(S,dt,M)=>{const dev=Math.abs(S.h-3000),tol=100*M.k,bt=7*M.k;if(dev>300*M.k)return{st:'fail',msg:'Te has desviado más de '+Math.round(300*M.k)+' ft. Con 45° de alabeo hay que tirar más y añadir potencia.'};if(S.stalled)return{st:'fail',msg:'Has entrado en pérdida en el viraje: con 45° la velocidad de pérdida sube un 19 %.'};
+  M.turn=(M.turn||0)+Math.abs(S.rate)*dt;if(Math.abs(S.ph)>15){M.tt=(M.tt||0)+dt;if(Math.abs(Math.abs(S.ph)-45)<=bt)M.tin=(M.tin||0)+dt}M.md=Math.max(M.md||0,dev);
   const pc=M.tt?Math.round(M.tin/M.tt*100):0;
-  if(M.turn>=345&&Math.abs(S.ph)<10)return pc>=60&&M.md<=100?{st:'ok',msg:'¡Viraje escarpado completado! '+pc+' % del tiempo con 40-50° de alabeo; desvío máximo '+Math.round(M.md)+' ft.'}:{st:'fail',msg:pc<60?'Solo el '+pc+' % del tiempo con 40-50° de alabeo.':'Desvío máximo de '+Math.round(M.md)+' ft (límite 100).'};
-  return{st:'run',msg:`Alabeo ${Math.round(Math.abs(S.ph))}° (objetivo 45°) · ${Math.round(M.turn)}° de 360° · carga ${nf(S.nz)} g`,p:M.turn/360}}},
-{id:'lento',g:'Maniobras básicas',t:'6. Vuelo lento',d:'Mantén entre 55 y 62 kt y 3.000 ± 100 ft durante 45 s sin entrar en pérdida.',init:()=>simState({V:90,h:3000,psi:90,y:-20000,gam:0}),
+  if(M.turn>=330&&Math.abs(S.ph)<10)return pc>=60&&M.md<=tol?{st:'ok',msg:'¡Viraje escarpado completado! '+pc+' % del tiempo con 45 ± '+Math.round(bt)+'° de alabeo; desvío máximo '+Math.round(M.md)+' ft.'}:{st:'fail',msg:pc<60?'Solo el '+pc+' % del tiempo con 45 ± '+Math.round(bt)+'° de alabeo.':'Desvío máximo de '+Math.round(M.md)+' ft (límite '+Math.round(tol)+').'};
+  return{st:'run',msg:`${Math.round(M.turn)}° de 360° · carga ${nf(S.nz)} g`,p:M.turn/360}},
+ ob:(S,M)=>{const pc=M.tt?Math.round(M.tin/M.tt*100):0,bt=Math.round(7*M.k);return[{t:'Alabeo 45 ± '+bt+'° ('+Math.round(Math.abs(S.ph))+'°)',ok:Math.abs(Math.abs(S.ph)-45)<=bt},{t:'60 % del viraje bien alabeado ('+pc+' %)',ok:M.tt>3?pc>=60:null},{t:'Altitud 3.000 ± '+Math.round(100*M.k)+' ft ('+Math.round(S.h)+')',ok:Math.abs(S.h-3000)<=100*M.k&&(M.md||0)<=100*M.k},{t:'Vuelta completa ('+Math.round(M.turn||0)+'° de 360°)',ok:(M.turn||0)>=330?true:null}]},
+ coach:(S,I,M)=>(M.turn||0)<325?{t:{ph:S.ph>10?45:-45,h:3000,ht:30,thr:.85}}:{t:{ph:0,h:3000,ht:30},m2:'¡Vuelta casi completa! Nivela las alas.'}},
+{id:'lento',g:'Maniobras básicas',t:'6. Vuelo lento',d:'Vuela muy cerca de la velocidad mínima a 3.000 ft durante 45 s sin entrar en pérdida.',init:()=>simState({V:90,h:3000,psi:90,y:-20000,gam:0}),
  b:['Reduce potencia y sube el morro poco a poco para mantener la altitud mientras pierdes velocidad.','Flaps 20 te permiten volar más lento con más margen.','Cerca de la pérdida: la altitud se controla con la potencia y la velocidad con el morro.','Puede sonar el aviso de pérdida de vez en cuando; si suena seguido, baja un poco el morro.'],
- check:(S,dt,M)=>{if(S.stalled)return{st:'fail',msg:'Has entrado en pérdida. En vuelo lento, si suena el aviso, baja un poco el morro y añade potencia.'};if(Math.abs(S.h-3000)>400)return{st:'fail',msg:'Te has desviado más de 400 ft.'};
-  const ok=S.V>=55&&S.V<=62&&Math.abs(S.h-3000)<=100;if(ok)M.acc=(M.acc||0)+dt;
-  return M.acc>=45?{st:'ok',msg:'¡Vuelo lento dominado! 45 s en el margen.'}:{st:'run',msg:(ok?'En el margen':'Fuera del margen')+` · ${Math.floor(M.acc||0)} / 45 s · ${Math.round(S.V)} kt`,p:(M.acc||0)/45}}},
-{id:'perdida',g:'Pérdidas y emergencias',t:'7. Pérdida y recuperación',d:'Pérdida sin motor y con flaps arriba. Recupera perdiendo menos de 300 ft.',init:()=>simState({V:90,h:4000,y:-20000,gam:0}),
+ check:(S,dt,M)=>{const lo=Math.round(58.5-3.5*M.k),hi=Math.round(58.5+3.5*M.k);if(S.stalled)return{st:'fail',msg:'Has entrado en pérdida. En vuelo lento, si suena el aviso, baja un poco el morro y añade potencia.'};if(Math.abs(S.h-3000)>400)return{st:'fail',msg:'Te has desviado más de 400 ft.'};
+  const ok=S.V>=lo&&S.V<=hi&&Math.abs(S.h-3000)<=100*M.k;if(ok)M.acc=(M.acc||0)+dt;
+  return M.acc>=45?{st:'ok',msg:'¡Vuelo lento dominado! 45 s en el margen.'}:{st:'run',msg:(ok?'En el margen':'Fuera del margen')+` · ${Math.floor(M.acc||0)} / 45 s`,p:(M.acc||0)/45}},
+ ob:(S,M)=>{const lo=Math.round(58.5-3.5*M.k),hi=Math.round(58.5+3.5*M.k);return[{t:'Velocidad '+lo+'–'+hi+' kt ('+Math.round(S.V)+')',ok:S.V>=lo&&S.V<=hi},{t:'Altitud 3.000 ± '+Math.round(100*M.k)+' ft ('+Math.round(S.h)+')',ok:Math.abs(S.h-3000)<=100*M.k},{t:'Sin entrar en pérdida',ok:!S.stalled},{t:'45 s en el margen ('+Math.floor(M.acc||0)+')',ok:(M.acc||0)>=45?true:null}]},
+ coach:()=>({t:{V:58.5,vt:2.5,pitchSpeed:true,h:3000,ht:40,altThr:true,psi:90,maxb:10,fl:20}})},
+{id:'perdida',g:'Pérdidas y emergencias',t:'7. Pérdida y recuperación',d:'Pérdida sin motor y con flaps arriba. Recupera perdiendo la menor altura posible.',init:()=>simState({V:90,h:4000,y:-20000,gam:0}),
  b:['Entrada: gases a ralentí y levanta el morro poco a poco para mantener la altitud. La velocidad irá bajando.','Avisos: bocina de pérdida y vibración (buffet) unos 5-10 kt antes.','La pérdida: el morro cae solo, se pierde altura deprisa y puede caer un ala.','Recuperación: 1) Morro abajo (reduce el ángulo de ataque). 2) Alas niveladas, sin usar alerones bruscos. 3) Potencia a fondo. 4) Recoge con suavidad sin volver a entrar en pérdida.'],
- check:stallCheck(300)},
-{id:'perdida2',g:'Pérdidas y emergencias',t:'8. Pérdida en aterrizaje (flaps 30)',d:'Pérdida en configuración de aterrizaje. Recupera perdiendo menos de 300 ft y sube flaps por etapas.',init:()=>simState({V:75,h:4000,y:-20000,gam:0,fl:30}),
+ check:stallCheck,ob:stallObs,coach:stallCoach(false)},
+{id:'perdida2',g:'Pérdidas y emergencias',t:'8. Pérdida en aterrizaje (flaps 30)',d:'Pérdida en configuración de aterrizaje. Recupera perdiendo la menor altura posible y sube flaps por etapas.',init:()=>simState({V:75,h:4000,y:-20000,gam:0,fl:30}),
  b:['Simula una pérdida en la aproximación final: flaps 30, poca velocidad.','Con flaps la pérdida ocurre a menos velocidad (≈ 40 kt) y el morro está más bajo.','Recuperación: morro abajo, potencia a fondo y flaps a 20 (no todos de golpe: perderías sustentación).','Cuando subas a más de 60 kt, flaps a 10 y luego a 0.'],
- check:stallCheck(300)},
-{id:'barrena',g:'Pérdidas y emergencias',t:'9. Barrena',d:'Empiezas en barrena. Sal con la técnica P-A-R-E y recupera por encima de 3.000 ft.',init:()=>simState({V:58,h:6500,y:-20000,psi:0,gam:-62,th:-50,ph:-48,spin:true,sdir:-1,stalled:true}),
- b:['La barrena es una pérdida con autorrotación: un ala está más en pérdida que la otra.','Salida P-A-R-E: Potencia a ralentí · Alerones neutros · Rudder (pedal) contrario al giro · Elevador adelante (empuja).','La barrena es a la IZQUIERDA: pisa el pedal DERECHO (botón Pedal ▶ o tecla X).','Cuando pare el giro: pedal neutro, alas niveladas y saca el avión del picado con suavidad, sin superar la VNE (163 kt).'],
- check:(S,dt,M)=>{if(S.spin){M.sp=(M.sp||0)+Math.abs(S.rate)*dt;return{st:'run',msg:`BARRENA a la izquierda (${Math.floor(M.sp/360)} vueltas). Potencia ralentí · alerones neutros · pedal DERECHO · empuja`,p:.2}}
-  if(S.h<3000)return{st:'fail',msg:'Has bajado de 3.000 ft. Aplica P-A-R-E en cuanto empiece la barrena y saca el avión del picado con decisión.'};
+ check:stallCheck,ob:stallObs,coach:stallCoach(true)},
+{id:'barrena',g:'Pérdidas y emergencias',t:'9. Barrena',d:'Empiezas en barrena. Sal con la técnica P-A-R-E y recupera antes de bajar demasiado.',init:()=>simState({V:58,h:6500,y:-20000,psi:0,gam:-62,th:-50,ph:-48,spin:true,sdir:-1,stalled:true}),
+ b:['La barrena es una pérdida con autorrotación: un ala está más en pérdida que la otra.','Salida P-A-R-E: Potencia a ralentí · Alerones neutros · Rudder (pedal) contrario al giro · Elevador adelante (empuja).','La barrena es a la IZQUIERDA: pisa el pedal DERECHO (botón Pedal ▶ o tecla X) y mantenlo pisado.','Cuando pare el giro: suelta el pedal, nivela las alas y saca el avión del picado con suavidad, sin superar la VNE (163 kt).'],
+ check:(S,dt,M)=>{const mh=Math.round(3000/M.k/100)*100;if(S.spin){M.sp=(M.sp||0)+Math.abs(S.rate)*dt;return{st:'run',msg:`BARRENA a la izquierda · ${Math.floor(M.sp/360)} vueltas`,p:.2}}
+  if(S.h<mh)return{st:'fail',msg:'Has bajado de '+mh+' ft. Aplica P-A-R-E en cuanto empiece la barrena y saca el avión del picado con decisión.'};
   if(!S.stalled&&S.vs>=0&&S.V>55)return{st:'ok',msg:'¡Barrena recuperada! Altitud: '+Math.round(S.h)+' ft (has perdido '+Math.round(6500-S.h)+' ft).'};
-  return{st:'run',msg:S.stalled?'Sigue en pérdida: empuja un poco más.':'Ha parado el giro: pedal neutro, alas niveladas y recoge el morro con suavidad.',p:.7}}},
+  return{st:'run',msg:'Giro detenido: sal del picado',p:.7}},
+ ob:(S,M)=>{const mh=Math.round(3000/M.k/100)*100;return[{t:'Parar la autorrotación (P-A-R-E)',ok:S.spin?null:true},{t:'Salir del picado sin pasar la VNE',ok:S.spin?null:S.V<=VNE},{t:'Recuperar por encima de '+mh+' ft ('+Math.round(S.h)+')',ok:S.h>=mh}]},
+ coach:(S,I)=>{if(S.spin){if(I.thr>.1)return{m:'P: Potencia a ralentí.',thr:-1};if(Math.abs(I.a)>.35)return{m:'A: Alerones neutros: suelta el mando lateral.',a:-Math.sign(I.a)};if(I.r*S.sdir>-.5)return{m:'R: Pisa el pedal DERECHO y mantenlo pisado.',r:-S.sdir};if(I.e>.2)return{m:'E: Empuja el mando (no tires).',e:-1};return{m:'¡Muy bien! Mantén P-A-R-E: el giro se está frenando…',r:-S.sdir}}
+  if(I.r)return{m:'Ha parado el giro: suelta el pedal.',r:0};if(S.stalled)return{m:'Sigue en pérdida: empuja un poco más.',e:-1};if(Math.abs(S.ph)>10)return{m:'Nivela las alas.',a:-Math.sign(S.ph)};
+  if(S.V>140)return{m:'Velocidad alta: recoge con más decisión, sin pasar de 3 g.',e:1,thr:I.thr>.05?-1:0};return S.vs<0?{m:'Recoge el morro con suavidad para salir del picado.',e:S.al<12?1:0}:{m:'¡Bien!'}}},
 {id:'motor',g:'Pérdidas y emergencias',t:'10. Fallo de motor',d:'El motor se para a 2.000 ft. Planea a la velocidad de mejor planeo y aterriza en la pista.',init:()=>simState({V:90,h:2000,y:-6000,psi:0,gam:0}),
  b:['A los pocos segundos el motor se parará.','Lo primero, VOLAR: baja el morro para mantener 68 kt (velocidad de mejor planeo). Así llegas lo más lejos posible.','Dirígete a la pista (al norte). Si llegas alto, saca flaps 20-30 al final para bajar más deprisa.','No intentes estirar el planeo subiendo el morro: perderías velocidad y alcance.'],
- check:(S,dt,M)=>{if(S.t>4&&S.eng!==false){S.eng=false;M.fail=true}if(S.landed)return landEval(S);
+ check:(S,dt,M)=>{if(S.t>4&&S.eng!==false){S.eng=false;M.fail=true}if(S.landed)return landEval(S,M);if(longFail(S))return longFail(S);
   if(!M.fail)return{st:'run',msg:'Crucero a 2.000 ft hacia la pista…',p:0};
-  return{st:'run',msg:`¡FALLO DE MOTOR! Mejor planeo 68 kt (vas a ${Math.round(S.V)}) · `+glideMsg(S),p:1-Math.max(0,-S.y)/6000}}},
+  return{st:'run',msg:'¡FALLO DE MOTOR! · '+glideMsg(S),p:1-Math.max(0,-S.y)/6000}},
+ ob:(S,M)=>[{t:'Mejor planeo 68 ± '+Math.round(5*M.k)+' kt ('+Math.round(S.V)+')',ok:S.landed||S.h<60?true:Math.abs(S.V-68)<=5*M.k},{t:'Llegar a la pista',ok:S.landed?true:null},{t:'Toma suave (menos de '+landLim(M)+' ft/min)',ok:S.landed?S.touch.vs>=-landLim(M):null}],
+ coach:(S,I,M)=>{if(!M.fail)return{m:'Todo normal… por ahora. Mantén el rumbo hacia la pista.'};if(S.h<200||S.landed)return coachLand(S,I,M);
+  const brg=S.y<-1500?Math.atan2(-S.x,-800-S.y)*R2D:-clamp(S.x/12,-25,25),high=S.h>gpH(S)+300;return{t:{V:68,vt:4,pitchSpeed:true,psi:brg,maxb:15,fl:high&&S.y>-2500?30:null},m2:high&&S.y>-2500?'Llegas alto: flaps 30 para bajar más deprisa.':null}}},
 {id:'aterrizaje',g:'Despegues y aterrizajes',t:'11. Aproximación y aterrizaje',d:'Estás en final a 4 NM y 1.300 ft. Sigue la senda de 3° (PAPI: 2 blancas y 2 rojas) y aterriza con suavidad.',init:()=>simState({V:85,h:1300,y:-7400,psi:0,fl:20,gam:-3}),
- b:['PAPI: 4 luces a la izquierda de la pista. 2 blancas y 2 rojas = senda correcta; más blancas = alto; más rojas = bajo.','La senda se corrige con la potencia; la velocidad (70-85 kt), con el morro.','A unos 20 ft: gases a ralentí y recoge el morro poco a poco (flare) para tocar con suavidad, por debajo de 500 ft/min.'],
- check:S=>S.landed?landEval(S):{st:'run',msg:glideMsg(S)+' · régimen ideal ≈ '+Math.round(S.V*5/10)*10+' ft/min',p:1-Math.max(1,-S.y)/7400}},
+ b:['PAPI: 4 luces a la izquierda de la pista. 2 blancas y 2 rojas = senda correcta; más blancas = alto; más rojas = bajo.','La senda se corrige con la potencia; la velocidad (70-85 kt), con el morro.','A unos 20 ft: gases a ralentí y recoge el morro poco a poco (flare) para tocar con suavidad.'],
+ check:(S,dt,M)=>S.landed?landEval(S,M):longFail(S)||{st:'run',msg:glideMsg(S),p:1-Math.max(1,-S.y)/7400},ob:(S,M)=>landObs(S,M),coach:(S,I,M)=>coachLand(S,I,M)},
 {id:'cruzado',g:'Despegues y aterrizajes',t:'12. Aterrizaje con viento cruzado',d:'Viento de 300° a 14 kt con turbulencia. Corrige la deriva y toca alineado con la pista.',init:()=>simState({V:80,h:1300,y:-7400,x:150,psi:350,fl:20,gam:-3,wind:{d:300,k:14},turb:.5}),
- b:['El viento viene de la izquierda (300°) a 14 kt y te empuja a la derecha. Mira el mapa: tu trayectoria se desvía.','En la aproximación, usa la corrección de deriva (cangrejo): pon el morro hacia el viento (unos 10° a la izquierda) para volar alineado con la pista.','Justo antes de tocar, usa el pedal DERECHO para alinear el morro con la pista (Pedal ▶ o tecla X).','Debes tocar con menos de 6° de desvío.'],
- check:S=>S.landed?landEval(S,6):{st:'run',msg:glideMsg(S)+` · desvío lateral ${Math.round(S.x)} m`,p:1-Math.max(1,-S.y)/7400}},
+ b:['El viento viene de la izquierda (300°) y te empuja a la derecha. Mira el mapa: tu trayectoria se desvía.','En la aproximación, usa la corrección de deriva (cangrejo): pon el morro hacia el viento (unos 10° a la izquierda) para volar alineado con la pista.','Justo antes de tocar, usa el pedal DERECHO para alinear el morro con la pista (Pedal ▶ o tecla X).'],
+ check:(S,dt,M)=>S.landed?landEval(S,M,6*M.k):longFail(S)||{st:'run',msg:glideMsg(S)+` · desvío lateral ${Math.round(S.x)} m`,p:1-Math.max(1,-S.y)/7400},ob:(S,M)=>landObs(S,M,6*M.k),coach:(S,I,M)=>coachLand(S,I,M,true)},
 {id:'circuito',g:'Despegues y aterrizajes',t:'13. Circuito de tráfico',d:'Despega, haz un circuito completo a la izquierda a 1.000 ft y aterriza en la misma pista.',init:()=>simState({ground:true,y:40,psi:0}),
- b:['Despegue y ascenso a 75 kt en rumbo 360.','A 700 ft, viraje a la izquierda a viento cruzado (rumbo 270).','A 1.000 ft, viraje a viento en cola (rumbo 180), paralelo a la pista a unos 1-1,5 km. Reduce a 90-100 kt.','Pasado el umbral (a unos 2 km), viraje a base (rumbo 090): reduce potencia y flaps 20.','Viraje a final (rumbo 360), alineado con la pista: sigue el PAPI y aterriza.'],
+ b:['Despegue y ascenso a 75 kt en rumbo 360.','A 700 ft, viraje a la izquierda a viento cruzado (rumbo 270).','A 1.000 ft, viraje a viento en cola (rumbo 180), paralelo a la pista a unos 1 km.','Al pasar el umbral: gases al 30 %, flaps 10 y desciende a 700 ft.','A unos 3 km del umbral, viraje a base (rumbo 090) con flaps 20.','Viraje a final (rumbo 360), alineado con la pista: sigue el PAPI y aterriza.'],
  check:(S,dt,M)=>{if(!S.ground)M.up=1;if(S.h>800)M.hi=1;if(!S.ground)M.turn=(M.turn||0)-S.rate*dt;const tr=M.turn||0;
-  if(S.landed){if(tr<300||!M.hi)return{st:'fail',msg:'Has aterrizado sin completar el circuito.'};return landEval(S)}
-  if(S.ground)return{st:'run',msg:'Gases a fondo, mantén el eje y rota a 55 kt.',p:0};
-  const ph=tr<60?(S.h<650?'Ascenso a 75 kt. A 700 ft, vira a la izquierda a rumbo 270.':'Viraje a la izquierda: rumbo 270 (viento cruzado).'):tr<150?'Vira a la izquierda a rumbo 180 (viento en cola) y nivela a 1.000 ft.':
-   tr<240?(S.y>-1800?`Viento en cola: rumbo 180, 1.000 ft. Pista a ${Math.round(Math.abs(S.x))} m a tu izquierda.`:'Pasado el umbral: vira a la izquierda a base (rumbo 090), reduce gases y flaps 20.'):
-   tr<300?'Base: vira a final (rumbo 360) cuando la pista se acerque a tu morro.':glideMsg(S);
-  return{st:'run',msg:ph,p:Math.min(.95,tr/360)}}}
+  if(S.landed){if(tr<300||!M.hi)return{st:'fail',msg:'Has aterrizado sin completar el circuito.'};return landEval(S,M)}
+  if(S.ground)return{st:'run',msg:'Carrera de despegue',p:0};
+  const ph=tr<60?(S.h<650?'Ascenso inicial':'Viraje a viento cruzado'):tr<150?'Viento cruzado → viento en cola':tr<240?(S.y>-300?'Tramo de viento en cola':S.y>-3300?'Viento en cola: descenso a 700 ft':'Viraje a base'):tr<300?'Base → final':'Final · '+glideMsg(S);
+  return{st:'run',msg:ph,p:Math.min(.95,tr/360)}},
+ ob:(S,M)=>{const tr=M.turn||0;return[{t:'Despegar',ok:M.up?true:null},{t:'Subir a 1.000 ft de circuito',ok:M.hi?true:null},{t:'Circuito completo a la izquierda ('+Math.round(Math.max(0,tr))+'° de 360°)',ok:tr>=300?true:null},{t:'Toma suave (menos de '+landLim(M)+' ft/min)',ok:S.landed?S.touch.vs>=-landLim(M):null}]},
+ coach:(S,I,M)=>{M.allowGA=1;const tr=M.turn||0;if(S.ground&&!S.landed)return SIMM[1].coach(S,I,M);if(S.landed)return coachLand(S,I,M);
+  if(tr<60)return S.h<700?{t:{thr:1,V:75,vt:5,pitchSpeed:true,psi:0,maxb:10}}:{t:{thr:1,V:75,vt:5,pitchSpeed:true,psi:270,maxb:20}};
+  if(tr<150)return{t:{h:1000,ht:50,psi:180,maxb:20,thr:.6}};
+  if(tr<240&&S.y>-300)return{t:{h:1000,ht:50,psi:180,maxb:20,thr:.6},m2:'Viento en cola: pista a tu izquierda.'};
+  if(tr<240&&S.y>-3300)return{t:{h:700,ht:60,psi:180,maxb:20,thr:.3,fl:10},m2:'Has pasado el umbral: gases al 30 %, flaps 10 y baja a 700 ft. Vira a base a unos 3 km del umbral (mira el mapa).'};
+  if(tr<300&&S.y<-1000&&Math.abs(S.x)>400)return{t:{h:Math.max(450,gpH(S)),ht:80,psi:S.x>0?270:90,maxb:20,thr:.3,fl:20},m2:'Base: flaps 20 y prepárate para virar a final.'};
+  return coachLand(S,I,M)}}
 ];
+/* Instructor genérico: convierte un objetivo (altitud, velocidad, rumbo, alabeo, potencia, flaps) en una indicación y una flecha */
+function simCoach(S,I,M,mis){let c=mis.coach?mis.coach(S,I,M):null;if(!c)return{m:''};
+  if(!c.t||S.spin)return c;const t=c.t,o={m:'',e:0,a:0,thr:0,r:0},ms=[];
+  if(S.stalled)return{m:'¡PÉRDIDA! Empuja (morro abajo), nivela las alas y gases a fondo.',e:-1,a:Math.abs(S.ph)>8?-Math.sign(S.ph):0,thr:I.thr<.95?1:0};
+  if(S.warn&&!t.lowOK)return{m:'Aviso de pérdida: baja un poco el morro'+(I.thr<.9?' y da más gases':'')+'.',e:-1,thr:I.thr<.9?1:0};
+  let bt=t.ph;if(bt==null&&t.psi!=null){const he=hErr(S.psi,t.psi);bt=clamp(he*1.3,-(t.maxb||20),t.maxb||20);if(Math.abs(he)<2)bt=0}if(bt==null)bt=0;
+  const be=bt-S.ph,bTol=Math.abs(bt)>30?5:4;
+  if(Math.abs(be)>bTol){o.a=Math.sign(be);ms.push({p:Math.abs(be)/5,m:Math.abs(bt)<1?`Nivela las alas: estás alabeado ${Math.round(Math.abs(S.ph))}° a la ${S.ph<0?'izquierda':'derecha'}.`:`Alabea a la ${be<0?'izquierda':'derecha'} hasta ${Math.round(Math.abs(bt))}°`+(t.psi!=null&&t.ph==null?` para ir a rumbo ${h3(Math.round(((t.psi%360)+360)%360))}`:'')+'.'})}
+  let thd=null,why='';const cb=Math.max(.3,Math.cos(S.ph*D2R));
+  if(t.pitchSpeed&&t.V!=null){const T=Object.assign({},S,{V:t.V}),ex=thrustA(T)-dragA(T,1/cb),gd=Math.asin(clamp(ex/G_KT,-.4,.4))*R2D,ve=S.V-t.V;
+    thd=gd+15*(vs0(S.fl)/t.V)**2/cb+clamp(ve*.4,-5,5);if(Math.abs(ve)>(t.vt||4))why=ve>0?`Vas rápido (${Math.round(S.V)} kt; objetivo ${Math.round(t.V)})`:`Vas lento (${Math.round(S.V)} kt; objetivo ${Math.round(t.V)})`}
+  else if(t.h!=null){const he=t.h-S.h,vT=clamp(he*3,-600,600),gd=Math.asin(clamp(vT/(Math.max(S.V,40)*KT2FPS*60),-.4,.4))*R2D;thd=gd+alphaReq(S);if(Math.abs(he)>(t.ht||40))why=`Estás ${Math.abs(Math.round(he))} ft ${he>0?'bajo':'alto'}`}
+  if(thd!=null){thd=clamp(thd,t.thMin??-10,t.thMax??16);const d=thd-S.th;if(Math.abs(d)>1.5){o.e=Math.sign(d);ms.push({p:Math.abs(d)/1.5+(why?1:0),m:(why?why+': ':'')+(d>0?'sube':'baja')+` el morro hasta unos ${Math.round(thd)}° (ahora ${Math.round(S.th)}°).`})}
+    else if(why)ms.push({p:.5,m:why+'. El morro está bien: espera a que se corrija.'})}
+  if(t.altThr&&t.h!=null){const he=t.h-S.h,dv=S.vs-(t.vsNom||0);if(Math.abs(he)>(t.ht||40)&&(he>0?dv<200:dv>-200)){o.thr=he>0&&I.thr<1?1:he<0&&I.thr>0?-1:0;if(o.thr)ms.push({p:Math.abs(he)/(t.ht||40)*.9,m:he>0?`Estás ${Math.round(he)} ft bajo: da más gases.`:`Estás ${Math.round(-he)} ft alto: reduce gases.`});else if(he<0&&I.thr<=.01)ms.push({p:Math.abs(he)/(t.ht||40)*.9,m:S.fl<30?`Estás ${Math.round(-he)} ft alto y ya en ralentí: saca más flaps (botón Flaps) para bajar más deprisa.`:`Estás ${Math.round(-he)} ft alto: mantén ralentí y flaps 30. Si no recuperas la senda, frustra la toma.`})}
+    else if(t.vsNom!=null&&Math.abs(he)<=(t.ht||40)&&Math.abs(dv-he*2)>150){const up=dv-he*2>0;if(up?I.thr>0:I.thr<1){o.thr=up?-1:1;ms.push({p:1.5,m:(up?'Bajas menos de lo que pide la senda: reduce un poco los gases':'Bajas más deprisa que la senda: da un poco más de gases')+(t.thrN!=null?` (referencia: unos ${Math.round(t.thrN*100)} %).`:'.')})}}}
+  else if(t.thr!=null){const d=t.thr-I.thr;if(Math.abs(d)>.08){o.thr=Math.sign(d);ms.push({p:3,m:t.thr>=.99?'Gases a fondo.':t.thr<=.01?'Gases a ralentí.':`Pon los gases a ${Math.round(t.thr*100)} %.`})}}
+  if(t.fl!=null&&S.fl!==t.fl)ms.push({p:2,m:`Pon flaps ${t.fl}° (botón Flaps o tecla F).`});
+  ms.sort((a,b)=>b.p-a.p);o.m=ms.length?ms.slice(0,2).map(x=>x.m).join(' '):(c.m2||'¡Muy bien! Mantén así.');if(ms.length&&c.m2)o.m=c.m2+' '+ms[0].m;
+  if(!o.e)o.e=0;return o}
 function simDrawMap(c,S){
   const W=c.clientWidth,H=c.clientHeight,ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1;
   if(c.width!==Math.round(W*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
@@ -1286,6 +1374,7 @@ function simDrawPanel(c,S){
   {const [x,y]=P(5),A=v=>-90+Math.max(-2000,Math.min(2000,v))/2000*170;gBase(ctx,x,y,r,'Variómetro (ft/min)');for(let v=-2000;v<=2000;v+=100)tick(ctx,x,y,r*.92,A(v),v%500?r*.06:r*.13,1.5);
    [[0,'0'],[500,'5'],[1000,'10'],[1500,'15'],[2000,'20'],[-500,'5'],[-1000,'10'],[-1500,'15']].forEach(([v,t])=>txt(ctx,x,y,r*.66,A(v),t,fs));txt(ctx,x+r*.3,y-r*.25,0,0,'UP',fs*.8);txt(ctx,x+r*.3,y+r*.25,0,0,'DN',fs*.8);needle(ctx,x,y,r*.82,A(S.vs),r*.08)}
 }
+const simLi=()=>clamp(P.simLvl??0,0,2),simDone=id=>(P.simL||{})[id]||((P.sim||{})[id]?2:0);
 function simAudio(){try{const C=new(window.AudioContext||window.webkitAudioContext)(),eg=C.createGain(),lp=C.createBiquadFilter(),o1=C.createOscillator(),o2=C.createOscillator(),hg=C.createGain(),ho=C.createOscillator();
   lp.type='lowpass';lp.frequency.value=420;o1.type='sawtooth';o2.type='square';eg.gain.value=0;o1.connect(lp);o2.connect(lp);lp.connect(eg);eg.connect(C.destination);
   ho.type='square';ho.frequency.value=540;hg.gain.value=0;ho.connect(hg);hg.connect(C.destination);o1.start();o2.start();ho.start();
@@ -1293,16 +1382,22 @@ function simAudio(){try{const C=new(window.AudioContext||window.webkitAudioConte
     eg.gain.setTargetAtTime(on&&rpm>200?.03+.06*thr:0,t,.1);hg.gain.setTargetAtTime(on&&warn?.035:0,t,.03)},close(){try{C.close()}catch(e){}}}}catch(e){return null}}
 const simRpm=(S,I)=>S.eng===false?Math.round(S.V*11):Math.round(S.ground&&S.V<1?700+I.thr*1600:700+I.thr*1600+S.V*4);
 function vSim(){
-  navOn('sim');setTop('Simulador de vuelo');const done=P.sim||{};let g='';
+  navOn('sim');setTop('Simulador de vuelo');let g='';const li=simLi();
   app.innerHTML=`<p class="muted">Pilota una avioneta de escuela con los mismos instrumentos que estudias en el curso. Cada misión empieza con un briefing (qué hacer y cómo) y termina con un resumen de tu vuelo.</p>
-<div class="stats"><div class="stat"><b>${SIMM.filter(m=>m.id!=='libre'&&done[m.id]).length}/${SIMM.length-1}</b><span>misiones superadas</span></div></div>
+<div class="stats">${SIML.map((l,i)=>`<div class="stat"><b>${SIMM.filter(m=>m.id!=='libre'&&simDone(m.id)>i).length}/${SIMM.length-1}</b><span>superadas en ${l.n.toLowerCase()}</span></div>`).join('')}</div>
+<div class="card"><h3 style="margin-top:0">Nivel de dificultad</h3><div class="seg" id="slv">${SIML.map((l,i)=>`<button data-l="${i}" class="${li===i?'on':''}">${l.n}</button>`).join('')}</div><p class="small" style="margin:6px 0 0">${SIML[li].d}</p></div>
+<div class="card"><h3 style="margin-top:0">¿Cómo sé si supero una misión?</h3><ul class="small" style="padding-left:1.2em;margin:0">
+<li>Antes de empezar, el <b>briefing</b> te explica el objetivo y la técnica.</li>
+<li>Mientras vuelas, debajo de la vista tienes los <b>objetivos</b> con lo que se evalúa: ✓ verde cuando lo cumples, ✗ rojo cuando no, y ○ gris si aún no ha llegado ese momento.</li>
+<li>El <b>instructor</b> te dice qué corregir en cada momento. En nivel Fácil, además, unas <b>flechas amarillas</b> parpadean sobre el mando, los gases o los pedales para indicarte qué mover.</li>
+<li>Al terminar verás <b>Misión superada</b> o <b>no superada</b> con el motivo y un resumen. Cada nivel superado te da una estrella (★): empieza en Fácil y sube de nivel.</li></ul></div>
 <div class="card"><h3 style="margin-top:0">Controles</h3><ul class="small" style="padding-left:1.2em;margin:0">
 <li><b>Mando (círculo de la izquierda):</b> arrastra hacia <b>abajo para subir el morro</b> (tirar) y hacia arriba para bajarlo (empujar). A los lados, alabeas.</li>
 <li><b>Gases (barra de la derecha):</b> arriba, más potencia. <b>Flaps:</b> botón 0 / 10 / 20 / 30°.</li>
 <li><b>Pedales (debajo de la vista):</b> guiñada. En vuelo normal el timón se coordina solo; los pedales sirven para salir de la barrena, rodar en tierra y alinear el morro con viento cruzado.</li>
 <li><b>Teclado:</b> flechas (↓ tirar, ↑ empujar, ← →), Z y X pedales, + y − gases, F flaps, S sonido y P pausa.</li>
 <li>Si te sueltas, el avión mantiene la actitud (como si estuviera compensado).</li></ul></div>`+
-  SIMM.map(m=>{const h=m.g!==g?`<h2>${m.g}</h2>`:'';g=m.g;return h+`<button class="mod" data-s="${m.id}"><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.d}</span></span>${done[m.id]?'<span class="pill ok">Superada</span>':''}</button>`}).join('')+
+  SIMM.map(m=>{const h=m.g!==g?`<h2>${m.g}</h2>`:'';g=m.g;return h+`<button class="mod" data-s="${m.id}"><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.d}</span></span>${m.id==='libre'?'':`<span class="stars" aria-label="${simDone(m.id)} de 3 estrellas">${'★'.repeat(simDone(m.id))}<i>${'★'.repeat(3-simDone(m.id))}</i></span>`}</button>`}).join('')+
   `<div class="card"><h3 style="margin-top:0">Qué simula</h3><ul class="small" style="padding-left:1.2em;margin:0">
 <li>La sustentación depende del <b>ángulo de ataque</b>: por encima de 16° el ala entra en pérdida, sea cual sea la velocidad. Por eso puedes entrar en pérdida en un viraje o al recoger el morro con brusquedad (pérdida secundaria).</li>
 <li>Avisos antes de la pérdida: bocina y vibración. Al entrar en pérdida el morro cae, puede caer un ala y, si sigues tirando, el avión entra en barrena.</li>
@@ -1310,21 +1405,25 @@ function vSim(){
 <li>Viento, turbulencia, fallo de motor, factor de carga (g) y límites estructurales (VNE 163 kt, +3,8 g).</li></ul></div>
 <p class="small muted">Modelo de vuelo simplificado con fines educativos: no sustituye a las clases con instructor ni a un simulador certificado.</p>`;
   app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>go({v:'simrun',m:b.dataset.s}));
+  app.querySelectorAll('#slv button').forEach(b=>b.onclick=()=>{P.simLvl=+b.dataset.l;save();vSim()});
 }
 function vSimRun(){
-  navOn('sim');const M=SIMM.find(x=>x.id===V.m)||SIMM[0];setTop(M.t,()=>go({v:'sim'}));
+  navOn('sim');const M=SIMM.find(x=>x.id===V.m)||SIMM[0],li=simLi(),LV=SIML[li];setTop(M.t,()=>go({v:'sim'}));
   app.innerHTML=`<div class="simv"><canvas id="cw" aria-label="Vista exterior"></canvas>
 <div class="ovt" id="ovm"></div><div class="ovw" id="ovw" hidden></div>
 <div class="ovb"><button id="bf">Flaps 0°</button><button id="bs">Sonido</button><button id="bp">Pausa</button></div>
-<div class="joy" id="joy" aria-label="Mando de vuelo"><i id="knob"></i></div>
-<div class="thr" id="thr" aria-label="Gases"><i id="thk"></i><span id="thv">0 %</span></div></div>
+<div class="joy" id="joy" aria-label="Mando de vuelo"><b class="ja u">▲</b><b class="ja d">▼</b><b class="ja l">◀</b><b class="ja r">▶</b><i id="knob"></i></div>
+<div class="thr" id="thr" aria-label="Gases"><b class="ta u">▲</b><b class="ta d">▼</b><i id="thk"></i><span id="thv">0 %</span></div></div>
 <div class="ped"><button id="pl" aria-label="Pedal izquierdo">◀ Pedal izq.</button><button id="pr" aria-label="Pedal derecho">Pedal dcho. ▶</button></div>
+<div class="coach" id="coach"><span class="pill">${li<2?'Instructor':'Difícil'}</span><span id="cmsg">${li<2?'':'Sin instructor: vuela por tu cuenta.'}</span></div>
 <div class="meter" style="margin:8px 0 4px"><i id="mp" style="width:0%"></i></div>
+<div class="objh"><b>Objetivos · nivel ${LV.n}</b><span class="small muted" id="ovs"></span></div><ul class="objl" id="obj"></ul>
 <div class="simdata" id="sd"></div>
 <canvas id="cp" class="panel" aria-label="Panel de instrumentos"></canvas>
 <canvas id="cm" class="map" aria-label="Mapa"></canvas>
 <div id="res"></div>`;
-  let S=M.init(),Mx={},I={e:0,a:0,r:0,thr:S.thr,fl:S.fl},keys={},paused=true,last=performance.now(),run=true,ended=false,raf=0,snd=P.simSnd!==0,au=null,ped=0;
+  let S=M.init(),Mx={k:LV.k},cT=0,I={e:0,a:0,r:0,thr:S.thr,fl:S.fl},keys={},paused=true,last=performance.now(),run=true,ended=false,raf=0,snd=P.simSnd!==0,au=null,ped=0;
+  if(li===0){S.turb=0;if(S.wind)S.wind={d:S.wind.d,k:Math.round(S.wind.k*.6)}}else if(li===2){S.turb=Math.max(S.turb,.5);if(S.wind)S.wind={d:S.wind.d,k:Math.round(S.wind.k*1.2)}}
   const st={gmax:1,gmin:1,vmax:S.V,vmin:1e9,hmin:S.h,hmax:S.h,stalls:0,spins:0,t:0};
   const cw=$('#cw'),cp=$('#cp'),cm=$('#cm'),knob=$('#knob'),joy=$('#joy'),thr=$('#thr'),thk=$('#thk');
   const setThr=v=>{I.thr=clamp(v,0,1);thk.style.bottom=`calc(${I.thr*100}% - ${I.thr*28}px)`;$('#thv').textContent=Math.round(I.thr*100)+' %'};setThr(I.thr);
@@ -1341,14 +1440,22 @@ function vSimRun(){
     if(k==='+'||k==='=')setThr(I.thr+.1);if(k==='-')setThr(I.thr-.1);if(k==='f'||k==='F')setFl((I.fl+10)%40);if(k==='p'||k==='P')$('#bp').click();if(k==='s'||k==='S')setSnd(!snd)};
   const ku=ev=>{const k=ev.key;keys[k.length===1?k.toLowerCase():k]=false};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
   const dlg=(html)=>{$('#res').innerHTML=`<div class="dlg"><div class="card" role="dialog" aria-modal="true">${html}</div></div>`};
-  dlg(`<span class="pill">Briefing</span><h2 style="margin-top:8px">${M.t}</h2><p class="muted">${M.d}</p><ol class="small" style="padding-left:1.2em">${M.b.map(x=>`<li style="margin-bottom:4px">${x}</li>`).join('')}</ol><button class="btn" id="go">Empezar</button><button class="btn alt" id="bk">Volver a las misiones</button>`);
+  dlg(`<span class="pill">Briefing</span><h2 style="margin-top:8px">${M.t}</h2><p class="muted">${M.d}</p><ol class="small" style="padding-left:1.2em">${M.b.map(x=>`<li style="margin-bottom:4px">${x}</li>`).join('')}</ol>${M.ob(S,Mx).length?`<h3>Para superarla</h3><ul class="small" style="padding-left:1.2em;margin-top:0">${M.ob(S,Mx).map(o=>`<li>${o.t.replace(/ \([^)]*\)$/,'')}</li>`).join('')}</ul>`:''}<p class="small"><b>Nivel ${LV.n}:</b> ${LV.d}</p><button class="btn" id="go">Empezar</button><button class="btn alt" id="bk">Volver a las misiones</button>`);
   $('#go').onclick=()=>{$('#res').innerHTML='';paused=false;$('#bp').textContent='Pausa';last=performance.now();if(!au)au=simAudio()};$('#bk').onclick=()=>go({v:'sim'});
-  const finishSim=res=>{ended=true;if(au)au.set(0,0,false,false);if(res.st==='ok'){P.sim=P.sim||{};P.sim[M.id]=1;save()}
+  const finishSim=res=>{ended=true;if(au)au.set(0,0,false,false);showObj();clearHints();if(res.st==='ok'){P.simL=P.simL||{};P.simL[M.id]=Math.max(P.simL[M.id]||0,li+1);save()}
     const mm=Math.floor(st.t/60)+':'+String(Math.floor(st.t%60)).padStart(2,'0');
-    dlg(`<span class="pill ${res.st==='ok'?'ok':'bad'}">${res.st==='ok'?'Misión superada':'Misión no superada'}</span><h2 style="margin-top:8px">${M.t}</h2><p>${res.msg}</p>
+    dlg(`<span class="pill ${res.st==='ok'?'ok':'bad'}">${res.st==='ok'?'Misión superada':'Misión no superada'}</span><h2 style="margin-top:8px">${M.t}</h2><p class="small muted" style="margin:0">Nivel ${LV.n}</p><p>${res.msg}</p>
+${res.st==='ok'?(li<2?`<p class="small"><b>¡Bien hecho!</b> Ahora prueba en nivel <b>${SIML[li+1].n}</b>: márgenes más estrictos${li===0?' y sin flechas':' y sin instructor'}.</p>`:'<p class="small"><b>¡Nivel máximo superado!</b> Ya dominas esta maniobra.</p>'):`<p class="small"><b>Consejo:</b> ${li<2?'lee lo que te dice el instructor y sigue las indicaciones.':'prueba antes en nivel Normal, con instructor.'} Repasa el briefing antes de repetir.</p>`}
+<h3>Objetivos</h3><ul class="objl">${$('#obj').innerHTML}</ul>
 <h3>Resumen del vuelo</h3><div class="simdata">${[['Tiempo',mm],['Velocidad',Math.round(st.vmin>1e8?0:st.vmin)+'–'+Math.round(st.vmax)+' kt'],['Altitud',Math.round(st.hmin)+'–'+Math.round(st.hmax)+' ft'],['Carga',nf(st.gmin)+' a '+nf(st.gmax)+' g'],['Pérdidas',st.stalls],['Barrenas',st.spins]].map(([a,b])=>`<span>${a} <b>${b}</b></span>`).join('')}</div>
 <button class="btn" id="rr">Repetir</button><button class="btn alt" id="ro">Elegir otra misión</button>`);
-    $('#rr').onclick=()=>go({v:'simrun',m:M.id});$('#ro').onclick=()=>go({v:'sim'})};
+    $('#rr').onclick=()=>go({v:'simrun',m:M.id});$('#ro').onclick=()=>go({v:'sim'});if(res.st==='ok'&&li<2){const nb=document.createElement('button');nb.className='btn mag';nb.textContent='Probar en nivel '+SIML[li+1].n;nb.onclick=()=>{P.simLvl=li+1;save();go({v:'simrun',m:M.id})};$('#rr').before(nb)}};
+  const ico=o=>o===true?'<span class="ic ok">✓</span>':o===false?'<span class="ic bad">✗</span>':'<span class="ic">○</span>';
+  const showObj=()=>{const L=M.ob(S,Mx);$('#obj').innerHTML=L.length?L.map(o=>`<li>${ico(o.ok)}<span>${o.t}</span></li>`).join(''):'<li><span class="small muted">Vuelo libre: sin objetivos.</span></li>';$('#ovs').textContent=L.length?L.filter(o=>o.ok===true).length+' de '+L.length+' cumplidos':''};
+  const hintEls=[...document.querySelectorAll('.ja,.ta')],clearHints=()=>{hintEls.forEach(e=>e.classList.remove('on'));['#pl','#pr'].forEach(id=>$(id).classList.remove('hint'))};
+  const showCoach=(In)=>{if(li===2)return;const c=simCoach(S,In,Mx,M);$('#cmsg').textContent=c.m||'';clearHints();if(li!==0||ended)return;
+    const on=(sel)=>document.querySelector(sel).classList.add('on');if(c.e>0)on('.ja.d');if(c.e<0)on('.ja.u');if(c.a>0)on('.ja.r');if(c.a<0)on('.ja.l');if(c.thr>0)on('.ta.u');if(c.thr<0)on('.ta.d');if(c.r>0)$('#pr').classList.add('hint');if(c.r<0)$('#pl').classList.add('hint')};
+  showObj();
   const ovw=$('#ovw'),setW=(t,c)=>{if(!t){ovw.hidden=true;return}ovw.hidden=false;ovw.textContent=t;ovw.className='ovw'+(c?' '+c:'')};
   const loop=now=>{if(!run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
     if(!paused&&!ended){const kb={e:(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0),a:(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),r:(keys.x?1:0)-(keys.z?1:0)};
@@ -1356,7 +1463,7 @@ function vSimRun(){
       for(let i=0;i<4;i++)simStep(S,dt/4,In);
       st.t+=dt;if(!S.ground){st.gmax=Math.max(st.gmax,S.nz);st.gmin=Math.min(st.gmin,S.nz);st.vmin=Math.min(st.vmin,S.V)}st.vmax=Math.max(st.vmax,S.V);st.hmin=Math.min(st.hmin,S.h);st.hmax=Math.max(st.hmax,S.h);
       if(S.stalled&&!wasSt&&!S.spin)st.stalls++;if(S.spin&&!wasSp)st.spins++;
-      if(S.crash)finishSim({st:'fail',msg:S.crash});else{const r=M.check(S,dt,Mx);$('#ovm').textContent=r.msg;$('#mp').style.width=clamp((r.p||0)*100,0,100)+'%';if(r.st!=='run')finishSim(r)}
+      if(S.crash)finishSim({st:'fail',msg:S.crash});else{const r=M.check(S,dt,Mx);$('#ovm').textContent=r.msg;$('#mp').style.width=clamp((r.p||0)*100,0,100)+'%';cT-=dt;if(cT<=0&&r.st==='run'){cT=.4;showObj();showCoach(In)}if(r.st!=='run')finishSim(r)}
       if(au&&!ended)au.set(simRpm(S,I),S.eng===false?0:I.thr,S.warn&&!S.ground,snd)}
     if(S.spin)setW('BARRENA');else if(S.stalled)setW('PÉRDIDA');else if(S.eng===false&&!S.ground&&Mx.fail&&S.t<12)setW('FALLO DE MOTOR');else if(!S.ground&&S.V>VNE)setW('VNE SUPERADA');else if(S.nz>3.8)setW('CARGA '+nf(S.nz)+' g');else if(S.warn&&!S.ground)setW('AVISO DE PÉRDIDA','am');else setW('');
     simDrawWorld(cw,S);simDrawPanel(cp,S);simDrawMap(cm,S);
