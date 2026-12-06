@@ -74,7 +74,12 @@ figcaption{font-size:14px;color:var(--mut);text-align:center;margin-top:4px}
 .opt.right{border-color:var(--ok)}
 .opt.pick{border-color:var(--blue);background:var(--tip)}
 .exp{border-radius:12px;padding:12px 14px;margin:6px 0 10px;font-size:16px}
-.exp.ok{background:var(--okbg)}.exp.bad{background:var(--badbg)}
+.exp.ok{background:var(--okbg)}
+.sig{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14px;line-height:1.4;color:var(--mut)}
+.sig>b{display:block;font-size:13px;color:var(--blue);margin-bottom:2px}
+.sig div{margin:3px 0}.sig span{font-weight:700;color:var(--ink)}
+.sig.mini{margin:6px 0;padding:6px 10px}
+.glos td:first-child{white-space:nowrap;padding-right:12px}.glos td{font-size:15px}.exp.bad{background:var(--badbg)}
 .qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mut);font-size:14px}
 .big{font:700 clamp(56px,16vw,84px)/1 "Barlow Condensed",sans-serif;color:var(--blue);text-align:center;margin:6px 0}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
@@ -712,6 +717,116 @@ const MODS=[
 ]}
 ];
 
+/* ============ GLOSARIO DE SIGLAS ============ */
+const GLOS={
+'AESA':'Agencia Estatal de Seguridad Aérea: la autoridad aeronáutica española',
+'EASA':'European Union Aviation Safety Agency: Agencia de la Unión Europea para la Seguridad Aérea',
+'OACI':'Organización de Aviación Civil Internacional (en inglés, ICAO)',
+'ICAO':'International Civil Aviation Organization: la OACI en inglés',
+'AENA':'Aeropuertos Españoles y Navegación Aérea: gestiona los aeropuertos',
+'ENAIRE':'Gestor de la navegación aérea en España; publica el AIP y las cartas',
+'UE':'Unión Europea',
+'FCL':'Flight Crew Licensing: normas de licencias de pilotos (Part-FCL)',
+'MED':'Part-MED: normas europeas de certificados médicos',
+'NCO':'Non-Commercial Operations: normas de operación de vuelos no comerciales (Part-NCO)',
+'LAPL':'Light Aircraft Pilot Licence: licencia de piloto de aeronaves ligeras',
+'PPL':'Private Pilot Licence: licencia de piloto privado',
+'CPL':'Commercial Pilot Licence: licencia de piloto comercial',
+'ATPL':'Airline Transport Pilot Licence: licencia de piloto de transporte de línea aérea',
+'SPL':'Sailplane Pilot Licence: licencia de piloto de planeador',
+'BPL':'Balloon Pilot Licence: licencia de piloto de globo',
+'ULM':'Ultraligero motorizado',
+'ATO':'Approved Training Organisation: organización de formación aprobada',
+'DTO':'Declared Training Organisation: organización de formación declarada (p. ej., un aeroclub)',
+'SEP':'Single Engine Piston: habilitación de avión monomotor de pistón',
+'AME':'Aero-Medical Examiner: médico examinador aéreo',
+'AeMC':'Aero-Medical Centre: centro médico aeronáutico',
+'FE':'Flight Examiner: examinador de vuelo',
+'IR':'Instrument Rating: habilitación de vuelo por instrumentos',
+'ME':'Multi-Engine: habilitación de avión multimotor',
+'MCC':'Multi-Crew Cooperation: curso de cooperación en tripulación múltiple',
+'FSTD':'Flight Simulation Training Device: simulador de vuelo',
+'VFR':'Visual Flight Rules: reglas de vuelo visual',
+'IFR':'Instrument Flight Rules: reglas de vuelo por instrumentos',
+'VMC':'Visual Meteorological Conditions: condiciones meteorológicas de vuelo visual',
+'SERA':'Standardised European Rules of the Air: reglas del aire comunes en Europa',
+'AIP':'Aeronautical Information Publication: publicación de información aeronáutica',
+'NOTAM':'Notice to Airmen: aviso temporal a los pilotos (pistas cerradas, zonas activas…)',
+'ATS':'Air Traffic Services: servicios de tránsito aéreo',
+'ATC':'Air Traffic Control: control de tránsito aéreo',
+'CTR':'Control Zone: zona de control alrededor de un aeropuerto',
+'ATZ':'Aerodrome Traffic Zone: zona de tránsito de aeródromo',
+'FL':'Flight Level: nivel de vuelo, altitud en cientos de pies con 1013 hPa (FL 65 = 6.500 ft)',
+'AMSL':'Above Mean Sea Level: sobre el nivel medio del mar',
+'SSR':'Secondary Surveillance Radar: radar secundario (el que lee tu transpondedor)',
+'UTC':'Tiempo Universal Coordinado: la hora oficial en aviación',
+'ISA':'International Standard Atmosphere: atmósfera estándar (15 °C y 1013,25 hPa a nivel del mar)',
+'QNH':'Presión reducida al nivel del mar: con ella el altímetro marca altitud sobre el mar',
+'QFE':'Presión en el aeródromo: con ella el altímetro marca altura sobre la pista (0 en tierra)',
+'QNE':'Ajuste estándar 1013 hPa: con él el altímetro marca nivel de vuelo',
+'hPa':'Hectopascal: unidad de presión atmosférica',
+'METAR':'Informe meteorológico ordinario de aeródromo (el tiempo que hace ahora)',
+'TAF':'Terminal Aerodrome Forecast: previsión meteorológica de aeródromo',
+'CAVOK':'Ceiling And Visibility OK: techo y visibilidad buenos (10 km o más, sin nubes por debajo de 5.000 ft)',
+'NOSIG':'No significant change: sin cambios significativos previstos',
+'TEMPO':'Temporalmente (en METAR y TAF)',
+'BECMG':'Becoming: cambiando a (en METAR y TAF)',
+'FEW':'Few: nubes escasas, 1-2 octas',
+'SCT':'Scattered: nubes dispersas, 3-4 octas',
+'BKN':'Broken: nuboso, 5-7 octas',
+'OVC':'Overcast: cubierto, 8 octas',
+'VRB':'Variable (dirección del viento)',
+'Cb':'Cumulonimbo: nube de tormenta',
+'TCU':'Towering Cumulus: cúmulo en torre',
+'Cu':'Cúmulo','Ci':'Cirro','Cs':'Cirrostrato','Cc':'Cirrocúmulo','As':'Altostrato','Ac':'Altocúmulo','St':'Estrato','Sc':'Estratocúmulo','Ns':'Nimbostrato',
+'TS':'Thunderstorm: tormenta','RA':'Rain: lluvia','SH':'Shower: chubasco','FG':'Fog: niebla','BR':'Brume: neblina',
+'IAS':'Indicated Air Speed: velocidad indicada (lo que marca el anemómetro)',
+'TAS':'True Air Speed: velocidad verdadera respecto al aire',
+'GS':'Ground Speed: velocidad respecto al suelo',
+'VS0':'Velocidad de pérdida con flaps y tren extendidos (inicio del arco blanco)',
+'VS1':'Velocidad de pérdida en configuración limpia (inicio del arco verde)',
+'VFE':'Velocidad máxima con flaps extendidos (final del arco blanco)',
+'VNO':'Velocidad máxima estructural de crucero (final del arco verde)',
+'VNE':'Never Exceed: velocidad que nunca debe superarse (línea roja)',
+'VX':'Velocidad de mejor ángulo de ascenso (más altura en menos distancia)',
+'VY':'Velocidad de mejor régimen de ascenso (más altura en menos tiempo)',
+'ASI':'Air Speed Indicator: anemómetro',
+'VSI':'Vertical Speed Indicator: variómetro',
+'VOR':'VHF Omnidirectional Range: radiofaro omnidireccional VHF',
+'DME':'Distance Measuring Equipment: equipo que mide la distancia a la estación',
+'NDB':'Non-Directional Beacon: radiofaro no direccional',
+'ADF':'Automatic Direction Finder: radiogoniómetro automático (apunta al NDB)',
+'OBS':'Omni Bearing Selector: selector de curso del VOR',
+'GNSS':'Global Navigation Satellite System: navegación por satélite',
+'GPS':'Global Positioning System: sistema de posicionamiento global',
+'VHF':'Very High Frequency: muy alta frecuencia (banda de radio aeronáutica)',
+'MHz':'Megahercio: unidad de frecuencia',
+'COM':'Radio de comunicaciones','NAV':'Radio de navegación',
+'MTOM':'Maximum Take-Off Mass: masa máxima de despegue',
+'CG':'Centro de gravedad',
+'AVGAS':'Aviation gasoline: gasolina de aviación',
+'100LL':'AVGAS de 100 octanos, bajo en plomo (Low Lead), de color azul',
+'AFM':'Aircraft Flight Manual: manual de vuelo del avión',
+'POH':"Pilot's Operating Handbook: manual de operación del piloto",
+'ARC':'Airworthiness Review Certificate: certificado de revisión de la aeronavegabilidad',
+'TEM':'Threat and Error Management: gestión de amenazas y errores',
+'ANDS':'Accelerate North, Decelerate South: error de aceleración de la brújula',
+'UNOS':'Undershoot North, Overshoot South: error de viraje de la brújula',
+'DLR':'Centro Aeroespacial Alemán: crea pruebas de selección de pilotos',
+'NM':'Nautical Mile: milla náutica (1.852 m)',
+'kt':'Knot: nudo, una milla náutica por hora',
+'ft':'Feet: pies (1 ft = 0,3048 m)',
+'rpm':'Revoluciones por minuto',
+'L/h':'Litros por hora (consumo)',
+'g':'Unidad de factor de carga: múltiplos del peso normal (2 g = el doble)'
+};
+const GK=Object.keys(GLOS).sort((a,b)=>b.length-a.length);
+const GRE=new RegExp('(^|[^A-Za-z0-9ÁÉÍÓÚáéíóúñÑ])('+GK.map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?=[^A-Za-z0-9ÁÉÍÓÚáéíóúñÑ]|$)','g');
+function sigList(txt){const t=String(txt).replace(/<[^>]+>/g,' '),f=[];let m;GRE.lastIndex=0;while((m=GRE.exec(t))){if(!f.includes(m[2]))f.push(m[2])}return f.filter(k=>k!=='g'||/\d\s?g\b/.test(t))}
+function sigHTML(txt,cls){const f=sigList(txt);return f.length?`<div class="sig ${cls||''}"><b>Siglas</b>${f.map(k=>`<div><span>${k}</span> ${GLOS[k]}</div>`).join('')}</div>`:''}
+MODS[0].les.push({t:'Glosario de siglas',h:`<p>Todas las siglas y abreviaturas del curso. En los tests, debajo de cada pregunta verás el significado de las que aparecen en ella.</p>
+<div class="scroll"><table class="glos"><thead><tr><th>Sigla</th><th>Significado</th></tr></thead><tbody>${Object.keys(GLOS).sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'})).map(k=>`<tr><td><b>${k}</b></td><td>${GLOS[k]}</td></tr>`).join('')}</tbody></table></div>`});
+
 /* ============ ESTADO ============ */
 const KEY='curso-piloto-v1';
 let P={read:{},best:{},wrong:{},exams:[]};
@@ -953,7 +1068,7 @@ function vQuiz(){
   setTop(Q.title,()=>askLeave());
   const pct=Math.round(Q.i/Q.keys.length*100);
   app.innerHTML=`<div class="qhead"><span>${Q.secs?(()=>{const s=Q.secs[secOf(Q.i)];return `${s.t} · ${Q.i-s.from+1} de ${s.to-s.from}`})():`Pregunta ${Q.i+1} de ${Q.keys.length}`}</span>${Q.end?`<span class="pill" id="tm">${fmt(Q.end-Date.now())}</span>`:''}</div>
-<div class="meter"><i style="width:${pct}%"></i></div><p class="small muted" style="margin:12px 0 0">${m.t}</p><div class="q">${q.q}</div>
+<div class="meter"><i style="width:${pct}%"></i></div><p class="small muted" style="margin:12px 0 0">${m.t}</p><div class="q">${q.q}</div>${sigHTML((done?[q.q,...q.o,(!exam||isMath)?q.e:'']:[q.q]).join(' · '))}
 <div id="opts">${ord.map((oi,j)=>{let c='';if(done&&!exam){if(oi===q.a)c=Q.chosen===oi?'sel-ok':'right';else if(Q.chosen===oi)c='sel-bad'}else if(done&&exam&&Q.chosen===oi)c='pick';
 return `<button class="opt ${c}" data-o="${oi}" ${done?'disabled':''}><b>${'ABCD'[j]}.</b> ${q.o[oi]}</button>`}).join('')}</div>
 ${done&&!exam?`<div class="exp ${Q.chosen===q.a?'ok':'bad'}"><b>${Q.chosen===q.a?'¡Correcto!':'Incorrecto. La respuesta correcta es '+q.o[q.a]+'.'}</b><br>${isMath?'<b>Cómo se calcula:</b> ':''}${q.e}</div>`:''}
@@ -988,7 +1103,7 @@ function vRes(){
 <p class="muted">${ok} de ${n} correctas${Q.mode==='mental'?` · tiempo usado: ${fmt(Math.min(600000,600000-(Q.end-Date.now())))}`:acc?' · criterio orientativo: 70 % global y al menos 50 % en cada sección':' · necesitas 75 % para aprobar'}</p>
 ${acc?`<div style="text-align:left;margin:14px 0">${Q.secRes.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${x.t}</span><b style="white-space:nowrap;color:var(${x.p>=50?'--ok':'--bad'})">${x.c}/${x.n} · ${x.p} %</b></div><div class="meter"><i style="width:${x.p}%;background:var(${x.p>=50?'--ok':'--bad'})"></i></div></div>`).join('')}</div>`:''}
 <p>${acc?(pass?'Has superado el simulacro. Repite con preguntas nuevas para ganar velocidad.':'Refuerza las secciones en rojo y vuelve a intentarlo: cada simulacro mezcla preguntas distintas.'):pass?(p===100?'¡Perfecto! Ni un fallo.':'Buen trabajo. Repasa los fallos para afianzarlo.'):(Q.mode==='mental'?'Repasa los trucos de cálculo mental y vuelve a intentarlo: cada vez salen problemas nuevos.':'Vuelve a leer las lecciones y repite el test. Tus fallos se han guardado para repasarlos.')}</p></div>
-${bad.length?`<div class="card"><h2>Revisa tus fallos</h2>${bad.map(({k,i})=>{const{q}=findQ(k),a=Q.ans[i];return `<div class="review"><b>${q.q}</b>
+${bad.length?`<div class="card"><h2>Revisa tus fallos</h2>${bad.map(({k,i})=>{const{q}=findQ(k),a=Q.ans[i];return `<div class="review"><b>${q.q}</b>${sigHTML([q.q,...q.o,q.e].join(' · '),'mini')}
 ${a!=null?`<p class="small" style="margin:6px 0;color:var(--bad)">Tu respuesta: ${q.o[a]}</p>`:'<p class="small muted" style="margin:6px 0">Sin responder</p>'}
 <p class="small" style="margin:6px 0;color:var(--ok)">Correcta: ${q.o[q.a]}</p><p class="small muted" style="margin:0">${q.e}</p></div>`}).join('')}</div>`:''}
 <button class="btn" id="again">Repetir</button><button class="btn alt" id="home">Volver al inicio</button>`;
