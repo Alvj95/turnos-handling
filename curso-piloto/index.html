@@ -151,8 +151,22 @@ canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;backgroun
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
 .seg button{flex:1 1 0;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:600}
 .seg button.on{border-color:var(--blue);color:var(--blue);background:var(--tip)}
-nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.bot button{background:none;border:0;min-height:62px;font-size:13px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.ph{display:flex;gap:10px;align-items:flex-start;background:var(--tip);border-radius:12px;padding:10px 12px;margin:8px 0;font-style:italic}
+.say{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--blue);color:light-dark(#fff,#08121d);font-size:14px;font-style:normal;cursor:pointer}
+.lis{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px}.lis .btn{width:auto;flex:1 1 180px;margin:0}
+.tr{background:var(--tip);border-radius:10px;padding:10px 12px;font-size:15px;font-style:italic}
+.en{font-style:italic}.atc{background:var(--tip);border-left:4px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0}.atc b{margin-right:6px}
+.scene{width:100%;height:auto;border-radius:12px;display:block;margin:8px 0}
+.chk{display:flex;gap:8px;align-items:center;font-size:15px;margin:10px 0}.chk input{width:20px;height:20px}
+.talk{display:flex;align-items:center;gap:10px;font-size:20px;margin:10px 0}.talk .dot{width:14px;height:14px;border-radius:50%;background:var(--bad);animation:pul 1s infinite}
+@keyframes pul{50%{opacity:.25}}
+.model{background:var(--okbg);border-radius:12px;padding:10px 12px;margin:10px 0}.model summary{font-weight:600;cursor:pointer}
+.crit label{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px;margin:6px 0;cursor:pointer;font-size:15px}
+.crit label.on{border-color:var(--blue);background:var(--tip)}.crit input{margin-top:4px}.crit label b{font:700 20px "Barlow Condensed",sans-serif;color:var(--blue);min-width:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;max-width:90vw;font-size:15px}
+.seg2 .btn{margin:6px 0}
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.bot button{background:none;border:0;min-height:62px;font-size:12px;padding:0 2px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav.bot button svg{width:24px;height:24px}
 nav.bot button.on{color:var(--blue);font-weight:600}
 .muted{color:var(--mut)}.small{font-size:14px}
@@ -172,6 +186,7 @@ nav.bot button.on{color:var(--blue);font-weight:600}
 <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
 <button data-v="temario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a2 2 0 0 0-2 2"/><path d="M20 5v13h-6"/></svg>Temario</button>
 <button data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tests</button>
+<button data-v="eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Inglés</button>
 <button data-v="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 13h5l2-2 2 2 2-2 2 2h5"/><path d="M12 3v3"/></svg>Simulador</button>
 <button data-v="espana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 6-5 2-2-1-1 1z"/><path d="M3 21h18"/></svg>Requisitos</button>
 </nav>
@@ -910,13 +925,13 @@ const modPct=m=>{const r=modRead(m)/m.les.length,b=(P.best[m.id]||0)>=75?1:0;ret
 const coursePct=()=>Math.round(MODS.reduce((a,m)=>a+modPct(m),0)/MODS.length);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const GEN=[];
-const findQ=k=>{const[mid,qi]=k.split('|');if(mid==='gen')return GEN[+qi]?{m:{t:GEN[+qi].mt||'Cálculo mental'},q:GEN[+qi],k}:null;const m=MODS.find(x=>x.id===mid)||EXTRA[mid];return m&&m.q[+qi]?{m,q:m.q[+qi],k}:null};
+const findQ=k=>{const[mid,qi]=k.split('|');if(mid==='gen')return GEN[+qi]?{m:{t:GEN[+qi].mt||'Cálculo mental'},q:GEN[+qi],k}:null;const m=MODS.find(x=>x.id===mid)||ENGM.find(x=>x.id===mid)||EXTRA[mid];return m&&m.q[+qi]?{m,q:m.q[+qi],k}:null};
 
 function setTop(title,back){
   $('#topRow').innerHTML=(back?'<button class="back" id="bk" aria-label="Volver">‹</button>':'')+`<div class="brand">${title}</div>`;
   if(back)$('#bk').onclick=back;
 }
-function go(v){if(timer){clearInterval(timer);timer=null}if(SIM){SIM.stop();SIM=null}V=v;render();window.scrollTo(0,0)}
+function go(v){engStop();if(timer){clearInterval(timer);timer=null}if(SIM){SIM.stop();SIM=null}V=v;render();window.scrollTo(0,0)}
 function navOn(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t))}
 
 function gauge(p){
@@ -1549,6 +1564,7 @@ function vHome(){
 <div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">Tema ${MODS.indexOf(next)} · ${next.t}</p>
 <button class="btn" id="cont">${ni>=0?'Continuar lección':'Hacer el test del tema'}</button></div>
 <button class="btn alt" id="simh">Simulador de vuelo</button>
+<button class="btn alt" id="engh">Inglés aeronáutico y examen ELP</button>
 <button class="btn alt" id="pmh">Practicar matemáticas</button>
 <button class="btn alt" id="acc">Prueba de acceso (simulacro)</button>
 <button class="btn alt" id="exam">Examen simulado</button>
@@ -1558,7 +1574,7 @@ ${P.exams.length?`<div class="card"><h3 style="margin-top:0">Últimos exámenes<
   $('#exam').onclick=()=>go({v:'tests'});
   $('#acc').onclick=()=>startQuiz('acc');
   $('#pmh').onclick=()=>go({v:'mates'});
-  $('#simh').onclick=()=>go({v:'sim'});
+  $('#simh').onclick=()=>go({v:'sim'});$('#engh').onclick=()=>go({v:'eng'});
   $('#rev').onclick=()=>startQuiz('wrong');
 }
 function vTemario(){
@@ -1569,8 +1585,9 @@ function vTemario(){
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go({v:'mod',m:b.dataset.m}));
 }
 function vMod(){
-  const m=MODS.find(x=>x.id===V.m),i=MODS.indexOf(m);
-  navOn(m.id==='m0'?'espana':'temario');
+  const en=ENGM.find(x=>x.id===V.m),m=en||MODS.find(x=>x.id===V.m),i=MODS.indexOf(m);
+  navOn(en?'eng':m.id==='m0'?'espana':'temario');
+  if(en)setTop('Inglés · Unidad '+(ENGM.indexOf(en)+1),()=>go({v:'eng'}));else
   setTop(m.id==='m0'?'Requisitos en España':'Tema '+i,m.id==='m0'?null:()=>go({v:'temario'}));
   const b=P.best[m.id];
   app.innerHTML=`<h1>${m.t}</h1><p class="muted">${m.s}</p>
@@ -1583,14 +1600,15 @@ function vMod(){
   $('#qz').onclick=()=>startQuiz('mod',m.id);
 }
 function vLes(){
-  const m=MODS.find(x=>x.id===V.m),l=m.les[V.i],last=V.i===m.les.length-1;
-  navOn(m.id==='m0'?'espana':'temario');
+  const en=ENGM.find(x=>x.id===V.m),m=en||MODS.find(x=>x.id===V.m),l=m.les[V.i],last=V.i===m.les.length-1;
+  navOn(en?'eng':m.id==='m0'?'espana':'temario');
   setTop(`Lección ${V.i+1} de ${m.les.length}`,()=>go({v:'mod',m:m.id}));
   app.innerHTML=`<p class="muted small" style="margin:0 0 4px">${m.t}</p><h1>${l.t}</h1><div class="lesson">${l.h}</div>
 <button class="btn" id="nx">${last?'Leída · hacer el test del tema':'Leída · siguiente lección'}</button>
 ${V.i>0?'<button class="btn alt" id="pv">Lección anterior</button>':''}`;
   $('#nx').onclick=()=>{P.read[lid(m,V.i)]=1;save();last?startQuiz('mod',m.id):go({v:'les',m:m.id,i:V.i+1})};
   if(V.i>0)$('#pv').onclick=()=>go({v:'les',m:m.id,i:V.i-1});
+  addSay(app);
 }
 let exN=20,exMods='all',exTimed=true;
 function vTests(){
@@ -1603,6 +1621,7 @@ function vTests(){
 ${la?`<p class="small">Último intento: <span class="pill ${la.ok?'ok':'bad'}">${la.p} % · ${la.ok?'superado':'no superado'}</span></p>`:''}
 <button class="btn mag" id="acc">Empezar prueba de acceso</button>
 <div class="seg"><button id="praz">Practicar razonamiento</button><button id="peng">Practicar inglés</button></div></div>
+<div class="card"><h2>Inglés aeronáutico (ELP)</h2><p class="muted small">Simulacro del examen de competencia lingüística: escucha de mensajes ATC, colaciones, vocabulario y parte oral, con un nivel OACI orientativo.</p><button class="btn mag" id="elpt">Empezar simulacro ELP</button><button class="btn alt" id="engt">Ir al curso de inglés</button></div>
 <div class="card"><h2>Examen simulado</h2><p class="muted small">Preguntas al azar de todo el temario, como en el examen teórico: aprobado con 75 %. Con tiempo, 1 minuto y medio por pregunta.</p>
 <b>Número de preguntas</b><div class="seg" id="sn">${[10,20,40].map(n=>`<button data-n="${n}" class="${n===exN?'on':''}">${n}</button>`).join('')}</div>
 <b>Contenido</b><div class="seg" id="sm"><button data-x="all" class="${exMods==='all'?'on':''}">Todo</button><button data-x="read" class="${exMods==='read'?'on':''}">Solo temas leídos</button></div>
@@ -1614,7 +1633,7 @@ ${la?`<p class="small">Último intento: <span class="pill ${la.ok?'ok':'bad'}">$
   app.querySelectorAll('#sn button').forEach(b=>b.onclick=()=>{exN=+b.dataset.n;vTests()});
   app.querySelectorAll('#sm button').forEach(b=>b.onclick=()=>{exMods=b.dataset.x;vTests()});
   app.querySelectorAll('#st button').forEach(b=>b.onclick=()=>{exTimed=b.dataset.t==='1';vTests()});
-  $('#go').onclick=()=>startQuiz('exam');
+  $('#go').onclick=()=>startQuiz('exam');$('#elpt').onclick=()=>startQuiz('elp');$('#engt').onclick=()=>go({v:'eng'});
   $('#rv').onclick=()=>startQuiz('wrong');
   $('#mm').onclick=()=>startQuiz('mental');
   $('#pm').onclick=()=>go({v:'mates'});
@@ -1625,7 +1644,7 @@ ${la?`<p class="small">Último intento: <span class="pill ${la.ok?'ok':'bad'}">$
 /* ============ MOTOR DE TESTS ============ */
 function startQuiz(mode,mid){
   let keys=[],title='';
-  if(mode==='mod'){const m=MODS.find(x=>x.id===mid)||EXTRA[mid];keys=shuffle(m.q.map((_,i)=>m.id+'|'+i));title='Test: '+m.t}
+  if(mode==='mod'){const m=MODS.find(x=>x.id===mid)||ENGM.find(x=>x.id===mid)||EXTRA[mid];keys=shuffle(m.q.map((_,i)=>m.id+'|'+i));title='Test: '+m.t}
   else if(mode==='wrong'){keys=shuffle(Object.keys(P.wrong).filter(findQ));title='Repaso de falladas'}
   else if(mode==='acc'){GEN.length=0;const g=(T,mt,n)=>{const r=[];for(let i=0;i<n;i++){GEN.push(genFrom(T,mt));r.push('gen|'+(GEN.length-1))}return r};
     const mat=MODS.find(x=>x.id==='mat');
@@ -1635,13 +1654,19 @@ function startQuiz(mode,mid){
       ['Inglés','Gramática, vocabulario y fraseología aeronáutica.',shuffle(EXTRA.eng.q.map((_,i)=>'eng|'+i)).slice(0,12),8]];
     let from=0;Q={secs:parts.map(([t,d,ks,min])=>{const s={t,d,from,to:from+ks.length,ms:min*60000,min};from+=ks.length;return s})};keys=parts.flatMap(x=>x[2]);title='Prueba de acceso'}
   else if(mode==='prac'){GEN.length=0;for(let i=0;i<mid.n;i++){const c=mid.cats[i%mid.cats.length];GEN.push(genFrom([()=>Object.assign(MCI[c].g(mid.L),{cat:c})],MCI[c].t))}keys=shuffle(GEN.map((_,i)=>'gen|'+i));title=mid.title+' · '+['fácil','normal','difícil'][mid.L-1]}
+  else if(mode==='alfa'){GEN.length=0;for(let i=0;i<12;i++)GEN.push(gAlfa(i));keys=shuffle(GEN.map((_,i)=>'gen|'+i));title='Alfabeto y números'}
+  else if(mode==='elp'){const sh=id=>shuffle(EXTRA[id].q.map((_,i)=>id+'|'+i));
+    const parts=[['Comprensión de mensajes ATC','Escucharás mensajes de control, rutinarios y no rutinarios. Cada uno se puede oír 2 veces. Usa auriculares si puedes.',sh('lis').slice(0,10),12],
+      ['Colaciones y fraseología','Elige la colación o respuesta correcta.',sh('rb').slice(0,8),6],
+      ['Vocabulario y estructura','Gramática y vocabulario en inglés aeronáutico.',sh('voc').slice(0,10),7]];
+    let from=0;Q={secs:parts.map(([t,d,ks,min])=>{const s={t,d,from,to:from+ks.length,ms:min*60000,min};from+=ks.length;return s})};keys=parts.flatMap(x=>x[2]);title='Simulacro ELP'}
   else if(mode==='mental'){GEN.length=0;for(let i=0;i<20;i++)GEN.push(genQ());keys=GEN.map((_,i)=>'gen|'+i);title='Cálculo mental'}
   else{let pool=MODS;if(exMods==='read'){pool=MODS.filter(m=>modRead(m)>0);if(!pool.length)pool=MODS}
     keys=shuffle(pool.flatMap(m=>m.q.map((_,i)=>m.id+'|'+i))).slice(0,exN);title='Examen simulado'}
   if(!keys.length)return;
-  const secs=mode==='acc'?Q.secs:null;
-  Q={secs,typed:mode==='prac'&&mid.typed,tt:[],streak:0,best:0,hint:false,mode,mid,title,keys,i:0,ans:[],ord:keys.map(k=>shuffle([0,1,2,3].slice(0,findQ(k).q.o.length))),chosen:null,
-     end:mode==='acc'?0:mode==='mental'?Date.now()+600000:mode==='exam'&&exTimed?Date.now()+keys.length*90000:0};
+  const secs=mode==='acc'||mode==='elp'?Q.secs:null;
+  Q={secs,plays:{},typed:mode==='prac'&&mid.typed,tt:[],streak:0,best:0,hint:false,mode,mid,title,keys,i:0,ans:[],ord:keys.map(k=>shuffle([0,1,2,3].slice(0,findQ(k).q.o.length))),chosen:null,
+     end:mode==='acc'||mode==='elp'?0:mode==='mental'?Date.now()+600000:mode==='exam'&&exTimed?Date.now()+keys.length*90000:0};
   go({v:'quiz'});
 }
 function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
@@ -1655,11 +1680,11 @@ function vQuiz(){
 <p class="small muted">Cuando se acabe el tiempo pasarás a la siguiente sección y las preguntas sin responder contarán como fallo. ${/Cálculo|Matemáticas/.test(s.t)?'Tras cada respuesta verás si es correcta y una breve explicación del cálculo.':'No verás si aciertas hasta el final.'}</p>
 <button class="btn mag" id="ss">Empezar sección</button></div>`;
     $('#ss').onclick=()=>{s.started=1;Q.end=Date.now()+s.ms;vQuiz()};return}}
-  const k=Q.keys[Q.i],{m,q}=findQ(k),ord=Q.ord[Q.i],done=Q.chosen!=null,isMath=Q.mode==='prac'||k.startsWith('mat|')||(k.startsWith('gen|')&&GEN[+k.split('|')[1]].mt==='Cálculo mental'),exam=(Q.mode==='exam'||Q.mode==='acc')&&!isMath;
+  const k=Q.keys[Q.i],{m,q}=findQ(k),ord=Q.ord[Q.i],done=Q.chosen!=null,isMath=Q.mode==='prac'||k.startsWith('mat|')||(k.startsWith('gen|')&&GEN[+k.split('|')[1]].mt==='Cálculo mental'),exam=(Q.mode==='exam'||Q.mode==='acc'||Q.mode==='elp')&&!isMath;
   setTop(Q.title,()=>askLeave());
   const pct=Math.round(Q.i/Q.keys.length*100);
   app.innerHTML=`<div class="qhead"><span>${Q.secs?(()=>{const s=Q.secs[secOf(Q.i)];return `${s.t} · ${Q.i-s.from+1} de ${s.to-s.from}`})():`Pregunta ${Q.i+1} de ${Q.keys.length}`}</span>${Q.end?`<span class="pill" id="tm">${fmt(Q.end-Date.now())}</span>`:''}${Q.mode==='prac'&&Q.streak>1?`<span class="pill ok">Racha: ${Q.streak}</span>`:''}</div>
-<div class="meter"><i style="width:${pct}%"></i></div><p class="small muted" style="margin:12px 0 0">${m.t}</p><div class="q">${q.q}</div>${sigHTML((done?[q.q,...q.o,(!exam||isMath)?q.e:'']:[q.q]).join(' · '))}
+<div class="meter"><i style="width:${pct}%"></i></div><p class="small muted" style="margin:12px 0 0">${m.t}</p><div class="q">${q.q}</div>${q.au?lisHTML(q,done):''}${sigHTML((done?[q.q,...q.o,(!exam||isMath)?q.e:'']:[q.q]).join(' · '))}
 ${Q.mode==='prac'&&!done&&q.h?(Q.hint?`<div class="tip"><b>Pista</b>${q.h}</div>`:'<button class="btn alt" id="hn" style="min-height:44px;font-size:15px">Ver pista</button>'):''}
 ${Q.typed&&q.ty?(done?`<div class="exp" style="background:var(--tip)">Tu respuesta: <b>${String(Q.tt[Q.i]).replace(/[&<>"]/g,'')}</b></div>`:`<form id="tf" style="display:flex;gap:8px;margin:0 0 12px"><input id="ti" class="tin" inputmode="${IM[q.ty.k]}" autocomplete="off" placeholder="${PH[q.ty.k]}" aria-label="Tu respuesta"><button class="btn" style="width:auto;margin:0;flex:none">Comprobar</button></form>`):''}
 <div id="opts" ${Q.typed&&q.ty?'hidden':''}>${ord.map((oi,j)=>{let c='';if(done&&!exam){if(oi===q.a)c=Q.chosen===oi?'sel-ok':'right';else if(Q.chosen===oi)c='sel-bad'}else if(done&&exam&&Q.chosen===oi)c='pick';
@@ -1668,6 +1693,7 @@ ${done&&!exam?`<div class="exp ${Q.chosen===q.a?'ok':'bad'}"><b>${Q.chosen===q.a
 ${done?`<button class="btn" id="nq">${Q.i===Q.keys.length-1?'Ver resultado':'Siguiente'}</button>`:''}`;
   const rec=okk=>{const it=k.startsWith('gen|')&&GEN[+k.split('|')[1]];if(it&&it.cat){P.mstat=P.mstat||{};const x=P.mstat[it.cat]=P.mstat[it.cat]||{n:0,ok:0};x.n++;if(okk)x.ok++;save()}Q.streak=okk?Q.streak+1:0;Q.best=Math.max(Q.best,Q.streak)};
   if($('#hn'))$('#hn').onclick=()=>{Q.hint=true;vQuiz()};
+  if(q.au)lisWire(q);
   if($('#tf')){const ti=$('#ti');ti.focus();$('#tf').onsubmit=ev=>{ev.preventDefault();const raw=ti.value.trim();if(!raw)return;const okk=checkIn(q.ty,parseIn(q.ty.k,raw));Q.tt[Q.i]=raw;Q.chosen=okk?q.a:-1;Q.ans[Q.i]=Q.chosen;rec(okk);vQuiz()}}
   if(exam&&done)app.querySelectorAll('.opt').forEach(b=>b.style.opacity=b.classList.contains('pick')?1:.6);
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{Q.chosen=+b.dataset.o;Q.ans[Q.i]=Q.chosen;rec(Q.chosen===q.a);
@@ -1687,32 +1713,677 @@ function finish(){
   const n=Q.keys.length,ok=Q.keys.filter((k,i)=>Q.ans[i]===findQ(k).q.a).length,p=Math.round(ok/n*100);
   Q.keys.forEach((k,i)=>{if(Q.ans[i]==null&&!k.startsWith('gen|'))P.wrong[k]=1});
   if(Q.mode==='mod')P.best[Q.mid]=Math.max(P.best[Q.mid]||0,p);
-  if(Q.mode==='acc'){Q.secRes=Q.secs.map(s=>{let c=0;for(let i=s.from;i<s.to;i++)if(Q.ans[i]===findQ(Q.keys[i]).q.a)c++;return{t:s.t,c,n:s.to-s.from,p:Math.round(c/(s.to-s.from)*100)}});
-    Q.accPass=p>=70&&Q.secRes.every(x=>x.p>=50);const d=new Date();P.acc=(P.acc||[]).concat([{d:d.getDate()+'/'+(d.getMonth()+1),p,ok:Q.accPass}]).slice(-20)}
+  if(Q.mode==='acc'||Q.mode==='elp'){Q.secRes=Q.secs.map(s=>{let c=0;for(let i=s.from;i<s.to;i++)if(Q.ans[i]===findQ(Q.keys[i]).q.a)c++;return{t:s.t,c,n:s.to-s.from,p:Math.round(c/(s.to-s.from)*100)}});
+    if(Q.mode==='acc'){Q.accPass=p>=70&&Q.secRes.every(x=>x.p>=50);const d=new Date();P.acc=(P.acc||[]).concat([{d:d.getDate()+'/'+(d.getMonth()+1),p,ok:Q.accPass}]).slice(-20)}}
   if(Q.mode==='exam'){const d=new Date();P.exams.push({d:d.getDate()+'/'+(d.getMonth()+1),n,p});P.exams=P.exams.slice(-20)}
-  save();Q.res={ok,n,p};go({v:'res'});
+  save();Q.res={ok,n,p};if(Q.mode==='elp'){go({v:'elpo'});return}go({v:'res'});
 }
 function vRes(){
   navOn('tests');setTop('Resultado');
-  const {ok,n,p}=Q.res,acc=Q.mode==='acc',pass=acc?Q.accPass:p>=75,bad=Q.keys.map((k,i)=>({k,i})).filter(x=>Q.ans[x.i]!==findQ(x.k).q.a);
+  const {ok,n,p}=Q.res,acc=Q.mode==='acc'||Q.mode==='elp',pass=acc?Q.accPass:p>=75,bad=Q.keys.map((k,i)=>({k,i})).filter(x=>Q.ans[x.i]!==findQ(x.k).q.a);
   app.innerHTML=`<div class="card" style="text-align:center"><span class="pill ${pass?'ok':'bad'}">${pass?'Aprobado':'Suspenso'}</span><div class="big">${p} %</div>
 <p class="muted">${ok} de ${n} correctas${Q.mode==='mental'?` · tiempo usado: ${fmt(Math.min(600000,600000-(Q.end-Date.now())))}`:acc?' · criterio orientativo: 70 % global y al menos 50 % en cada sección':' · necesitas 75 % para aprobar'}</p>
 ${Q.mode==='prac'?(()=>{const by={};Q.keys.forEach((k,i)=>{const it=GEN[+k.split('|')[1]];const b=by[it.cat]=by[it.cat]||{c:0,n:0};b.n++;if(Q.ans[i]===it.a)b.c++});const ks=Object.keys(by);return `<p class="small muted">Mejor racha: ${Q.best} seguidas</p>`+(ks.length>1?`<div style="text-align:left;margin:14px 0">${ks.map(c=>{const x=by[c],pc=Math.round(x.c/x.n*100);return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${MCI[c].t}</span><b style="white-space:nowrap;color:var(${pc>=75?'--ok':'--bad'})">${x.c}/${x.n}</b></div><div class="meter"><i style="width:${pc}%;background:var(${pc>=75?'--ok':'--bad'})"></i></div></div>`}).join('')}</div>`:'')})():''}
 ${acc?`<div style="text-align:left;margin:14px 0">${Q.secRes.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${x.t}</span><b style="white-space:nowrap;color:var(${x.p>=50?'--ok':'--bad'})">${x.c}/${x.n} · ${x.p} %</b></div><div class="meter"><i style="width:${x.p}%;background:var(${x.p>=50?'--ok':'--bad'})"></i></div></div>`).join('')}</div>`:''}
 <p>${acc?(pass?'Has superado el simulacro. Repite con preguntas nuevas para ganar velocidad.':'Refuerza las secciones en rojo y vuelve a intentarlo: cada simulacro mezcla preguntas distintas.'):pass?(p===100?'¡Perfecto! Ni un fallo.':'Buen trabajo. Repasa los fallos para afianzarlo.'):(Q.mode==='mental'||Q.mode==='prac'?'Repasa los trucos de cálculo mental y vuelve a intentarlo: cada vez salen problemas nuevos.':'Vuelve a leer las lecciones y repite el test. Tus fallos se han guardado para repasarlos.')}</p></div>
-${bad.length?`<div class="card"><h2>Revisa tus fallos</h2>${bad.map(({k,i})=>{const{q}=findQ(k),a=Q.ans[i];return `<div class="review"><b>${q.q}</b>${sigHTML([q.q,...q.o,q.e].join(' · '),'mini')}
+${bad.length?`<div class="card"><h2>Revisa tus fallos</h2>${bad.map(({k,i})=>{const{q}=findQ(k),a=Q.ans[i];return `<div class="review"><b>${q.q}</b>${q.au?`<p class="tr">${q.au}</p>`:''}${sigHTML([q.q,...q.o,q.e].join(' · '),'mini')}
 ${a!=null?`<p class="small" style="margin:6px 0;color:var(--bad)">Tu respuesta: ${a===-1?String(Q.tt[i]).replace(/[&<>"]/g,''):q.o[a]}</p>`:'<p class="small muted" style="margin:6px 0">Sin responder</p>'}
 <p class="small" style="margin:6px 0;color:var(--ok)">Correcta: ${q.o[q.a]}</p><p class="small muted" style="margin:0">${q.e}</p></div>`}).join('')}</div>`:''}
 <button class="btn" id="again">Repetir</button>${Q.mode==='prac'?'<button class="btn alt" id="bm">Elegir otro tipo de problema</button>':''}<button class="btn alt" id="home">Volver al inicio</button>`;
+  if(Q.mode==='elp'&&Q.elpRes)app.querySelector('.card').outerHTML=elpCard()+`<div class="card"><h2 style="margin-top:0">Parte escrita</h2>${Q.secRes.map(x=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${x.t}</span><b style="white-space:nowrap">${x.c}/${x.n} · ${x.p} %</b></div><div class="meter"><i style="width:${x.p}%"></i></div></div>`).join('')}</div>`;
+  if(Q.mode==='elp'){navOn('eng');$('#home').textContent='Volver a Inglés';$('#home').onclick=()=>go({v:'eng'})}
   if($('#bm'))$('#bm').onclick=()=>go({v:'mates'});
   const {mode,mid}=Q;
   $('#again').onclick=()=>startQuiz(mode,mid);
-  $('#home').onclick=()=>go({v:'home'});
+  if(Q.mode!=='elp')$('#home').onclick=()=>go({v:'home'});
 }
+
+/* ============ CURSO DE INGLÉS AERONÁUTICO ============ */
+const ENGM=[
+{id:'e1',t:'El examen de inglés (ELP)',s:'Quién lo necesita, niveles, validez y cómo se califica',les:[
+{t:'Qué es el ELP y quién lo necesita',h:`<p>Desde 2008, la OACI exige que los pilotos y controladores demuestren que dominan el idioma que usan por radio. En Europa lo regula el requisito <b>FCL.055</b> de la Parte-FCL. Es el <b>examen de competencia lingüística</b> o <b>ELP</b> (<i>English Language Proficiency</i>). El nivel que apruebes se anota en tu licencia.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Nivel OACI</th><th>Nombre</th><th>¿Sirve para volar?</th><th>Validez</th></tr></thead><tbody>
+<tr><td>1, 2 y 3</td><td>Pre-elemental, elemental y pre-operacional</td><td>No</td><td>—</td></tr>
+<tr><td><b>4</b></td><td>Operacional</td><td>Sí: es el <b>mínimo</b></td><td>4 años</td></tr>
+<tr><td><b>5</b></td><td>Ampliado</td><td>Sí</td><td>6 años</td></tr>
+<tr><td><b>6</b></td><td>Experto</td><td>Sí</td><td>No caduca</td></tr></tbody></table></div>
+<p><b>Cómo funciona en España:</b></p><ul>
+<li>AESA anota el nivel en tu licencia.</li>
+<li>La evaluación la hacen <b>evaluadores y organizaciones reconocidos</b>, según la <b>Orden FOM/1146/2019</b>, que regula el método y la validez.</li>
+<li>Puedes acreditar el español o el inglés, según el idioma que vayas a usar por radio.</li></ul>
+<div class="tip"><b>¿Necesito el inglés para el PPL?</b>Si solo vas a volar en España, en aeródromos donde se habla español, puedes acreditar el español. Necesitas el inglés para:<ul><li>volar al extranjero o con controladores que solo hablan inglés;</li><li>sacar la habilitación de vuelo instrumental (IR);</li><li>cualquier carrera profesional, porque las aerolíneas lo piden siempre.</li></ul>Lo más sensato es prepararlo desde el principio.</div>
+<div class="warn"><b>Ojo</b>El ELP no es un examen de inglés general como el First o el IELTS: evalúa si te sabes comunicar por radio y en situaciones aeronáuticas, sobre todo en las <b>imprevistas</b>. Un B2 de inglés general ayuda mucho, pero no sustituye el ELP.</div>`},
+{t:'Cómo es el examen y cómo se califica',h:`<p>El examinador te puntúa del 1 al 6 en seis criterios de la OACI. <b>Tu nivel final es la nota más baja de las seis</b>: si sacas un 5 en todo y un 3 en pronunciación, tu nivel es 3 y no apruebas.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Criterio</th><th>Qué mira el examinador (nivel 4)</th></tr></thead><tbody>
+<tr><td><b>Pronunciación</b></td><td>Que tu acento no impida entenderte casi nunca.</td></tr>
+<tr><td><b>Estructura</b></td><td>Que controles la gramática básica y que tus errores no cambien el significado.</td></tr>
+<tr><td><b>Vocabulario</b></td><td>Que tengas palabras suficientes para temas habituales y sepas <b>parafrasear</b> si te falta una.</td></tr>
+<tr><td><b>Fluidez</b></td><td>Que hables a un ritmo adecuado y uses conectores como <i>and, but, because</i> o <i>so</i>.</td></tr>
+<tr><td><b>Comprensión</b></td><td>Que entiendas casi todo en temas aeronáuticos, aunque tardes algo más con lo imprevisto.</td></tr>
+<tr><td><b>Interacción</b></td><td>Que respondas enseguida y con sentido, y que sepas <b>comprobar, confirmar o pedir aclaración</b>.</td></tr></tbody></table></div>
+<p><b>Formato habitual.</b> Cada organización reconocida tiene su propio examen, pero casi todos tienen estas partes. Dura unos 20-30 minutos y se graba.</p><ol>
+<li><b>Entrevista:</b> preguntas sobre ti, tu formación y tu experiencia en aviación.</li>
+<li><b>Comprensión:</b> escuchas mensajes ATC grabados, rutinarios y no rutinarios, y explicas qué pasa o qué harías.</li>
+<li><b>Descripción de imágenes:</b> describes una situación aeronáutica (un incidente, el tiempo, un aeropuerto) y opinas o especulas sobre ella.</li>
+<li><b>Interacción o rol:</b> resuelves una situación imprevista hablando con el examinador, que hace de controlador.</li></ol>
+<div class="tip"><b>Trucos que funcionan</b><ul><li>Habla con frases completas: <i>«I would declare PAN PAN because…»</i>.</li><li>No memorices discursos: el examinador lo nota y te interrumpe.</li><li>Si no entiendes algo, pide que te lo repitan: <i>«Could you say that again, please?»</i>. Eso puntúa en interacción.</li><li>Si no te sale una palabra, explícala con otras: <i>«the thing that shows the speed»</i>.</li><li>Practica en voz alta: la fluidez solo se entrena hablando.</li></ul></div>
+<p>En esta app tienes un <b>simulacro tipo ELP</b>. Tiene una parte objetiva con nota (escucha, colaciones y vocabulario) y una parte oral cronometrada que te evalúas tú con los criterios de la OACI. Al final te da un nivel orientativo.</p>`}],
+q:[
+{q:"¿Qué nivel de competencia lingüística OACI es el mínimo para volar?",o:["Nivel 4 (operacional)","Nivel 3 (pre-operacional)","Nivel 5 (ampliado)","Nivel 6 (experto)"],a:0,e:"El nivel 4 es el mínimo exigido por FCL.055."},
+{q:"¿Cada cuánto hay que volver a evaluar el nivel 4?",o:["Cada 4 años","Cada año","Cada 6 años","Nunca"],a:0,e:"El nivel 4 tiene una validez de 4 años."},
+{q:"¿Cuánto dura el nivel 5?",o:["6 años","4 años","10 años","No caduca"],a:0,e:"El nivel 5 vale 6 años."},
+{q:"El nivel 6 (experto)…",o:["no necesita volver a evaluarse","dura 9 años","solo vale en España","hay que renovarlo con cada licencia"],a:0,e:"El nivel 6 no caduca."},
+{q:"Sacas un 5 en cinco criterios y un 3 en fluidez. ¿Cuál es tu nivel?",o:["3","5","4","La media: 4,7"],a:0,e:"El nivel final es el más bajo de los seis criterios."},
+{q:"¿Cuál NO es uno de los seis criterios de la OACI?",o:["Ortografía","Pronunciación","Interacción","Fluidez"],a:0,e:"Los seis criterios son pronunciación, estructura, vocabulario, fluidez, comprensión e interacción. El examen es oral."},
+{q:"¿Qué requisito europeo regula la competencia lingüística de los pilotos?",o:["FCL.055 de la Parte-FCL","FCL.740","MED.A.030","NCO.GEN.105"],a:0,e:"FCL.055 «Competencia lingüística»."},
+{q:"En el examen no entiendes una pregunta. ¿Qué es lo mejor?",o:["Pedir que la repitan o la aclaren","Responder cualquier cosa para no callarte","Quedarte en silencio","Cambiar de tema"],a:0,e:"Pedir aclaración es justo lo que se valora en el criterio de interacción."}]},
+
+{id:'e2',t:'Alfabeto, números y pronunciación',s:'El alfabeto OACI y cómo se dicen rumbos, alturas y frecuencias',les:[
+{t:'El alfabeto OACI',h:`<p>Por radio, las letras se dicen con el <b>alfabeto fonético OACI</b> para que no se confundan (B, D y P suenan casi igual con ruido). La sílaba en mayúsculas es la que lleva el acento. Pulsa ▶ para escucharlo.</p>
+<div class="scroll"><table><tbody>
+<tr><td><b>A</b> Alfa · AL-fah</td><td><b>B</b> Bravo · BRAH-voh</td><td><b>C</b> Charlie · CHAR-lee</td></tr>
+<tr><td><b>D</b> Delta · DELL-tah</td><td><b>E</b> Echo · ECK-oh</td><td><b>F</b> Foxtrot · FOKS-trot</td></tr>
+<tr><td><b>G</b> Golf · golf</td><td><b>H</b> Hotel · hoh-TELL</td><td><b>I</b> India · IN-dee-ah</td></tr>
+<tr><td><b>J</b> Juliett · JEW-lee-ett</td><td><b>K</b> Kilo · KEY-loh</td><td><b>L</b> Lima · LEE-mah</td></tr>
+<tr><td><b>M</b> Mike · mike</td><td><b>N</b> November · no-VEM-ber</td><td><b>O</b> Oscar · OSS-cah</td></tr>
+<tr><td><b>P</b> Papa · pah-PAH</td><td><b>Q</b> Quebec · keh-BECK</td><td><b>R</b> Romeo · ROW-me-oh</td></tr>
+<tr><td><b>S</b> Sierra · see-AIR-rah</td><td><b>T</b> Tango · TANG-go</td><td><b>U</b> Uniform · YOU-nee-form</td></tr>
+<tr><td><b>V</b> Victor · VIK-tah</td><td><b>W</b> Whiskey · WISS-key</td><td><b>X</b> X-ray · ECKS-ray</td></tr>
+<tr><td><b>Y</b> Yankee · YANG-key</td><td><b>Z</b> Zulu · ZOO-loo</td><td></td></tr></tbody></table></div>
+<p class="ph">Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike.</p>
+<p class="ph">November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.</p>
+<p><b>Indicativos.</b> Las avionetas españolas se matriculan como <b>EC-</b> más tres letras. EC-ABC se dice así:</p>
+<p class="ph">Echo Charlie Alfa Bravo Charlie.</p>
+<p>Cuando el controlador abrevia tu indicativo, tú también puedes abreviarlo: primera letra y dos últimas, por ejemplo <i>Echo Bravo Charlie</i>. Nunca lo abrevies tú primero.</p>
+<div class="tip"><b>Errores típicos de hispanohablantes</b><ul><li><i>Charlie</i> se dice «char-li», no «charli» con erre española.</li><li><i>Juliett</i> empieza por un sonido como la «y» fuerte de «yo».</li><li><i>Hotel</i> se dice con la <b>h aspirada</b> y el acento al final: «jo-TEL».</li></ul></div>`},
+{t:'Números, rumbos, alturas y frecuencias',h:`<p>Los números también tienen una pronunciación especial para que se entiendan con ruido:</p>
+<div class="scroll"><table><tbody>
+<tr><td><b>0</b> zero</td><td><b>1</b> wun</td><td><b>2</b> too</td><td><b>3</b> <b>tree</b></td><td><b>4</b> <b>fow-er</b></td></tr>
+<tr><td><b>5</b> <b>fife</b></td><td><b>6</b> six</td><td><b>7</b> sev-en</td><td><b>8</b> ait</td><td><b>9</b> <b>nin-er</b></td></tr>
+<tr><td><b>100</b> hun-dred</td><td><b>1000</b> tou-sand</td><td><b>.</b> decimal</td><td></td><td></td></tr></tbody></table></div>
+<p>Las reglas básicas son estas:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Dato</th><th>Ejemplo</th><th>Cómo se dice</th></tr></thead><tbody>
+<tr><td>Rumbo (siempre 3 cifras)</td><td>090°</td><td>heading zero niner zero</td></tr>
+<tr><td>Altitud</td><td>3.500 ft</td><td>three thousand five hundred feet</td></tr>
+<tr><td>Altitud de 10.000 o más</td><td>12.000 ft</td><td>one two thousand feet</td></tr>
+<tr><td>Nivel de vuelo</td><td>FL120</td><td>flight level one two zero</td></tr>
+<tr><td>Frecuencia</td><td>118,100</td><td>one one eight decimal one</td></tr>
+<tr><td>QNH</td><td>1009 hPa</td><td>QNH one zero zero niner</td></tr>
+<tr><td>Transpondedor</td><td>4521</td><td>squawk four five two one</td></tr>
+<tr><td>Pista</td><td>27, 09L</td><td>runway two seven, runway zero niner left</td></tr>
+<tr><td>Viento</td><td>270/15</td><td>wind two seven zero degrees, one five knots</td></tr>
+<tr><td>Hora (UTC)</td><td>09:20</td><td>two zero, o zero niner two zero</td></tr></tbody></table></div>
+<p class="ph">Turn left heading zero niner zero, climb to altitude three thousand five hundred feet, QNH one zero zero niner.</p>
+<p class="ph">Contact Barcelona Approach on one one niner decimal one, squawk four five two one.</p>
+<div class="tip"><b>¿Por qué «niner» y «fife»?</b>«Nine» se confunde con «nein» (no, en alemán) y «five» con «fire». Por eso el 9 se dice «niner» y el 5, «fife».</div>`}],
+q:[
+{q:"«Fife» es el número…",o:["5","4","9","3"],a:0,e:"Five → «fife», para no confundirlo con «fire»."},
+{q:"¿Qué letra es «Quebec»?",o:["Q","K","C","B"],a:0,e:"Q = Quebec (keh-BECK)."},
+{q:"¿Cómo se dice EC-KLM por radio?",o:["Echo Charlie Kilo Lima Mike","Echo Charlie Kilo Lima Mexico","Easy Charlie Kilo Lima Mike","Echo Charlie Kilo London Mike"],a:0,e:"K = Kilo, L = Lima y M = Mike."},
+{q:"¿Cómo se dice un rumbo de 090°?",o:["Heading zero niner zero","Heading ninety","Heading niner zero","Heading nine zero degrees"],a:0,e:"Los rumbos se dicen siempre con tres cifras, una a una."},
+{q:"¿Cómo se dice la frecuencia 118,100?",o:["One one eight decimal one","One hundred eighteen point one","Eleven eight one","One one eight one zero zero"],a:0,e:"Se dice cifra a cifra; la coma se dice «decimal»."},
+{q:"¿Cómo se dice una altitud de 3.500 ft?",o:["Three thousand five hundred feet","Tree fife zero zero feet","Thirty-five hundred","Flight level tree fife"],a:0,e:"Las altitudes se dicen en miles y cientos."},
+{q:"¿Cómo se dice QNH 1009?",o:["QNH one zero zero niner","QNH one thousand nine","QNH ten zero nine","QNH one zero nine"],a:0,e:"Cifra a cifra, y el 9 se dice «niner»."},
+{q:"¿Qué letra es «Lima»?",o:["L","I","M","Y"],a:0,e:"L = Lima (LEE-mah)."},
+{q:"Te dicen «Echo Bravo Charlie» por primera vez. ¿Qué ha pasado?",o:["El controlador ha abreviado tu indicativo EC-ABC; ahora tú también puedes abreviarlo","Hay otro avión con ese indicativo","Te ha dado un código de transpondedor","Te pide que cambies de frecuencia"],a:0,e:"Solo abrevias tu indicativo después de que el controlador lo haga."}]},
+
+{id:'e3',t:'Fraseología estándar',s:'Palabras clave, estructura de una llamada y colaciones',les:[
+{t:'Palabras y expresiones clave',h:`<p>La fraseología es un idioma reducido y exacto. Cada palabra tiene un significado concreto:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Expresión</th><th>Significado</th></tr></thead><tbody>
+<tr><td><b>Acknowledge</b></td><td>Confirme que ha recibido y entendido este mensaje.</td></tr>
+<tr><td><b>Affirm</b></td><td>Sí. No se dice «yes» ni «affirmative».</td></tr>
+<tr><td><b>Negative</b></td><td>No, o permiso denegado.</td></tr>
+<tr><td><b>Approved</b></td><td>Permiso concedido para lo que ha pedido.</td></tr>
+<tr><td><b>Cleared</b></td><td>Autorizado a proceder según las condiciones dadas.</td></tr>
+<tr><td><b>Confirm</b></td><td>Solicito verificación: ¿es correcto?</td></tr>
+<tr><td><b>Correction</b></td><td>Me he equivocado; la versión correcta es…</td></tr>
+<tr><td><b>Disregard</b></td><td>Ignore el mensaje anterior.</td></tr>
+<tr><td><b>I say again</b></td><td>Repito, para aclarar o enfatizar.</td></tr>
+<tr><td><b>Read back</b></td><td>Repítame todo el mensaje (o parte) tal como lo ha recibido.</td></tr>
+<tr><td><b>Report</b></td><td>Notifique (una posición, una altitud…).</td></tr>
+<tr><td><b>Request</b></td><td>Solicito.</td></tr>
+<tr><td><b>Roger</b></td><td>He recibido toda su última transmisión. <b>No</b> significa que vayas a cumplirla ni sustituye a la colación.</td></tr>
+<tr><td><b>Say again</b></td><td>Repita (todo o una parte: <i>say again all after…</i>).</td></tr>
+<tr><td><b>Speak slower</b></td><td>Hable más despacio.</td></tr>
+<tr><td><b>Standby</b></td><td>Espere, le llamaré.</td></tr>
+<tr><td><b>Unable</b></td><td>No puedo cumplir. Añade el motivo si puedes.</td></tr>
+<tr><td><b>Wilco</b></td><td><i>Will comply</i>: entendido y lo cumpliré.</td></tr></tbody></table></div>
+<p class="ph">Affirm. Negative. Roger. Wilco. Standby. Say again. Unable.</p>
+<div class="warn"><b>Nunca digas «repeat»</b>Para pedir que te repitan algo se dice <b>«say again»</b>. «Repeat» no se usa: en el ámbito militar significa repetir un disparo.</div>`},
+{t:'Cómo hacer una llamada y qué colacionar',h:`<p>Una llamada inicial sigue siempre el mismo orden:</p><ol>
+<li><b>A quién llamas.</b></li>
+<li><b>Quién eres.</b></li>
+<li><b>Dónde estás.</b></li>
+<li><b>Qué quieres</b>, y la información ATIS si la hay.</li></ol>
+<p class="ph">Sabadell Tower, Echo Charlie Alfa Bravo Charlie, Cessna one seven two, at the apron, VFR to Reus, information Bravo, request taxi.</p>
+<p><b>Colación (readback).</b> Repites lo importante y terminas con tu indicativo. Es obligatorio colacionar:</p><ul>
+<li>las autorizaciones de pista: entrar, despegar, aterrizar, cruzar, esperar fuera o rodar por ella;</li>
+<li>las instrucciones de rodaje;</li>
+<li>las altitudes y niveles, los rumbos y las velocidades;</li>
+<li>el QNH, el código de transpondedor y las frecuencias.</li></ul>
+<p>El viento, el tráfico y la información meteorológica no se colacionan, pero debes confirmar que los has recibido.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Controlador</th><th>Tú</th></tr></thead><tbody>
+<tr><td>Echo Bravo Charlie, taxi to holding point runway three one via Alfa, QNH one zero one six.</td><td>Taxi to holding point runway three one via Alfa, QNH one zero one six, Echo Bravo Charlie.</td></tr>
+<tr><td>Echo Bravo Charlie, wind three zero zero degrees eight knots, runway three one, cleared for take-off.</td><td>Runway three one, cleared for take-off, Echo Bravo Charlie.</td></tr></tbody></table></div>
+<p><b>Escala de legibilidad.</b> Responde a «How do you read?»:</p><ul>
+<li><b>1</b>: ilegible.</li>
+<li><b>2</b>: legible a ratos.</li>
+<li><b>3</b>: legible con dificultad.</li>
+<li><b>4</b>: legible.</li>
+<li><b>5</b>: perfectamente legible.</li></ul>
+<p class="ph">Sabadell Tower, Echo Charlie Alfa Bravo Charlie, radio check on one two zero decimal eight.</p>
+<p class="ph">Echo Charlie Alfa Bravo Charlie, Sabadell Tower, readability five.</p>
+<div class="tip"><b>Cuando no hay fraseología</b>Si pasa algo que la fraseología no cubre, usa <b>inglés claro, sencillo y corto</b> (<i>plain English</i>): <i>«We have a passenger who feels sick»</i>. Esto es justo lo que más se evalúa en el ELP.</div>`}],
+q:[
+{q:"¿Qué significa «Roger»?",o:["He recibido toda tu última transmisión","Lo cumpliré","Sí","Repita"],a:0,e:"Roger solo indica recepción; no sustituye a la colación."},
+{q:"¿Qué significa «Wilco»?",o:["Entendido y lo cumpliré","Recibido, pero no puedo cumplir","Espere","Repita más despacio"],a:0,e:"Wilco = will comply."},
+{q:"¿Cómo se dice «sí» por radio?",o:["Affirm","Yes","Affirmative","Okay"],a:0,e:"La OACI usa «Affirm»."},
+{q:"El controlador dice «Standby». ¿Qué haces?",o:["Esperar a que te llame","Repetir tu petición","Cambiar de frecuencia","Volver a la plataforma"],a:0,e:"Standby: espere, le llamaré."},
+{q:"No puedes cumplir una instrucción. ¿Qué dices?",o:["Unable, y el motivo","Negative wilco","Disregard","Roger"],a:0,e:"«Unable» indica que no puedes cumplir."},
+{q:"¿Cuál de estos datos NO hay que colacionar?",o:["El viento","El QNH","El código de transpondedor","La autorización para despegar"],a:0,e:"El viento es información: no se colaciona."},
+{q:"¿Cuál es el orden correcto de una llamada inicial?",o:["A quién llamas, quién eres, dónde estás y qué quieres","Quién eres, qué quieres, dónde estás","Qué quieres, quién eres, a quién llamas","Dónde estás, a quién llamas, qué quieres"],a:0,e:"Estación, indicativo, posición e intención."},
+{q:"«Disregard» significa…",o:["Ignore el mensaje anterior","Repita el mensaje","Cancele el vuelo","Confirme que lo ha recibido"],a:0,e:"Disregard = ignore el mensaje."},
+{q:"«Readability three» significa…",o:["Legible con dificultad","Perfectamente legible","Ilegible","Legible a ratos"],a:0,e:"1 ilegible, 2 a ratos, 3 con dificultad, 4 legible, 5 perfecta."},
+{q:"¿Cómo pides que te repitan un mensaje?",o:["Say again","Repeat","Again please","What?"],a:0,e:"«Say again». Nunca «repeat»."}]},
+
+{id:'e4',t:'En tierra: rodaje y despegue',s:'Comprobación de radio, ATIS, rodaje, punto de espera y despegue',les:[
+{t:'Del aparcamiento a la pista',h:`<p>Así es una salida típica en un aeródromo con torre. Escucha cada línea y repítela en voz alta.</p>
+<p class="ph">Piloto: Sabadell Tower, Echo Charlie Alfa Bravo Charlie, Cessna one seven two, at the apron, VFR flight to Reus, information Bravo, request taxi.</p>
+<p class="ph">ATC: Echo Bravo Charlie, taxi to holding point runway three one via Alfa, QNH one zero one six.</p>
+<p class="ph">Piloto: Taxi to holding point runway three one via Alfa, QNH one zero one six, Echo Bravo Charlie.</p>
+<p class="ph">Piloto: Echo Bravo Charlie, holding point runway three one, ready for departure.</p>
+<p class="ph">ATC: Echo Bravo Charlie, line up and wait runway three one.</p>
+<p class="ph">Piloto: Line up and wait runway three one, Echo Bravo Charlie.</p>
+<p class="ph">ATC: Echo Bravo Charlie, wind three zero zero degrees eight knots, runway three one, cleared for take-off.</p>
+<p class="ph">Piloto: Runway three one, cleared for take-off, Echo Bravo Charlie.</p>
+<div class="warn"><b>Las palabras «take-off»</b>Solo se usan para <b>autorizar o cancelar</b> un despegue. Para decir que estás listo se dice <i>ready for departure</i>, nunca <i>ready for take-off</i>.</div>
+<p><b>Otras instrucciones de tierra:</b></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Instrucción</th><th>Significado</th></tr></thead><tbody>
+<tr><td>Hold short of runway two seven</td><td>Espera antes de la pista 27, sin entrar.</td></tr>
+<tr><td>Hold position</td><td>Detente donde estás.</td></tr>
+<tr><td>Cross runway one three</td><td>Cruza la pista 13 y notifica cuando la hayas dejado libre.</td></tr>
+<tr><td>Backtrack runway two seven</td><td>Rueda por la pista en sentido contrario al despegue.</td></tr>
+<tr><td>Give way to the Piper</td><td>Cede el paso a la Piper.</td></tr>
+<tr><td>Expedite</td><td>Date prisa.</td></tr>
+<tr><td>Vacate left</td><td>Sal de la pista por la izquierda.</td></tr></tbody></table></div>`},
+{t:'Vocabulario del aeródromo y del avión',h:`<div class="scroll"><table class="stack"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>
+<tr><td>apron / stand</td><td>plataforma / puesto de estacionamiento</td></tr>
+<tr><td>taxiway · holding point</td><td>calle de rodaje · punto de espera</td></tr>
+<tr><td>threshold · centreline</td><td>umbral · eje de pista</td></tr>
+<tr><td>windsock</td><td>manga de viento</td></tr>
+<tr><td>fuel truck / bowser · refuelling</td><td>camión cisterna · repostaje</td></tr>
+<tr><td>fire services · ambulance</td><td>bomberos (SEI) · ambulancia</td></tr>
+<tr><td>walk-around · pre-flight check</td><td>inspección exterior · prevuelo</td></tr>
+<tr><td>fuselage · wing · tail · fin</td><td>fuselaje · ala · cola · deriva</td></tr>
+<tr><td>aileron · elevator · rudder · flaps · trim</td><td>alerón · timón de profundidad · timón de dirección · flaps · compensador</td></tr>
+<tr><td>undercarriage / landing gear · tyre · brakes</td><td>tren de aterrizaje · neumático · frenos</td></tr>
+<tr><td>propeller · cowling · engine</td><td>hélice · capó del motor · motor</td></tr>
+<tr><td>dipstick · oil pressure · fuel gauge</td><td>varilla de aceite · presión de aceite · indicador de combustible</td></tr></tbody></table></div>
+<p><b>Problemas en tierra, en inglés claro:</b></p>
+<p class="ph">Echo Bravo Charlie, we have a problem with the left brake. Request to return to the apron.</p>
+<p class="ph">Echo Bravo Charlie, the magneto check is not good, the engine is running rough. We need to return to the apron.</p>
+<p class="ph">Echo Bravo Charlie, we are unable to start the engine. Battery is flat. Request assistance.</p>`}],
+q:[
+{q:"«Line up and wait» significa…",o:["Entra en la pista y espera","Espera en el punto de espera","Haz cola detrás de otro avión","Alinéate con la final"],a:0,e:"Entras en la pista y esperas la autorización de despegue."},
+{q:"¿Cómo dices que estás listo en el punto de espera?",o:["Ready for departure","Ready for take-off","Ready to go","Request take-off now"],a:0,e:"«Take-off» se reserva para la autorización."},
+{q:"«Hold short of runway 27» significa…",o:["Espera antes de la pista 27 sin entrar","Aterriza corto en la 27","Entra y espera en la 27","Rueda por la 27"],a:0,e:"Debes detenerte antes del punto de espera."},
+{q:"«Backtrack runway 27» significa…",o:["Rueda por la pista en sentido contrario","Vuelve a la plataforma","Despega desde la intersección","Sal de la pista por detrás"],a:0,e:"Backtrack = rodar por la pista en sentido opuesto al de despegue."},
+{q:"«Apron» es…",o:["La plataforma de estacionamiento","El umbral","La calle de rodaje","La manga de viento"],a:0,e:"Apron = plataforma."},
+{q:"«Undercarriage» es…",o:["El tren de aterrizaje","El capó del motor","La bodega","El compensador"],a:0,e:"Undercarriage o landing gear = tren de aterrizaje."},
+{q:"«Expedite» significa…",o:["Date prisa","Detente","Cede el paso","Espera"],a:0,e:"Expedite = acelera, date prisa."},
+{q:"¿Cómo se dice «timón de dirección»?",o:["Rudder","Elevator","Aileron","Fin"],a:0,e:"Rudder = timón de dirección; elevator = timón de profundidad."}]},
+
+{id:'e5',t:'En ruta, circuito y aterrizaje',s:'Tramos del circuito, notificaciones de posición, tráfico y aterrizaje',les:[
+{t:'El circuito de tránsito',h:`<p>Los tramos del circuito: <b>upwind</b> (despegue), <b>crosswind</b>, <b>downwind</b> (viento en cola), <b>base</b> y <b>final</b>. Si la última parte es corta, se dice <b>short final</b>.</p>
+<p class="ph">Piloto: Echo Bravo Charlie, downwind runway three one, touch and go.</p>
+<p class="ph">ATC: Echo Bravo Charlie, number two, follow the Piper on base. Report final.</p>
+<p class="ph">Piloto: Number two, traffic in sight, wilco, Echo Bravo Charlie.</p>
+<p class="ph">ATC: Echo Bravo Charlie, runway three one, cleared touch and go, wind three one zero degrees one zero knots.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Expresión</th><th>Significado</th></tr></thead><tbody>
+<tr><td>Touch and go · full stop</td><td>Toma y despegue · aterrizaje completo</td></tr>
+<tr><td>Extend downwind</td><td>Alarga el tramo de viento en cola</td></tr>
+<tr><td>Orbit right / make a three-sixty</td><td>Haz un giro completo a la derecha</td></tr>
+<tr><td>Number two, follow the…</td><td>Eres el número 2; sigue a…</td></tr>
+<tr><td>Continue approach</td><td>Continúa la aproximación (aún no autorizado a aterrizar)</td></tr>
+<tr><td>Go around</td><td>Motor y al aire: frustra la aproximación</td></tr>
+<tr><td>Vacate via Bravo · report runway vacated</td><td>Sal por B · notifica pista libre</td></tr></tbody></table></div>
+<p class="ph">ATC: Echo Bravo Charlie, go around, I say again, go around, vehicle on the runway.</p>
+<p class="ph">Piloto: Going around, Echo Bravo Charlie.</p>`},
+{t:'En ruta: posición y tráfico',h:`<p><b>Notificación de posición:</b> indicativo, posición, altitud y siguiente punto con hora estimada.</p>
+<p class="ph">Echo Bravo Charlie, over Igualada, three thousand five hundred feet, estimating Reus at one two three five.</p>
+<p><b>Información de tráfico</b> con la posición «del reloj». Las 12 son tu morro y las 3, tu derecha:</p>
+<p class="ph">ATC: Echo Bravo Charlie, traffic at your two o'clock, four miles, crossing left to right, a Cessna at similar altitude.</p>
+<p>Tus posibles respuestas:</p><ul>
+<li><b>Traffic in sight</b>: lo veo.</li>
+<li><b>Looking out</b>: lo estoy buscando.</li>
+<li><b>Negative contact</b>: no lo veo.</li></ul>
+<p>Para entrar en espacio aéreo controlado necesitas autorización:</p>
+<p class="ph">Barcelona Approach, Echo Charlie Alfa Bravo Charlie, Cessna one seven two, five miles north of point Sierra, three thousand feet, VFR to Sabadell, request to enter controlled airspace.</p>
+<p class="ph">ATC: Echo Charlie Alfa Bravo Charlie, enter controlled airspace via Sierra, not above two thousand feet, VFR, QNH one zero one five.</p>
+<div class="tip"><b>Vocabulario útil</b><ul><li><b>Estimate</b>: hora estimada.</li><li><b>Overhead</b>: en la vertical de.</li><li><b>Remain clear of</b>: mantente fuera de.</li><li><b>Restricted area</b>: zona restringida.</li><li><b>Not above</b>: no por encima de.</li><li><b>Maintain</b>: mantén.</li><li><b>Avoiding action</b>: maniobra para evitar un tráfico.</li><li><b>Flight information service</b>: servicio de información de vuelo.</li></ul></div>`}],
+q:[
+{q:"El tramo paralelo a la pista en sentido contrario al aterrizaje es el…",o:["Downwind","Base","Crosswind","Upwind"],a:0,e:"Downwind = viento en cola."},
+{q:"«Number two, follow the Piper on base» significa…",o:["Eres el segundo; sigue a la Piper que está en base","Hay dos Piper en base","Notifica en base","Aterriza en la pista dos"],a:0,e:"Indica tu orden de aterrizaje y a quién sigues."},
+{q:"«Go around» significa…",o:["Frustra la aproximación (motor y al aire)","Da una vuelta al aeródromo","Rueda alrededor de la plataforma","Haz un 360 en final"],a:0,e:"La respuesta es «Going around»."},
+{q:"Tráfico «at your nine o'clock» está…",o:["A tu izquierda","De frente","A tu derecha","Detrás"],a:0,e:"Las 12 son el morro; las 9, la izquierda."},
+{q:"Buscas un tráfico y no lo ves. ¿Qué dices?",o:["Negative contact","Unable traffic","Negative traffic in sight, over","Roger, no"],a:0,e:"Negative contact = no lo veo."},
+{q:"«Extend downwind» significa…",o:["Alarga el tramo de viento en cola","Gira ya a base","Sube en el viento en cola","Notifica viento en cola"],a:0,e:"Se usa para separarte del tráfico."},
+{q:"«Not above two thousand feet» significa…",o:["No subas por encima de 2.000 ft","Sube por encima de 2.000 ft","Mantén exactamente 2.000 ft","Baja de 2.000 ft ya"],a:0,e:"Puedes estar a 2.000 ft o por debajo."},
+{q:"«Estimating Reus at 1235» significa…",o:["Prevés llegar a Reus a las 12:35","Estás a 12,35 millas de Reus","Volarás a 1.235 ft sobre Reus","Saliste de Reus a las 12:35"],a:0,e:"Estimate = hora estimada de llegada a un punto."}]},
+
+{id:'e6',t:'Meteorología en inglés: ATIS y METAR',s:'Entender el ATIS y describir el tiempo con palabras sencillas',les:[
+{t:'El ATIS y el METAR leídos',h:`<p>El <b>ATIS</b> es una grabación que se repite en una frecuencia con la información del aeródromo. Cada versión tiene una letra: Alfa, Bravo…</p>
+<p class="ph">This is Sabadell information Charlie, time one zero three zero. Runway in use three one. Wind two four zero degrees one two knots. Visibility one zero kilometres or more. Few clouds at three thousand feet, scattered at four thousand five hundred. Temperature one eight, dew point one one. QNH one zero one six. Acknowledge information Charlie on first contact.</p>
+<p>Ese ATIS corresponde a este METAR:</p>
+<p><code>LELL 121030Z 24012KT 9999 FEW030 SCT045 18/11 Q1016 NOSIG</code></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Inglés</th><th>Español</th></tr></thead><tbody>
+<tr><td>few · scattered · broken · overcast</td><td>1-2 · 3-4 · 5-7 · 8 octavos de nubes</td></tr>
+<tr><td>CAVOK (<i>cav-oh-kay</i>)</td><td>techo y visibilidad correctos</td></tr>
+<tr><td>gusting · veering · backing</td><td>con rachas · rolando a la derecha · rolando a la izquierda</td></tr>
+<tr><td>mist · fog · haze</td><td>neblina · niebla · calima</td></tr>
+<tr><td>drizzle · showers · hail · snow</td><td>llovizna · chubascos · granizo · nieve</td></tr>
+<tr><td>thunderstorm · lightning · cumulonimbus</td><td>tormenta · rayo · cumulonimbo</td></tr>
+<tr><td>icing · wind shear · turbulence</td><td>engelamiento · cizalladura · turbulencia</td></tr>
+<tr><td>dew point · freezing level</td><td>punto de rocío · nivel de congelación</td></tr>
+<tr><td>no significant change (NOSIG)</td><td>sin cambios significativos</td></tr></tbody></table></div>`},
+{t:'Describir el tiempo con palabras sencillas',h:`<p>En el oral del ELP te pedirán que cuentes una situación de mal tiempo. Usa frases sencillas y conectores:</p>
+<p class="ph">When we took off, the weather was fine, but after about thirty minutes the clouds started to build up ahead of us.</p>
+<p class="ph">The visibility was getting worse, so we decided to turn back and land at our departure airfield.</p>
+<p class="ph">If I see a thunderstorm on my route, I will stay well clear of it, at least twenty miles away.</p>
+<div class="tip"><b>Verbos útiles</b><ul><li><b>build up</b>: formarse, crecer (las nubes).</li><li><b>clear / lift</b>: despejar, levantarse (la niebla).</li><li><b>deteriorate / get worse</b>: empeorar.</li><li><b>improve</b>: mejorar.</li><li><b>divert</b>: desviarse a un alternativo.</li><li><b>turn back</b>: dar la vuelta.</li><li><b>be caught in</b>: verse atrapado en.</li></ul></div>`}],
+q:[
+{q:"«Broken» significa una nubosidad de…",o:["5 a 7 octavos","1 a 2 octavos","3 a 4 octavos","8 octavos"],a:0,e:"FEW 1-2, SCT 3-4, BKN 5-7, OVC 8."},
+{q:"«Gusting 25 knots» significa…",o:["Con rachas de 25 nudos","Viento medio de 25 nudos","Viento de cola de 25 nudos","Viento cruzado de 25 nudos"],a:0,e:"Gust = racha."},
+{q:"«Hail» es…",o:["Granizo","Llovizna","Neblina","Escarcha"],a:0,e:"Hail = granizo; drizzle = llovizna; mist = neblina."},
+{q:"«Wind shear» es…",o:["Cizalladura","Viento de cara","Engelamiento","Rocío"],a:0,e:"Wind shear = cizalladura."},
+{q:"«The fog is expected to lift by noon» significa…",o:["Se espera que la niebla se levante a mediodía","La niebla aumentará a mediodía","Se espera niebla a mediodía","Habrá niebla todo el día"],a:0,e:"Lift o clear = levantarse, despejar."},
+{q:"«Acknowledge information Charlie on first contact» significa que…",o:["Debes decir que tienes el ATIS C en tu primera llamada","Debes llamar al ATIS en la frecuencia C","El ATIS cambiará a C","Debes colacionar el METAR completo"],a:0,e:"Al llamar dices «information Charlie»."},
+{q:"«The visibility was getting worse» significa…",o:["La visibilidad estaba empeorando","La visibilidad era mejor","La visibilidad era mala desde el principio","No había visibilidad"],a:0,e:"Get worse = empeorar (pasado continuo: proceso)."},
+{q:"¿Qué significa CAVOK?",o:["Visibilidad de 10 km o más, sin nubes de importancia ni fenómenos significativos","Cielo cubierto","Visibilidad reducida","Tormentas en las cercanías"],a:0,e:"Ceiling And Visibility OK."}]},
+
+{id:'e7',t:'Emergencias y situaciones no rutinarias',s:'MAYDAY, PAN PAN y cómo explicar un problema en inglés claro',les:[
+{t:'MAYDAY y PAN PAN',h:`<p>Hay dos niveles de urgencia:</p><ul>
+<li><b>MAYDAY</b> (socorro): peligro grave e inminente; necesitas ayuda inmediata.</li>
+<li><b>PAN PAN</b> (urgencia): un problema serio, pero sin peligro inmediato.</li></ul>
+<p>Los dos se repiten tres veces. Después da los datos en este orden:</p><ol>
+<li>A quién llamas.</li>
+<li>Indicativo y tipo de avión.</li>
+<li>Naturaleza de la emergencia.</li>
+<li>Intenciones.</li>
+<li>Posición, altitud y rumbo.</li>
+<li>Personas a bordo y cualquier otra información útil.</li></ol>
+<p class="ph">Mayday, mayday, mayday, Valencia Approach, Echo Charlie Delta Echo Foxtrot, Piper Archer, engine failure, forced landing in a field, five miles west of the airport, passing two thousand feet, heading two seven zero, two persons on board.</p>
+<p class="ph">Pan pan, pan pan, pan pan, Sabadell Tower, Echo Charlie Alfa Bravo Charlie, Cessna one seven two, passenger feeling very unwell, request priority landing, three miles north, two thousand feet, three persons on board.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Transpondedor</th><th>Significado</th></tr></thead><tbody>
+<tr><td><b>7700</b></td><td>Emergencia</td></tr>
+<tr><td><b>7600</b></td><td>Fallo de comunicaciones</td></tr>
+<tr><td><b>7500</b></td><td>Interferencia ilícita (secuestro)</td></tr></tbody></table></div>
+<p>Si el problema se resuelve, cancelas: <i>«Cancel MAYDAY»</i> o <i>«Cancel PAN PAN»</i>.</p>`},
+{t:'Explicar el problema en inglés claro',h:`<p>En el ELP casi todo gira en torno a situaciones imprevistas. Necesitas vocabulario para explicar qué pasa:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Inglés</th></tr></thead><tbody>
+<tr><td>Motor</td><td>engine failure · rough running engine · loss of power · oil pressure is dropping · the engine is overheating · carburettor icing</td></tr>
+<tr><td>Fuego y humo</td><td>smoke in the cockpit · burning smell · fumes · engine fire · we have used the fire extinguisher</td></tr>
+<tr><td>Sistemas</td><td>electrical failure · alternator failure · radio failure · the flaps are stuck · the door opened in flight · cracked windscreen</td></tr>
+<tr><td>Tren y ruedas</td><td>burst tyre · flat tyre · the gear won't come down · brake failure</td></tr>
+<tr><td>Aves y otros</td><td>bird strike · drone · laser · we are lost / unsure of our position</td></tr>
+<tr><td>Médico</td><td>passenger is unconscious · chest pain · heart attack · difficulty breathing · bleeding · feels dizzy · has fainted · is diabetic</td></tr>
+<tr><td>Combustible y tiempo</td><td>low on fuel · fuel leak · inadvertent entry into cloud · icing · caught in a thunderstorm</td></tr></tbody></table></div>
+<p>El controlador te hará preguntas en inglés claro. Contesta con frases cortas y completas:</p>
+<p class="ph">ATC: Echo Bravo Charlie, is the passenger conscious? Do you require an ambulance on arrival?</p>
+<p class="ph">Piloto: Affirm, he is conscious but he has strong chest pain. We require an ambulance on arrival, Echo Bravo Charlie.</p>
+<p class="ph">ATC: Echo Bravo Charlie, say fuel endurance and persons on board.</p>
+<p class="ph">Piloto: We have one hour of fuel and three persons on board, Echo Bravo Charlie.</p>
+<div class="tip"><b>Si no sabes una palabra, parafrasea</b>Si no recuerdas <i>windscreen</i>, puedes decir <i>«the front window of the cockpit is broken»</i>. Al examinador le importa que te entiendan, no que la palabra sea perfecta.</div>`}],
+q:[
+{q:"¿Cuándo se usa MAYDAY?",o:["Ante un peligro grave e inminente que requiere ayuda inmediata","Ante cualquier avería, aunque sea leve","Para pedir prioridad por retraso","Cuando no te contestan por radio"],a:0,e:"PAN PAN es para urgencias sin peligro inmediato."},
+{q:"Un pasajero se encuentra mal pero está estable. ¿Qué mensaje usas?",o:["PAN PAN","MAYDAY","SECURITE","No hace falta avisar"],a:0,e:"Es una urgencia: pides prioridad con PAN PAN."},
+{q:"¿Qué código de transpondedor indica fallo de radio?",o:["7600","7700","7500","7000"],a:0,e:"7600 = fallo de comunicaciones."},
+{q:"«Rough running engine» significa…",o:["El motor funciona a tirones, irregular","El motor está parado","El motor está demasiado frío","El motor va muy suave"],a:0,e:"Rough running = funcionamiento irregular."},
+{q:"«Fumes» son…",o:["Humos o vapores con olor","Fusibles","Chispas","Gotas de combustible"],a:0,e:"Fumes = vapores, humos (a menudo con olor)."},
+{q:"«Bird strike» es…",o:["Un impacto con aves","Una bandada de aves en pista","Una huelga de controladores","Un rayo"],a:0,e:"Strike = impacto."},
+{q:"«Burst tyre» significa…",o:["Neumático reventado","Neumático desgastado","Freno bloqueado","Tren atascado"],a:0,e:"Burst = reventado."},
+{q:"El controlador pregunta «Say persons on board». ¿Qué responde?",o:["Three persons on board","Three hours of fuel","Three thousand feet","Three miles north"],a:0,e:"Persons on board = personas a bordo."},
+{q:"¿Qué viene justo después del indicativo en un MAYDAY?",o:["Naturaleza de la emergencia e intenciones","La hora","La matrícula del alternativo","El QNH"],a:0,e:"Orden: estación, indicativo y tipo, naturaleza, intenciones, posición, altitud y rumbo, personas a bordo."}]},
+
+{id:'e8',t:'Gramática y frases para el oral',s:'Tiempos verbales, especular, condicionales, conectores y errores típicos',les:[
+{t:'Contar lo que pasó: los tiempos verbales',h:`<p>En el ELP tendrás que <b>contar</b> algo que pasó, <b>describir</b> lo que está pasando y <b>predecir</b> lo que va a pasar.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tiempo</th><th>Para qué</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>Past simple</td><td>Una acción terminada (con <i>yesterday, ago, in 2023</i>)</td><td>We <b>landed</b> ten minutes ago.</td></tr>
+<tr><td>Past continuous</td><td>Lo que estaba pasando</td><td>We <b>were flying</b> over the sea when the engine <b>stopped</b>.</td></tr>
+<tr><td>Past perfect</td><td>Lo que había pasado antes</td><td>The pilot <b>had checked</b> the fuel before take-off.</td></tr>
+<tr><td>Present perfect</td><td>Experiencia o resultado ahora, sin fecha</td><td>I <b>have flown</b> twenty hours. The runway <b>has been</b> closed.</td></tr>
+<tr><td>Present continuous</td><td>Lo que pasa ahora (imágenes)</td><td>The firemen <b>are spraying</b> foam on the engine.</td></tr>
+<tr><td>Going to / will</td><td>Plan o predicción</td><td>They <b>are going to</b> evacuate. It <b>will</b> be a long delay.</td></tr>
+<tr><td>Pasiva</td><td>Cuando importa la acción, no quién la hace</td><td>The passengers <b>were evacuated</b>. The runway <b>is being cleaned</b>.</td></tr></tbody></table></div>
+<p class="ph">We were flying at three thousand feet when we noticed smoke coming from the engine. We had checked the oil before departure, so we were surprised. We declared an emergency and landed safely.</p>`},
+{t:'Especular, condicionales y frases útiles',h:`<p><b>Especular sobre una imagen:</b></p><ul>
+<li>It <b>might / could</b> be a fuel leak. <i>(quizá)</i></li>
+<li>It <b>must</b> be very windy. <i>(seguro que)</i></li>
+<li>The aircraft <b>must have hit</b> a bird. <i>(seguro que pasó)</i></li>
+<li>The pilot <b>might have forgotten</b> to lower the gear. <i>(quizá pasó)</i></li>
+<li>It <b>looks like</b> / It <b>seems that</b>…</li></ul>
+<p><b>Condicionales:</b></p><ul>
+<li>If the weather <b>gets</b> worse, I <b>will</b> divert. <i>(real)</i></li>
+<li>If I <b>were</b> the pilot, I <b>would</b> declare an emergency. <i>(hipotético)</i></li>
+<li>If he <b>had checked</b> the fuel, this <b>wouldn't have happened</b>. <i>(pasado)</i></li></ul>
+<p><b>Conectores:</b> first, then, after that, finally · because, so, that's why · but, however, although · for example · in my opinion.</p>
+<p><b>Para ganar tiempo y aclarar:</b></p>
+<p class="ph">Let me think. Could you say that again, please? Do you mean the second picture? What I mean is that the pilot should have turned back.</p>
+<div class="warn"><b>Errores típicos de hispanohablantes</b><ul>
+<li><s>I have 25 years</s> → I <b>am</b> 25 (years old).</li>
+<li><s>The people is</s> → the people <b>are</b>.</li>
+<li><s>Explain me</s> → explain <b>to</b> me.</li>
+<li><s>Make a question</s> → <b>ask</b> a question.</li>
+<li><s>Actually</s> no es «actualmente», sino «en realidad»; «actualmente» se dice <b>currently</b>.</li>
+<li><s>Espeak</s> → <b>speak</b>: no añadas una «e» antes de s + consonante.</li>
+<li>Pronuncia la <b>-ed</b> final: <i>landed</i> (lan-did), <i>stopped</i> (stopt).</li>
+<li><s>Since two years</s> → <b>for</b> two years (since + fecha: <i>since 2023</i>).</li></ul></div>`}],
+q:[
+{q:"The aircraft ___ ten minutes ago.",o:["landed","has landed","lands","is landing"],a:0,e:"Con «ago» se usa el past simple."},
+{q:"We ___ over the sea when the engine stopped.",o:["were flying","flew","have flown","are flying"],a:0,e:"Past continuous: acción en curso interrumpida."},
+{q:"The windscreen is cracked. A bird ___ it.",o:["must have hit","must hit","should hit","has must hit"],a:0,e:"Must have + participio: deducción sobre el pasado."},
+{q:"If the weather gets worse, I ___ divert.",o:["will","would","would have","am"],a:0,e:"Condicional real: if + presente, will + infinitivo."},
+{q:"If I ___ the pilot, I would declare an emergency.",o:["were","am","will be","had"],a:0,e:"Condicional hipotético: if + past (were), would + infinitivo."},
+{q:"¿Cómo se dice «tengo 25 años»?",o:["I am 25","I have 25 years","I have 25","I'm having 25 years"],a:0,e:"En inglés la edad va con el verbo to be."},
+{q:"The passengers ___ after the landing.",o:["were evacuated","evacuated them","were evacuating","have evacuate"],a:0,e:"Pasiva en pasado: were + participio."},
+{q:"«Currently» significa…",o:["Actualmente","En realidad","Corrientemente","Correctamente"],a:0,e:"«Actually» significa «en realidad»; «currently», «actualmente»."},
+{q:"I have been a student pilot ___ two years.",o:["for","since","during","from"],a:0,e:"For + periodo; since + punto de inicio."}]}
+];
+
+/* Ejercicios de escucha (texto que se reproduce con voz) */
+EXTRA.lis={id:'lis',t:'Comprensión de mensajes ATC',q:[
+{au:"Echo Charlie Alfa Bravo Charlie, taxi to holding point runway two seven via taxiway Alfa, QNH one zero one three.",q:"¿A dónde debes rodar y por qué calle?",o:["Al punto de espera de la pista 27 por la calle A","A la pista 27 por la calle B","A la plataforma por la calle A","Al punto de espera de la pista 17 por la calle A"],a:0,e:"Holding point runway two seven via Alfa."},
+{au:"Echo Charlie Bravo Delta Echo, climb to altitude four thousand five hundred feet, QNH one zero zero eight.",q:"¿Qué altitud y QNH te han dado?",o:["4.500 ft y QNH 1008","4.500 ft y QNH 1018","5.400 ft y QNH 1008","FL045 y QNH 1003"],a:0,e:"Four thousand five hundred feet, QNH one zero zero eight."},
+{au:"Echo Charlie Alfa Bravo Charlie, turn right heading two two zero, traffic at your twelve o'clock, five miles, opposite direction, a Cessna one seven two at three thousand feet.",q:"¿Qué debes hacer y dónde está el tráfico?",o:["Virar a la derecha al 220; tráfico de frente a 5 millas, en sentido contrario","Virar a la izquierda al 220; tráfico de frente, en el mismo sentido","Virar a la derecha al 270; tráfico a las 2, a 5 millas","Mantener el rumbo; tráfico a 12 millas"],a:0,e:"Turn right heading 220; twelve o'clock = de frente; opposite direction = sentido contrario."},
+{au:"Echo Charlie Charlie Delta Foxtrot, runway two four, wind two six zero degrees, one five knots, gusting two five, cleared to land.",q:"¿Qué viento te dan?",o:["260° a 15 kt con rachas de 25","240° a 15 kt con rachas de 25","260° a 25 kt con rachas de 15","206° a 15 kt"],a:0,e:"Wind 260 degrees 15 knots gusting 25."},
+{au:"Echo Charlie Alfa Bravo Charlie, hold position, I say again, hold position, vehicle crossing the runway.",q:"¿Qué te ordena el controlador?",o:["Detenerte donde estás porque un vehículo cruza la pista","Entrar en la pista y esperar","Cruzar la pista detrás del vehículo","Mantener la altitud"],a:0,e:"Hold position = detente donde estás."},
+{au:"Echo Charlie Bravo Delta Echo, contact Barcelona Approach on one one niner decimal one, goodbye.",q:"¿Con quién y en qué frecuencia debes contactar?",o:["Con Aproximación de Barcelona en 119,1","Con la torre en 119,9","Con Aproximación en 191,1","Con Aproximación en 118,1"],a:0,e:"One one niner decimal one = 119,1."},
+{au:"Echo Charlie Alfa Bravo Charlie, go around, I say again, go around, aircraft still on the runway.",q:"¿Qué ocurre?",o:["Debes frustrar la aproximación porque aún hay un avión en la pista","Puedes aterrizar detrás del avión que despega","Debes hacer un 360 en final","Debes aterrizar y dejar la pista libre rápido"],a:0,e:"Go around = frustrar la aproximación."},
+{au:"Echo Charlie Delta Echo Foxtrot, squawk seven two one four and report passing two thousand feet.",q:"¿Qué código y qué notificación te piden?",o:["Código 7214 y notificar al pasar por 2.000 ft","Código 7241 y notificar a 2.000 ft","Código 7214 y notificar al alcanzar 4.000 ft","Código 2714 y notificar al pasar por 2.000 ft"],a:0,e:"Squawk 7214, report passing 2000 ft."},
+{au:"Echo Charlie Alfa Bravo Charlie, expect a delay of about fifteen minutes due to departing traffic. Hold at the holding point.",q:"¿Cuánto retraso debes esperar y por qué?",o:["Unos 15 minutos, por tráfico que despega","Unos 50 minutos, por la meteorología","5 minutos, por tráfico que llega","No hay retraso"],a:0,e:"Fifteen (15), due to departing traffic."},
+{au:"Echo Charlie Bravo Delta Echo, report final, number two, follow the Piper on base.",q:"¿Qué número eres y a quién sigues?",o:["Número 2, detrás de la Piper que está en base","Número 1; la Piper va detrás de ti","Número 2, detrás de una Cessna en final","Número 3, detrás de la Piper en viento en cola"],a:0,e:"Number two, follow the Piper on base."},
+{au:"Echo Charlie Alfa Bravo Charlie, the airport is closed due to a disabled aircraft on the runway. Say intentions.",q:"¿Qué te pide el controlador?",o:["Que digas qué vas a hacer, porque el aeropuerto está cerrado por un avión inmovilizado en pista","Que aterrices en otra pista","Que esperes 10 minutos","Que declares emergencia"],a:0,e:"Say intentions = indique sus intenciones."},
+{au:"Echo Charlie Delta Echo Foxtrot, caution wake turbulence, departing Airbus three twenty. Runway two five, cleared for take-off.",q:"¿Qué advertencia recibes?",o:["Precaución por la estela turbulenta de un Airbus 320 que acaba de despegar","Precaución por obras en la pista 25","Precaución por aves","Precaución por cizalladura en final"],a:0,e:"Wake turbulence = estela turbulenta."},
+{au:"Echo Charlie Alfa Bravo Charlie, no reported traffic in your area. Report entering controlled airspace at point November.",q:"¿Cuándo debes notificar?",o:["Al entrar en el espacio aéreo controlado por el punto N","Al salir del espacio aéreo por el punto M","Al llegar a 1.000 ft","Al cruzar el punto S"],a:0,e:"Report entering controlled airspace at November."},
+{au:"All stations, Sabadell Tower, information Delta is now current. QNH one zero one six.",q:"¿Qué ha cambiado?",o:["Hay un nuevo ATIS, la información D, con QNH 1016","La pista está cerrada","Hay un nuevo ATIS, la información C, con QNH 1006","Ha cambiado la frecuencia de torre"],a:0,e:"Information Delta is now current."},
+{au:"Echo Charlie Bravo Delta Echo, be advised, a flock of birds has been reported on short final runway three one, at about five hundred feet.",q:"¿Qué te comunican?",o:["Han visto una bandada de aves en final corta de la 31, a unos 500 ft","Hay aves en la plataforma","Hay un globo a 5.000 ft","Un avión ha chocado con aves en la 13"],a:0,e:"A flock of birds = una bandada de aves."},
+{au:"Echo Charlie Alfa Bravo Charlie, a thunderstorm is approaching the field from the west, moving east at about twenty knots. Expect heavy rain and strong gusts within ten minutes.",q:"¿Qué se espera y cuándo?",o:["Lluvia fuerte y rachas en unos 10 minutos, por una tormenta que llega del oeste","Niebla en 20 minutos, desde el este","Calma durante 10 minutos","Granizo en 2 minutos, desde el norte"],a:0,e:"Heavy rain and strong gusts within ten minutes."},
+{au:"Echo Charlie Delta Echo Foxtrot, your left main wheel appears to be smoking. Fire services are on their way. Stop on the taxiway and shut down the engine.",q:"¿Qué ha visto la torre y qué debes hacer?",o:["Humo en la rueda principal izquierda: parar en la calle de rodaje y apagar el motor","Humo en el motor: despegar enseguida","Rueda de morro pinchada: volver a la plataforma","Fuego en la rueda derecha: evacuar en la pista"],a:0,e:"Left main wheel smoking; stop and shut down the engine."},
+{au:"Echo Charlie Alfa Bravo Charlie, unable to approve your request. Maintain three thousand feet due to parachute activity.",q:"¿Por qué no aprueban tu petición?",o:["Por actividad de paracaidismo; mantén 3.000 ft","Por tráfico militar; desciende a 3.000 ft","Por la meteorología; sube a 3.000 ft","Porque la frecuencia está saturada"],a:0,e:"Parachute activity = paracaidismo."},
+{au:"Echo Charlie Bravo Delta Echo, the visibility has dropped to one thousand five hundred metres in mist. The field is now below VFR minima. Say intentions.",q:"¿Qué visibilidad hay?",o:["1.500 m con neblina","500 m con niebla","15 km","5.000 m con lluvia"],a:0,e:"One thousand five hundred metres in mist."},
+{au:"Echo Charlie Charlie Delta Foxtrot, if you read me, squawk ident.",q:"El controlador no sabe si le oyes. ¿Qué te pide?",o:["Que pulses IDENT en el transpondedor si le recibes","Que pongas 7600","Que cambies de frecuencia","Que hagas un viraje de 90°"],a:0,e:"Squawk ident = pulsa IDENT."},
+{au:"Echo Charlie Alfa Bravo Charlie, an ambulance will be waiting at stand five. Is the passenger conscious and breathing?",q:"¿Qué te pregunta el controlador?",o:["Si el pasajero está consciente y respira","Si el pasajero puede caminar","Cuántos pasajeros llevas","Si necesitas combustible"],a:0,e:"Conscious and breathing = consciente y respira."},
+{au:"Echo Charlie Delta Echo Foxtrot, runway two seven is wet. Braking action reported medium by a previous landing aircraft.",q:"¿En qué estado está la pista?",o:["Mojada, con eficacia de frenado media","Seca, con frenado bueno","Contaminada de nieve","Cerrada por inundación"],a:0,e:"Wet, braking action medium."},
+{au:"Echo Charlie Alfa Bravo Charlie, you appear to be heading towards restricted area Delta one two. Turn left immediately heading one eight zero.",q:"¿Qué debes hacer?",o:["Virar ya a la izquierda al 180 para evitar una zona restringida","Virar a la derecha al 180 y aterrizar","Subir a 1.800 ft","Entrar en la zona D12"],a:0,e:"Turn left immediately heading one eight zero."},
+{au:"Echo Charlie Bravo Delta Echo, a drone has been reported near the final approach at about eight hundred feet. Extend downwind, expect a delay of five minutes.",q:"¿Qué debes hacer?",o:["Alargar el viento en cola: hay un dron cerca de la final y unos 5 minutos de retraso","Aterrizar de inmediato","Subir a 8.000 ft","Desviarte al alternativo"],a:0,e:"Extend downwind, delay five minutes because of a drone."}]};
+
+/* Colaciones */
+EXTRA.rb={id:'rb',t:'Colaciones (readback)',q:[
+{q:"ATC: «EC-ABC, taxi to holding point runway 27 via Alfa, QNH 1013». ¿Cuál es la colación correcta?",o:["Taxi to holding point runway two seven via Alfa, QNH one zero one three, EC-ABC","Roger, EC-ABC","Taxi runway two seven, EC-ABC","Wilco, QNH one zero three one, EC-ABC"],a:0,e:"Rodaje, punto de espera y QNH se colacionan, y terminas con el indicativo."},
+{q:"ATC: «EC-ABC, line up and wait runway 25». ¿Cuál es la colación correcta?",o:["Line up and wait runway two five, EC-ABC","Lining up, EC-ABC","Roger, EC-ABC","Cleared for take-off runway two five, EC-ABC"],a:0,e:"Las autorizaciones de pista se colacionan completas, con el número de pista."},
+{q:"ATC: «EC-ABC, hold short runway 31». ¿Cuál es la colación correcta?",o:["Holding short runway three one, EC-ABC","Roger, EC-ABC","Wilco","Hold position, EC-ABC"],a:0,e:"Esperar fuera de una pista se colaciona siempre."},
+{q:"ATC: «EC-ABC, climb to altitude 4500 feet, QNH 1009». ¿Cuál es la colación correcta?",o:["Climb to altitude four thousand five hundred feet, QNH one zero zero niner, EC-ABC","Climbing four thousand five hundred, EC-ABC","Climb flight level four five, QNH one zero zero niner, EC-ABC","Roger, climbing"],a:0,e:"Altitud y QNH se colacionan."},
+{q:"ATC: «EC-ABC, contact Tower 118.1». ¿Cuál es la colación correcta?",o:["Tower one one eight decimal one, EC-ABC","Roger, changing frequency","One eight one decimal one, EC-ABC","Contact Tower, EC-ABC"],a:0,e:"La frecuencia se colaciona."},
+{q:"ATC: «EC-ABC, squawk 4521». ¿Cuál es la colación correcta?",o:["Squawk four five two one, EC-ABC","Squawking, EC-ABC","Squawk four five one two, EC-ABC","Roger"],a:0,e:"El código de transpondedor se colaciona."},
+{q:"ATC: «EC-ABC, wind 270 degrees 10 knots, runway 27, cleared for take-off». ¿Cuál es la colación correcta?",o:["Runway two seven, cleared for take-off, EC-ABC","Cleared for take-off, EC-ABC","Roger, rolling","Taking off, EC-ABC"],a:0,e:"Pista y autorización se colacionan; el viento no."},
+{q:"ATC: «EC-ABC, turn left heading 090». ¿Cuál es la colación correcta?",o:["Left heading zero niner zero, EC-ABC","Heading niner zero, EC-ABC","Right heading zero niner zero, EC-ABC","Roger, turning"],a:0,e:"Se colaciona el sentido del viraje y el rumbo con tres cifras."},
+{q:"ATC: «EC-ABC, cross runway 13, report vacated». ¿Cuál es la colación correcta?",o:["Cross runway one three, wilco, EC-ABC","Roger, EC-ABC","Crossing, EC-ABC","Cross runway three one, wilco, EC-ABC"],a:0,e:"Cruzar una pista se colaciona con su número."},
+{q:"ATC: «EC-ABC, report downwind». ¿Qué respondes?",o:["Wilco, EC-ABC","Copy that","Affirm","Roger, I will report downwind later, over"],a:0,e:"Wilco: lo cumpliré. Es una petición de notificación, no una autorización."},
+{q:"Colacionas QNH 1012 y el controlador dice: «EC-ABC, negative, I say again, QNH 1021». ¿Qué respondes?",o:["QNH one zero two one, EC-ABC","Roger, EC-ABC","Correction, one zero one two, EC-ABC","Affirm"],a:0,e:"Colacionas de nuevo el dato correcto."},
+{q:"ATC: «EC-ABC, go around». ¿Qué respondes?",o:["Going around, EC-ABC","Roger","Wilco, continuing","Go around, over"],a:0,e:"La respuesta estándar es «Going around»."},
+{q:"ATC: «EC-ABC, hold position». ¿Qué respondes?",o:["Holding position, EC-ABC","Roger","Holding short, EC-ABC","Standby"],a:0,e:"«Holding position» confirma que te detienes."},
+{q:"ATC: «EC-ABC, enter controlled airspace, not above 2000 feet, VFR». ¿Cuál es la colación correcta?",o:["Enter controlled airspace, not above two thousand feet, VFR, EC-ABC","Roger, entering","Entering at two thousand, EC-ABC","Not above, wilco"],a:0,e:"La autorización y la restricción de altitud se colacionan."},
+{q:"Te equivocas al colacionar el código. ¿Cómo lo corriges?",o:["Correction, squawk four five one two, EC-ABC","Sorry, I mean four five one two","Negative, four five one two","Cancel, four five one two"],a:0,e:"Se usa «Correction» seguido del dato correcto."},
+{q:"No has entendido el mensaje del controlador. ¿Qué dices?",o:["Say again, EC-ABC","Repeat, EC-ABC","What did you say?","Pardon me?"],a:0,e:"«Say again». Nunca «repeat»."}]};
+
+/* Vocabulario y estructura (inglés general aeronáutico) */
+EXTRA.voc={id:'voc',t:'Vocabulario y estructura',q:[
+{q:"We ___ for two hours when the engine started to run rough.",o:["had been flying","have been flying","were flown","fly"],a:0,e:"Past perfect continuous: acción en curso antes de otra pasada."},
+{q:"If I had checked the fuel, we ___ diverted.",o:["wouldn't have","won't have","didn't","wouldn't"],a:0,e:"Tercer condicional: would/wouldn't have + participio."},
+{q:"There is smoke coming from the engine. It ___ be an oil leak.",o:["might","must to","has","is to"],a:0,e:"Might + infinitivo sin «to»: posibilidad."},
+{q:"The runway lights ___ by the maintenance team yesterday.",o:["were repaired","repaired","have repaired","were repairing"],a:0,e:"Pasiva en past simple."},
+{q:"The vertical part of the tail is called the…",o:["fin","elevator","aileron","spinner"],a:0,e:"Fin = deriva (estabilizador vertical)."},
+{q:"The pitot tube was blocked, so the ___ showed zero.",o:["airspeed indicator","fuel gauge","compass","altimeter setting"],a:0,e:"Pitot bloqueado → el anemómetro (airspeed indicator) falla."},
+{q:"Choose the correct sentence.",o:["We are running low on fuel.","We are running short in fuel.","We are running fuel low.","We run low of fuel."],a:0,e:"Run low on fuel = quedarse corto de combustible."},
+{q:"The fog is expected to ___ by midday.",o:["clear","clean","clearance","clarify"],a:0,e:"The fog clears / lifts = la niebla se disipa."},
+{q:"«Ditching» means…",o:["an emergency landing on water","an aborted take-off","a landing in a field","flying with the gear up"],a:0,e:"Ditching = amerizaje forzoso."},
+{q:"We are flying ___ 3,000 feet.",o:["at","on","in","by"],a:0,e:"At + altitud."},
+{q:"«The aircraft overran the runway» means it…",o:["went off the end of the runway","took off early","landed short","taxied onto the runway"],a:0,e:"Overrun = salirse por el final de la pista."},
+{q:"Sorry, I didn't ___ that. Could you say it again more slowly?",o:["catch","take","hear of","pick"],a:0,e:"I didn't catch that = no lo he entendido o pillado."},
+{q:"How long ___ you been a student pilot?",o:["have","are","did","do"],a:0,e:"How long have you been…? (present perfect)."},
+{q:"I'm afraid we ___ reach the airport. We are going to land in a field.",o:["won't be able to","can't to","don't can","mustn't be able"],a:0,e:"Will be able to = futuro de can."},
+{q:"A «tailwind» is…",o:["wind from behind","wind from the front","wind from the side","a sudden gust"],a:0,e:"Tailwind = viento de cola; headwind = de cara; crosswind = cruzado."},
+{q:"The passenger feels dizzy and has a headache. This is a ___ problem.",o:["medical","technical","fuel","navigation"],a:0,e:"Dizzy = mareado; headache = dolor de cabeza."},
+{q:"The firemen ___ foam on the engine right now.",o:["are spraying","sprayed","spray","have sprayed"],a:0,e:"Right now → present continuous."},
+{q:"After the bird strike, the windscreen was…",o:["cracked","crashed","crushed","cracking"],a:0,e:"Cracked = agrietado. Crash = estrellarse."},
+{q:"The aircraft landed safely ___ the strong crosswind.",o:["despite","although","because","however"],a:0,e:"Despite + sustantivo. Although + frase."},
+{q:"The flight was cancelled ___ the bad weather.",o:["because of","because","so","although"],a:0,e:"Because of + sustantivo; because + frase."},
+{q:"«Fuel leak» means…",o:["fuel is escaping from the tank","the fuel is frozen","the tank is full","the fuel gauge is broken"],a:0,e:"Leak = fuga."},
+{q:"The engine ___ while we were climbing.",o:["failed","has failed","was fail","fails"],a:0,e:"Past simple para la acción puntual que interrumpe."},
+{q:"Which word means «sudden, strong increase in wind speed»?",o:["gust","breeze","calm","drizzle"],a:0,e:"Gust = racha."},
+{q:"The pilot ___ have lowered the gear. That's why it landed on its belly.",o:["can't","mustn't to","didn't","hasn't"],a:0,e:"Can't have + participio: deducción negativa sobre el pasado."}]};
+
+/* Tareas orales */
+const ORAL={
+int:[
+{q:"Could you introduce yourself and tell me why you want to become a pilot?",m:"My name is … and I'm twenty years old. I live in … and I'm currently studying for my private pilot licence. I've wanted to be a pilot since I was a child, because my father took me to an air show. I love the feeling of freedom and I'd like to fly for an airline in the future."},
+{q:"How did you become interested in aviation?",m:"I became interested in aviation when I was about twelve. We flew to the Canary Islands and the captain invited me into the cockpit after landing. Since then I've been reading about aircraft and I started flying lessons last year."},
+{q:"What do you think is the most difficult part of learning to fly?",m:"In my opinion, the most difficult part is the landing, because you have to control the speed, the height and the direction at the same time. Radio communication was also difficult at the beginning, but now I feel more confident."},
+{q:"Describe the airfield where you fly or would like to train.",m:"I fly from a small airfield near my city. It has one asphalt runway, about one thousand metres long, a few hangars and a small restaurant. There is a lot of training traffic, so you have to keep a good lookout and listen carefully to the radio."},
+{q:"What would you do if the weather became worse during a cross-country flight?",m:"First, I would check the weather and decide early. If the clouds were getting lower, I would turn back or divert to the nearest airfield. I would never continue into bad weather, because it is one of the main causes of accidents."},
+{q:"What qualities does a good pilot need, and why?",m:"I think a good pilot needs to be calm, disciplined and a good communicator. Calm, because you have to make decisions under pressure; disciplined, because you must follow procedures and checklists; and a good communicator, because flying is teamwork."},
+{q:"Why is English important for pilots?",m:"English is the international language of aviation. If pilots and controllers can't understand each other, there can be serious accidents. For example, misunderstandings were a factor in the Tenerife accident in 1977."},
+{q:"Tell me about a flight or a journey that you remember well.",m:"I remember a flight to London a few years ago. When we were approaching, there was a lot of turbulence and the captain told us to fasten our seatbelts. Some passengers were nervous, but the landing was very smooth and everybody clapped."},
+{q:"How do you think aviation will change in the next twenty years?",m:"I think aircraft will become much more efficient and quieter. There might be electric aircraft for short flights and more automation in the cockpit. However, I believe pilots will still be necessary, because people want a human in control."},
+{q:"Have you ever had a problem when travelling? What happened?",m:"Yes, once my flight was delayed for five hours because of a technical problem. The airline gave us food vouchers and finally changed the aircraft. I learned that safety is more important than being on time."}],
+ret:[
+{au:"Mayday, mayday, mayday, Valencia Approach, Echo Charlie Delta Echo Foxtrot, Piper Archer, engine failure, attempting a forced landing in a field, five miles west of the airport, passing two thousand feet, two persons on board.",m:"This is a distress call from a Piper Archer, Echo Charlie Delta Echo Foxtrot. The engine has failed and the pilot is going to make a forced landing in a field about five miles west of the airport. They are descending through two thousand feet with two people on board. As a controller I would alert the emergency services and give them the position."},
+{au:"Echo Charlie Bravo Delta Echo, the runway is closed for approximately thirty minutes due to a fuel spill. You can hold over the lake or divert to your alternate. Say intentions.",m:"The controller says the runway is closed for about thirty minutes because there is fuel on it. I can wait over the lake or go to my alternate airport. I would check my fuel: if I had enough, I would hold over the lake; if not, I would divert."},
+{au:"Pan pan, pan pan, pan pan, Sabadell Tower, Echo Charlie Charlie Delta Foxtrot, Cessna one five two, a passenger is feeling very unwell, requesting priority landing, three miles north at two thousand feet.",m:"This is an urgency call. A passenger in a Cessna 152 is feeling very ill and the pilot is asking for a priority landing. The aircraft is three miles north of the airfield at two thousand feet. The tower should give priority and call an ambulance."},
+{au:"Echo Charlie Alfa Bravo Charlie, a preceding aircraft reported moderate icing between four thousand and six thousand feet. Do you wish to descend?",m:"The controller is warning me that another aircraft found moderate icing between four and six thousand feet, and is asking if I want to descend. I would say affirm, request descent below four thousand feet, and turn on the carburettor heat."},
+{au:"Echo Charlie Delta Echo Foxtrot, you appear to be heading towards restricted area Delta one two. Turn left immediately heading one eight zero.",m:"The controller says I'm flying towards a restricted area and I must turn left immediately to heading one eight zero. I would turn at once, read back the heading and maybe apologise and check my navigation."},
+{au:"Echo Charlie Bravo Delta Echo, there is a laser being pointed at aircraft from the north-east of the airport. Report if you are affected.",m:"Someone is pointing a laser at aircraft from the north-east of the airport. The controller wants me to say if it affects me. If it happened, I would look away, tell ATC the position and the time, and check that I could still see the instruments."}],
+pic:[
+{s:'campo',q:"Describe the picture. What do you think has happened? What should the pilot do now?",m:"In this picture I can see a small light aircraft in a field. There is black smoke coming from the engine and two people are walking away from the aircraft. It looks like the engine failed or caught fire and the pilot had to make a forced landing. Luckily, the people seem to be OK. Now they should stay away from the aircraft, call the emergency services and inform air traffic control."},
+{s:'combustible',q:"Describe what is happening at this airport. What might happen next?",m:"This is an airport apron. There's a passenger jet at the stand and a fuel truck next to it. It seems that there is a fuel spill under the wing, and a fire engine has arrived. The firemen are probably going to cover the fuel with foam. The passengers might have to wait or be evacuated, and the flight will probably be delayed."},
+{s:'aves',q:"Describe the situation. What are the risks and what should the pilot do?",m:"An aircraft is on short final and there is a flock of birds just in front of it, near the runway. The risk is a bird strike: the birds could hit the windscreen or be ingested by the engine. The pilot should consider going around, and if there is a bird strike, inform the tower and have the aircraft inspected."},
+{s:'tormenta',q:"Describe the weather in the picture. What would you do if you were the pilot?",m:"There's a huge cumulonimbus cloud ahead with lightning and heavy rain under it, and there are mountains below. A small aircraft is flying towards it. Thunderstorms are very dangerous because of severe turbulence, hail and wind shear. If I were the pilot, I would turn back or fly around the storm, staying at least twenty miles away, and I would inform ATC."},
+{s:'tren',q:"Describe the picture. What do you think went wrong?",m:"An aircraft is on the runway with its nose on the ground. It looks like the nose gear collapsed during the landing. There are sparks, a fire engine is arriving and the passengers are leaving the aircraft. The pilot might have landed too hard, or there might have been a technical failure. The runway will be closed for some time."}],
+rol:[
+{t:'Motor que falla en ruta',sit:"Vuelas EC-ABC, una Cessna 172, a 3.500 ft, 10 millas al sur de Toledo, rumbo 090, con 2 personas a bordo. El motor empieza a vibrar y la presión de aceite baja. Estás en contacto con Madrid Información.",st:[
+{atc:null,p:"Haz tu llamada de urgencia.",m:"PAN PAN, PAN PAN, PAN PAN, Madrid Information, Echo Charlie Alfa Bravo Charlie, Cessna one seven two, rough running engine and oil pressure dropping, request diversion to the nearest airfield, ten miles south of Toledo, three thousand five hundred feet, heading zero niner zero, two persons on board."},
+{atc:"Echo Charlie Alfa Bravo Charlie, Madrid Information, roger PAN. The nearest aerodrome is Casarrubios, bearing zero one zero, distance twenty miles. Can you maintain altitude?",p:"Responde a la pregunta y di qué haces.",m:"Affirm, we can maintain altitude for now, but the engine is still vibrating. Turning left heading zero one zero to Casarrubios, Echo Charlie Alfa Bravo Charlie."},
+{atc:"Echo Charlie Alfa Bravo Charlie, roger. Do you require any assistance on arrival?",p:"Pide asistencia.",m:"Affirm, request fire services on standby on arrival. We will call Casarrubios on their frequency, Echo Charlie Alfa Bravo Charlie."}]},
+{t:'Pasajero enfermo',sit:"Vuelas EC-ABC a 2.500 ft, 8 millas al este de Sabadell. Tu pasajero dice que tiene un fuerte dolor en el pecho y le cuesta respirar. Estás en contacto con Sabadell Torre.",st:[
+{atc:null,p:"Informa a la torre y pide prioridad.",m:"PAN PAN, PAN PAN, PAN PAN, Sabadell Tower, Echo Charlie Alfa Bravo Charlie, passenger with strong chest pain and difficulty breathing, request priority landing and an ambulance, eight miles east, two thousand five hundred feet, two persons on board."},
+{atc:"Echo Charlie Alfa Bravo Charlie, roger PAN, you are number one, join straight-in final runway three one. Is the passenger conscious?",p:"Responde y colaciona.",m:"Straight-in final runway three one, number one. Affirm, he is conscious but he is in a lot of pain, Echo Charlie Alfa Bravo Charlie."},
+{atc:"Echo Charlie Alfa Bravo Charlie, the ambulance will meet you at the end of the runway. Report four miles final.",p:"Confirma.",m:"Wilco, thank you, Echo Charlie Alfa Bravo Charlie."}]},
+{t:'Impacto con aves al despegar',sit:"Acabas de despegar de la pista 25 en EC-ABC. A 600 ft un pájaro golpea el parabrisas, que se agrieta. El motor funciona bien. Hablas con la torre.",st:[
+{atc:null,p:"Explica qué ha pasado y qué quieres hacer.",m:"Tower, Echo Charlie Alfa Bravo Charlie, we had a bird strike at six hundred feet. The windscreen is cracked but the engine is working normally. Request to return and land runway two five."},
+{atc:"Echo Charlie Alfa Bravo Charlie, roger, do you declare an emergency? Can you see well enough to land?",p:"Responde a las dos preguntas.",m:"Negative, no emergency for now. Affirm, the crack is on the right side and I can see the runway clearly, Echo Charlie Alfa Bravo Charlie."},
+{atc:"Echo Charlie Alfa Bravo Charlie, make a right-hand circuit, runway two five, report downwind. Fire services will be standing by.",p:"Colaciona.",m:"Right-hand circuit runway two five, wilco, report downwind, Echo Charlie Alfa Bravo Charlie."}]},
+{t:'Desorientado',sit:"Vuelas EC-ABC VFR hacia Reus a 3.000 ft. Las nubes te han obligado a desviarte y ya no sabes bien dónde estás. Te queda 1 hora de combustible. Llamas a Barcelona Información.",st:[
+{atc:null,p:"Explica tu situación y pide ayuda.",m:"PAN PAN, PAN PAN, PAN PAN, Barcelona Information, Echo Charlie Alfa Bravo Charlie, Cessna one seven two, VFR to Reus, we are unsure of our position, three thousand feet, heading two two zero, one hour of fuel, two persons on board, request assistance."},
+{atc:"Echo Charlie Alfa Bravo Charlie, squawk seven seven zero zero. Can you see any landmarks?",p:"Colaciona y describe lo que ves.",m:"Squawk seven seven zero zero. Affirm, I can see a big lake on my left and a motorway going north-south, Echo Charlie Alfa Bravo Charlie."},
+{atc:"Echo Charlie Alfa Bravo Charlie, identified, fifteen miles north of Reus. Turn left heading one eight zero, Reus is twelve o'clock, fifteen miles.",p:"Colaciona.",m:"Left heading one eight zero, thank you, Echo Charlie Alfa Bravo Charlie."}]}]};
+
+/* Escenas para describir */
+function scene(k){
+  const pl=(x,y,s,r,smoke)=>`<g transform="translate(${x} ${y}) rotate(${r||0}) scale(${s})"><path d="M-36 -4 L-46 -24 L-37 -24 L-26 -6Z" fill="#fff" stroke="#1d2a3a" stroke-width="2"/><path d="M-40 0 Q-38 -8 -20 -9 L24 -9 Q38 -7 40 0 Q38 6 24 6 L-20 5 Q-36 4 -40 0Z" fill="#fff" stroke="#1d2a3a" stroke-width="2"/><path d="M8 -8 L22 -8 L18 -3 L8 -3Z" fill="#8ec5ff" stroke="#1d2a3a" stroke-width="1.5"/><path d="M-8 -1 L18 -1 L14 4 L-10 4Z" fill="#d7e3f4" stroke="#1d2a3a" stroke-width="1.5"/><path d="M42 -9 L42 9" stroke="#1d2a3a" stroke-width="3"/><circle cx="16" cy="12" r="4" fill="#1d2a3a"/><circle cx="-12" cy="12" r="4" fill="#1d2a3a"/></g>`;
+  const jet=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-90 -6 L-110 -40 L-96 -40 L-70 -10Z" fill="#fff" stroke="#1d2a3a" stroke-width="2"/><path d="M-100 0 Q-96 -14 -70 -16 L80 -16 Q104 -14 110 0 Q104 10 80 10 L-70 10 Q-96 10 -100 0Z" fill="#fff" stroke="#1d2a3a" stroke-width="2"/><path d="M-60 -9 L80 -9" stroke="#8ec5ff" stroke-width="4" stroke-dasharray="5 5"/><path d="M-10 2 L40 2 L20 22 L-20 22Z" fill="#d7e3f4" stroke="#1d2a3a" stroke-width="2"/><rect x="0" y="20" width="22" height="10" rx="5" fill="#9aa7b8" stroke="#1d2a3a" stroke-width="2"/><path d="M70 10 L70 26 M-30 10 L-30 26" stroke="#1d2a3a" stroke-width="3"/><circle cx="70" cy="28" r="5" fill="#1d2a3a"/><circle cx="-30" cy="28" r="5" fill="#1d2a3a"/></g>`;
+  const man=(x,y,c)=>`<g stroke="${c||'#1d2a3a'}" stroke-width="3" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${y-22}" r="5" fill="${c||'#1d2a3a'}"/><path d="M${x} ${y-16} L${x} ${y-4} M${x} ${y-4} L${x-5} ${y+6} M${x} ${y-4} L${x+5} ${y+6} M${x} ${y-12} L${x+7} ${y-6} M${x} ${y-12} L${x-7} ${y-8}"/></g>`;
+  const smoke=(x,y)=>[0,1,2,3,4].map(i=>`<circle cx="${x-i*8+i*i*2}" cy="${y-i*14}" r="${6+i*4}" fill="#4a4f57" opacity="${.85-i*.13}"/>`).join('');
+  const fire=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="0" y="-26" width="70" height="26" rx="4" fill="#d62b2b" stroke="#1d2a3a" stroke-width="2"/><rect x="50" y="-36" width="20" height="12" fill="#d62b2b" stroke="#1d2a3a" stroke-width="2"/><path d="M4 -30 L46 -38" stroke="#bbb" stroke-width="4"/><circle cx="14" cy="2" r="6" fill="#1d2a3a"/><circle cx="56" cy="2" r="6" fill="#1d2a3a"/></g>`;
+  const bg={campo:'#8fc1e8',combustible:'#a9cdea',aves:'#9cc9ec',tormenta:'#6f8399',tren:'#a9cdea'}[k];
+  let g='';
+  if(k==='campo')g=`<rect y="120" width="320" height="60" fill="#7aa95a"/><path d="M0 120 Q80 105 160 118 T320 112 L320 120 L0 120Z" fill="#5f8f45"/>${[20,50,80,110].map(x=>`<path d="M${x} 150 L${x} 172" stroke="#8a6a3a" stroke-width="3"/>`).join('')}<path d="M20 156 L110 156" stroke="#8a6a3a" stroke-width="2"/>${pl(185,138,1.1,6)}${smoke(232,122)}${man(80,168)}${man(100,170,'#24508f')}`;
+  if(k==='combustible')g=`<rect y="128" width="320" height="52" fill="#9a9a9a"/><rect x="0" y="90" width="320" height="38" fill="#c8ccd2"/><rect x="10" y="60" width="80" height="40" fill="#e9ecef" stroke="#555"/>${jet(150,112)}<g transform="translate(205 148)"><rect x="0" y="-24" width="34" height="24" fill="#f2c230" stroke="#1d2a3a" stroke-width="2"/><rect x="34" y="-20" width="60" height="20" rx="8" fill="#e6e6e6" stroke="#1d2a3a" stroke-width="2"/><circle cx="14" cy="3" r="5" fill="#1d2a3a"/><circle cx="80" cy="3" r="5" fill="#1d2a3a"/></g><ellipse cx="160" cy="165" rx="46" ry="9" fill="#3b3054" opacity=".75"/><ellipse cx="152" cy="163" rx="26" ry="4" fill="#7fd1c3" opacity=".6"/>${fire(30,170)}${man(120,174,'#f08a24')}`;
+  if(k==='aves')g=`<path d="M120 180 L150 110 L170 110 L200 180Z" fill="#555"/><path d="M160 112 L160 180" stroke="#fff" stroke-width="2" stroke-dasharray="8 8"/><rect y="150" width="120" height="30" fill="#7aa95a"/><rect x="200" y="150" width="120" height="30" fill="#7aa95a"/>${pl(175,62,.9,8)}${[[130,92],[142,84],[150,98],[120,104],[160,88],[110,90],[136,108]].map(([x,y])=>`<path d="M${x-6} ${y-3} Q${x-3} ${y-7} ${x} ${y} Q${x+3} ${y-7} ${x+6} ${y-3}" stroke="#1d2a3a" stroke-width="2" fill="none"/>`).join('')}`;
+  if(k==='tormenta')g=`<path d="M0 180 L60 120 L110 160 L170 110 L240 165 L290 130 L320 150 L320 180Z" fill="#4c5a4a"/><path d="M170 112 Q150 110 160 90 Q150 60 190 58 Q200 20 240 30 Q275 10 290 50 Q320 60 305 90 Q320 110 290 112Z" fill="#c4cad3" stroke="#8b929c"/><path d="M150 30 Q220 10 320 28 L300 40 Q230 26 170 40Z" fill="#c4cad3"/><path d="M220 112 L210 135 L222 135 L205 165" stroke="#ffe066" stroke-width="4" fill="none"/>${[180,192,240,252,264,276].map(x=>`<path d="M${x} 116 L${x-8} 150" stroke="#9fb4cc" stroke-width="2"/>`).join('')}${pl(70,70,.75,-2)}`;
+  if(k==='tren')g=`<rect y="120" width="320" height="60" fill="#7aa95a"/><path d="M0 138 L320 132 L320 162 L0 172Z" fill="#555"/><path d="M0 155 L320 147" stroke="#fff" stroke-width="2" stroke-dasharray="14 10"/>${pl(170,138,1.3,14)}${[[222,158],[228,152],[232,162],[236,155]].map(([x,y])=>`<path d="M${x} ${y} l7 -3" stroke="#ffb020" stroke-width="2"/>`).join('')}${fire(20,166)}${man(120,172)}${man(104,174,'#24508f')}${man(88,176,'#b0156b')}`;
+  return `<svg class="scene" viewBox="0 0 320 180" role="img" aria-label="Imagen para describir"><rect width="320" height="180" fill="${bg}"/>${g}</svg>`;
+}
+
+/* Rúbrica OACI simplificada */
+const ICAO_C=[
+['pro','Pronunciación',['El acento o la entonación dificultan a menudo que te entiendan.','Se nota tu lengua materna, pero solo a veces dificulta que te entiendan.','Tienes acento, pero casi nunca dificulta que te entiendan.','Te entienden siempre; acento natural.']],
+['est','Estructura',['Cometes errores frecuentes en estructuras básicas que cambian el significado.','Controlas las estructuras básicas; fallas en situaciones inesperadas, pero sin cambiar el significado.','Controlas bien las estructuras básicas y complejas; los errores rara vez molestan.','Controlas siempre las estructuras complejas.']],
+['voc','Vocabulario',['A menudo no encuentras la palabra y no sabes cómo explicarla de otra forma.','Te basta para temas habituales; parafraseas cuando te falta una palabra.','Es amplio y preciso en temas habituales; parafraseas con éxito.','Es amplio, idiomático y con matices.']],
+['flu','Fluidez',['Haces pausas largas y titubeas tanto que se corta la comunicación.','Hablas a un ritmo adecuado; haces alguna pausa al reformular; usas conectores sencillos.','Hablas con soltura sobre temas conocidos y usas conectores variados.','Hablas con naturalidad y sin esfuerzo.']],
+['com','Comprensión',['Entiendes temas rutinarios solo si te hablan despacio; con lo imprevisto te pierdes.','Entiendes casi todo en temas habituales; con lo imprevisto tardas o necesitas aclaración.','Entiendes con precisión los temas habituales y casi siempre lo imprevisto.','Entiendes con precisión casi cualquier tema y acento.']],
+['int','Interacción',['A veces respondes de forma inadecuada; te cuesta manejar lo inesperado.','Respondes enseguida y con información adecuada; compruebas, confirmas o aclaras cuando hace falta.','Respondes con rapidez y llevas bien la conversación.','Interactúas con soltura en cualquier situación.']]];
+
+/* ---- Voz (síntesis del navegador) ---- */
+const TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';let VOX=null,MIC=null,ENGX=null;
+function pickVox(){const vs=speechSynthesis.getVoices();VOX=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if(TTS){try{pickVox();speechSynthesis.addEventListener('voiceschanged',pickVox)}catch(e){}}
+function say(t,slow,cb){if(!TTS){cb&&cb();return false}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=VOX?VOX.lang:'en-GB';if(VOX)u.voice=VOX;u.rate=slow?.72:.97;if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u);return true}
+function engStop(){if(TTS)speechSynthesis.cancel();if(ENGX){try{ENGX()}catch(e){}ENGX=null}if(MIC){MIC.getTracks().forEach(t=>t.stop());MIC=null}}
+function addSay(root){root.querySelectorAll('.ph').forEach(p=>{if(p.querySelector('.say'))return;const t=p.dataset.say||p.textContent.replace(/^\s*(ATC|Piloto|Pilot):\s*/,'');const b=document.createElement('button');b.className='say';b.type='button';b.setAttribute('aria-label','Escuchar');b.textContent='▶';b.onclick=()=>say(t);p.prepend(b)})}
+const NOVOZ='<div class="tip"><b>Sin voz en este navegador</b>Tu navegador no tiene síntesis de voz. Pide a alguien que te lea el mensaje en voz alta o ábrelo en Chrome o Safari.</div>';
+
+/* ---- Dictado: alfabeto y números ---- */
+const ALFA={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu'};
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','niner'],NUMS=['zero','wun','too','tree','fow-er','fife','six','sev-en','ait','nin-er'];
+const dig=(s,w)=>String(s).split('').map(c=>c==='.'?'decimal':(w||NUMW)[+c]).join(' ');
+const altW=a=>{const t=Math.floor(a/1000),h=(a%1000)/100;return (t>=10?dig(t)+' thousand':t?NUMW[t].replace('niner','nine')+' thousand':'')+(h?' '+NUMW[h].replace('niner','nine')+' hundred':'')};
+function gAlfa(i){
+  const k=['cs','hdg','alt','qnh','frq','sq','wind','cs','hdg','frq','sq','qnh'][i%12];
+  const uniq=(ok,mk)=>{const s=new Set([ok]);let n=0;while(s.size<4&&n++<200)s.add(mk());return [...s]};
+  const swapD=(s)=>{const a=s.split(''),ids=a.map((c,j)=>/\d/.test(c)?j:-1).filter(j=>j>=0),j=pick(ids);a[j]=String((+a[j]+pick([1,2,3,7,8,9]))%10);return a.join('')};
+  if(k==='cs'){const L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',c=[0,0,0].map(()=>pick(L)).join(''),ok='EC-'+c;
+    const o=uniq(ok,()=>{const a=c.split('');a[rnd(0,2)]=pick(L);return 'EC-'+a.join('')});
+    return {mt:'Alfabeto y números',q:'Escucha el indicativo. ¿Cuál has oído?',au:'Echo Charlie, '+c.split('').map(x=>ALFA[x]).join(' '),o,a:0,e:ok+' se dice: Echo Charlie '+c.split('').map(x=>ALFA[x]).join(' ')+'.'}}
+  if(k==='hdg'){const h=String(rnd(1,36)*10).padStart(3,'0'),lr=pick(['left','right']),ok=(lr==='left'?'Izquierda':'Derecha')+' al '+h;
+    const o=uniq(ok,()=>pick([()=> (lr==='left'?'Derecha':'Izquierda')+' al '+h,()=>(lr==='left'?'Izquierda':'Derecha')+' al '+String(rnd(1,36)*10).padStart(3,'0')])());
+    return {mt:'Alfabeto y números',q:'¿Qué viraje y qué rumbo te dan?',au:'Echo Bravo Charlie, turn '+lr+' heading '+dig(h),o,a:0,e:'«Turn '+lr+' heading '+dig(h)+'».'}}
+  if(k==='alt'){const a=rnd(3,19)*500,f=x=>x.toLocaleString('es-ES')+' ft',ok=f(a);
+    const o=uniq(ok,()=>f(pick([a+500,a-500,a+1000,Math.round(a/1000)*1000+((a%1000)?0:500),rnd(3,19)*500].filter(x=>x>=1000))));
+    return {mt:'Alfabeto y números',q:'¿A qué altitud debes subir?',au:'Echo Bravo Charlie, climb to altitude '+altW(a)+' feet',o,a:0,e:'«'+altW(a)+' feet» = '+ok+'.'}}
+  if(k==='qnh'){const q=String(rnd(992,1034)),ok='QNH '+q;
+    const o=uniq(ok,()=>'QNH '+pick([swapD(q),q.slice(0,2)+q[3]+q[2]]));
+    return {mt:'Alfabeto y números',q:'¿Qué QNH te dan?',au:'Echo Bravo Charlie, QNH '+dig(q),o,a:0,e:'«QNH '+dig(q,NUMS)+'».'}}
+  if(k==='frq'){const f=rnd(118,135)+'.'+pick(['0','1','2','3','4','5','6','7','8','9','05','15','25','35','45','55','65','75','85','95']),ok=f.replace('.',',');
+    const o=uniq(ok,()=>swapD(f).replace('.',','));
+    return {mt:'Alfabeto y números',q:'¿A qué frecuencia debes cambiar?',au:'Echo Bravo Charlie, contact Tower on '+dig(f),o,a:0,e:'«'+dig(f,NUMS)+'» = '+ok+'.'}}
+  if(k==='sq'){const s=[0,0,0,0].map(()=>rnd(0,7)).join(''),ok=s;
+    const o=uniq(ok,()=>pick([swapD(s),s[1]+s[0]+s[2]+s[3],s[0]+s[1]+s[3]+s[2]]).replace(/[89]/g,'5'));
+    return {mt:'Alfabeto y números',q:'¿Qué código de transpondedor te dan?',au:'Echo Bravo Charlie, squawk '+dig(s),o,a:0,e:'«Squawk '+dig(s,NUMS)+'». Los códigos solo usan cifras del 0 al 7.'}}
+  const d=String(rnd(1,36)*10).padStart(3,'0'),v=rnd(4,25),ok=d+'° / '+v+' kt';
+  const o=uniq(ok,()=>pick([String(rnd(1,36)*10).padStart(3,'0')+'° / '+v+' kt',d+'° / '+rnd(4,25)+' kt']));
+  return {mt:'Alfabeto y números',q:'¿Qué viento te dan?',au:'Wind '+dig(d)+' degrees, '+dig(String(v))+' knots',o,a:0,e:'«Wind '+dig(d,NUMS)+' degrees, '+dig(String(v),NUMS)+' knots».'}
+}
+
+/* ---- Componentes de escucha en los tests ---- */
+function lisHTML(q,done){
+  if(!TTS)return NOVOZ+`<p class="tr"><b>Mensaje:</b> ${q.au}</p>`;
+  const lim=Q.mode==='elp',n=Q.plays[Q.i]||0,left=2-n;
+  return `<div class="lis"><button class="btn" id="pl" ${lim&&left<=0?'disabled':''}>▶ ${n?'Escuchar otra vez':'Escuchar el mensaje'}</button>${lim?`<span class="small muted">${left>0?'Puedes escucharlo '+(left===1?'1 vez más':left+' veces'):'Ya no quedan reproducciones'}</span>`:'<button class="btn alt" id="pls">Más despacio</button>'}</div>${done&&!lim?`<p class="tr"><b>Transcripción:</b> ${q.au}</p>`:''}`}
+function lisWire(q){
+  const pl=$('#pl'),ps=$('#pls');
+  if(pl)pl.onclick=()=>{Q.plays[Q.i]=(Q.plays[Q.i]||0)+1;say(q.au);vQuiz()};
+  if(ps)ps.onclick=()=>{Q.plays[Q.i]=(Q.plays[Q.i]||0)+1;say(q.au,true)};
+}
+
+/* ---- Tarea oral (entrevista, escucha y explica, imagen, rol) ---- */
+const ORT={int:['Entrevista','Responde en inglés a la pregunta del examinador. Habla al menos 45 segundos, con frases completas.',45],ret:['Escucha y explica','Escucha el mensaje (puedes oírlo 2 veces). Después explica en inglés qué está pasando y qué harías tú.',60],pic:['Describe la imagen','Describe la imagen en inglés: qué ves, qué crees que ha pasado y qué pasará o qué debería hacer el piloto.',90],rol:['Rol con el controlador','Eres el piloto. Responde en inglés a cada mensaje del controlador. Usa la fraseología y, cuando no alcance, inglés claro.',40]};
+async function recStart(){try{if(!navigator.mediaDevices||typeof MediaRecorder==='undefined')return null;if(!MIC)MIC=await navigator.mediaDevices.getUserMedia({audio:true});const ch=[],mr=new MediaRecorder(MIC);mr.ondataavailable=e=>e.data.size&&ch.push(e.data);mr.start();
+  return {stop:()=>new Promise(r=>{mr.onstop=()=>r(ch.length?URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'})):null);try{mr.stop()}catch(e){r(null)}})}}catch(e){return null}}
+function oralRun(box,k,t,onNext,nextTxt,tag){
+  const [nm,ins,secs]=ORT[k];let step=0,ph='ready',plays=0,iv=null,rec=null,url=null,left=0;
+  const stopAll=()=>{if(iv){clearInterval(iv);iv=null}if(rec){const r=rec;rec=null;r.stop().then(u=>{url=u;draw()})}};
+  ENGX=stopAll;
+  const cur=()=>k==='rol'?t.st[step]:t;
+  const draw=()=>{const s=cur(),lastStep=k!=='rol'||step===t.st.length-1;
+    const content=k==='int'?`<div class="q en">${t.q}</div>`:
+      k==='ret'?(TTS?(ph==='done'?`<p class="tr"><b>Mensaje:</b> ${t.au}</p>`:''):NOVOZ+`<p class="tr">${t.au}</p>`):
+      k==='pic'?scene(t.s)+`<div class="q en">${t.q}</div>`:
+      `${step===0?`<div class="tip"><b>${t.t}</b>${t.sit}</div>`:''}${s.atc?`<div class="atc"><b>ATC</b> ${ph!=='done'&&TTS?'<span class="muted">Escucha al controlador (el texto aparece al terminar).</span>':s.atc}</div>`:''}<p class="small"><b>Tu turno (${step+1}/${t.st.length}):</b> ${s.p}</p>`;
+    const audio=(k==='ret'||(k==='rol'&&s.atc)||k==='int')&&TTS;
+    const audioTxt=k==='ret'?t.au:k==='rol'?s.atc:t.q;
+    box.innerHTML=`<div class="card"><span class="pill">${tag?tag+' · ':''}${nm}</span><p class="small muted" style="margin:8px 0">${ins}</p>${content}
+${audio?`<div class="lis"><button class="btn alt" id="oa" ${k==='ret'&&plays>=2?'disabled':''}>▶ ${plays?'Escuchar otra vez':k==='int'?'Escuchar la pregunta':k==='rol'?'Escuchar al controlador':'Escuchar el mensaje'}</button>${k==='ret'?`<span class="small muted">${Math.max(0,2-plays)} reproducciones</span>`:''}</div>`:''}
+${ph==='ready'?`<label class="chk"><input type="checkbox" id="rc" ${P.engRec?'checked':''}> Grabarme para escucharme después</label><button class="btn mag" id="ot">Empezar a hablar · ${secs} s</button>`:''}
+${ph==='talk'?`<div class="talk"><span class="dot"></span><b id="ol">${left}</b> s ${rec?'· grabando':''}</div><button class="btn" id="of">He terminado</button>`:''}
+${ph==='done'?`${url?`<audio controls src="${url}" style="width:100%;margin:6px 0"></audio>`:''}<details class="model" open><summary>Respuesta modelo</summary><p class="en">${s.m}</p>${TTS?'<button class="btn alt" id="om">▶ Escuchar la respuesta modelo</button>':''}</details>
+<p class="small muted">Compárala con lo que has dicho: ¿has usado frases completas, conectores y el vocabulario correcto?</p>
+<button class="btn" id="on">${lastStep?nextTxt:'Siguiente mensaje del controlador'}</button>`:''}</div>`;
+    const oa=box.querySelector('#oa');if(oa)oa.onclick=()=>{plays++;say(audioTxt);draw()};
+    const ot=box.querySelector('#ot');if(ot)ot.onclick=async()=>{const want=box.querySelector('#rc').checked;P.engRec=want;save();if(TTS)speechSynthesis.cancel();url=null;
+      if(want){rec=await recStart();if(!rec)toast('No se puede grabar aquí: habla igualmente en voz alta.')}
+      ph='talk';left=secs;draw();iv=setInterval(()=>{left--;const e=box.querySelector('#ol');if(e)e.textContent=left;if(left<=0){ph='done';stopAll();draw()}},1000)};
+    const of=box.querySelector('#of');if(of)of.onclick=()=>{ph='done';stopAll();draw()};
+    const om=box.querySelector('#om');if(om)om.onclick=()=>say(s.m);
+    const on=box.querySelector('#on');if(on)on.onclick=()=>{if(TTS)speechSynthesis.cancel();if(!lastStep){step++;ph='ready';plays=0;url=null;draw();if(TTS)setTimeout(()=>{const a=box.querySelector('#oa');a&&a.click()},250)}else{ENGX=null;onNext()}};
+  };
+  draw();
+  if(TTS&&k!=='pic')setTimeout(()=>{const a=box.querySelector('#oa');if(a&&!plays)a.click()},300);
+}
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+
+/* ---- Vistas ---- */
+const engPct=()=>Math.round(ENGM.reduce((a,m)=>a+modPct(m),0)/ENGM.length);
+const lvlName=l=>['','Pre-elemental','Elemental','Pre-operacional','Operacional','Ampliado','Experto'][l];
+function vEng(){
+  navOn('eng');setTop('Inglés aeronáutico');
+  const p=engPct(),last=(P.elp||[]).slice(-1)[0];
+  app.innerHTML=`<div class="hero"><div>${gauge(p)}</div><div><h1>Inglés para pilotos</h1><p class="muted">Fraseología, escucha de mensajes ATC, práctica oral y un simulacro del examen de competencia lingüística (ELP).</p></div></div>
+<div class="card"><span class="pill">Examen</span><h2 style="margin-top:8px">Simulacro ELP tipo AESA</h2><p class="muted small">Unos 35 minutos, con las partes del examen real:</p>
+<ol class="small" style="padding-left:1.2em;margin:6px 0"><li>Comprensión de mensajes ATC: 10 mensajes que puedes oír 2 veces cada uno, 12 min</li><li>Colaciones y fraseología: 8 preguntas, 6 min</li><li>Vocabulario y estructura: 10 preguntas, 7 min</li><li>Parte oral: entrevista, escucha y explica, descripción de imagen y rol con el controlador</li></ol>
+${last?`<p class="small">Último simulacro: <span class="pill ${last.l>=4?'ok':'bad'}">Nivel ${last.l} · ${lvlName(last.l)}</span></p>`:''}
+<button class="btn mag" id="elp">Empezar simulacro ELP</button>${TTS?'':NOVOZ}</div>
+<h2>Practicar</h2>
+<div class="seg2">
+<button class="btn alt" id="pa">Alfabeto y números (dictado)</button>
+<button class="btn alt" id="pli">Escucha mensajes ATC</button>
+<button class="btn alt" id="prb">Colaciones</button>
+<button class="btn alt" id="pvo">Vocabulario y gramática</button>
+<button class="btn alt" id="por">Práctica oral</button></div>
+<h2>Unidades</h2>`+ENGM.map((m,i)=>{const q=modPct(m),b=P.best[m.id];return `<button class="mod" data-m="${m.id}"><span class="num ${q>=100?'done':''}">${i+1}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.s}</span>
+<span class="meter"><i style="width:${q}%"></i></span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`}).join('')+
+`<p class="small muted">El simulacro es orientativo. El examen real lo hace en persona un examinador de una organización reconocida por AESA, y cada una tiene su propio formato.</p>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go({v:'mod',m:b.dataset.m}));
+  $('#elp').onclick=()=>startQuiz('elp');$('#pa').onclick=()=>startQuiz('alfa');
+  $('#pli').onclick=()=>startQuiz('mod','lis');$('#prb').onclick=()=>startQuiz('mod','rb');$('#pvo').onclick=()=>startQuiz('mod','voc');
+  $('#por').onclick=()=>go({v:'engoral',k:'int'});
+}
+function vEngOral(){
+  navOn('eng');setTop('Práctica oral',()=>go({v:'eng'}));
+  const k=V.k||'int',pool=ORAL[k];V.n=V.n==null?rnd(0,pool.length-1):V.n%pool.length;
+  app.innerHTML=`<div class="seg" id="ok">${Object.keys(ORT).map(x=>`<button data-k="${x}" class="${x===k?'on':''}">${{int:'Entrevista',ret:'Escucha',pic:'Imagen',rol:'Rol ATC'}[x]}</button>`).join('')}</div><div id="ob"></div>`;
+  app.querySelectorAll('#ok button').forEach(b=>b.onclick=()=>{engStop();go({v:'engoral',k:b.dataset.k})});
+  oralRun($('#ob'),k,pool[V.n],()=>{V.n++;vEngOral();window.scrollTo(0,0)},'Otra tarea');
+}
+/* Parte oral del simulacro */
+function vElpo(){
+  navOn('eng');setTop('Simulacro ELP · Parte oral',()=>askLeave());
+  const O=Q.oral=Q.oral||{i:-1,tasks:[['int',...shuffle(ORAL.int).slice(0,1)],['int',...shuffle(ORAL.int).slice(1,2)],['ret',pick(ORAL.ret)],['pic',pick(ORAL.pic)],['rol',pick(ORAL.rol)]],sc:{}};
+  if(O.i<0){app.innerHTML=`<div class="card"><h1>Parte oral</h1><p>En el examen real esta parte es una conversación grabada con el examinador. Aquí tendrás ${O.tasks.length} tareas con tiempo. Habla en voz alta, en inglés, como si te estuvieran escuchando.</p>
+<ul class="small" style="padding-left:1.2em"><li>2 preguntas de entrevista</li><li>1 mensaje para escuchar y explicar</li><li>1 imagen para describir</li><li>1 situación imprevista con el controlador</li></ul>
+<p class="small muted">Si activas la grabación, podrás escucharte al terminar cada tarea. Al final te autoevaluarás con los 6 criterios de la OACI.</p><button class="btn mag" id="os">Empezar la parte oral</button></div>`;
+    $('#os').onclick=()=>{O.i=0;vElpo()};return}
+  if(O.i<O.tasks.length){const [k,t]=O.tasks[O.i];app.innerHTML=`<div class="qhead"><span>Tarea ${O.i+1} de ${O.tasks.length}</span></div><div class="meter"><i style="width:${Math.round(O.i/O.tasks.length*100)}%"></i></div><div id="ob" style="margin-top:12px"></div>`;
+    oralRun($('#ob'),k,t,()=>{O.i++;vElpo();window.scrollTo(0,0)},O.i===O.tasks.length-1?'Ir a la autoevaluación':'Siguiente tarea','Tarea '+(O.i+1));return}
+  app.innerHTML=`<h1>Autoevaluación</h1><p class="muted">Sé sincero: elige en cada criterio la frase que mejor describe cómo lo has hecho. Si te has grabado, piensa en lo que has oído.</p>`+
+    ICAO_C.map(([id,nm,ds])=>`<div class="card crit"><h3 style="margin-top:0">${nm}</h3>${ds.map((d,j)=>`<label class="${O.sc[id]===j+3?'on':''}"><input type="radio" name="${id}" value="${j+3}" ${O.sc[id]===j+3?'checked':''}><b>${j+3}</b><span>${d}</span></label>`).join('')}</div>`).join('')+
+    `<button class="btn mag" id="oe" ${ICAO_C.every(c=>O.sc[c[0]])?'':'disabled'}>Ver mi nivel estimado</button>`;
+  app.querySelectorAll('.crit input').forEach(r=>r.onchange=()=>{O.sc[r.name]=+r.value;const y=window.scrollY;vElpo();window.scrollTo(0,y)});
+  $('#oe').onclick=()=>{
+    const cap=p=>p<50?3:p<70?4:p<88?5:6,sr=Q.secRes,lis=sr[0].p,lng=Math.round((sr[1].c+sr[2].c)/(sr[1].n+sr[2].n)*100);
+    const fin={};ICAO_C.forEach(([id])=>{let v=O.sc[id];if(id==='com')v=Math.min(v,cap(lis));if(id==='est'||id==='voc')v=Math.min(v,cap(lng));fin[id]=v});
+    const l=Math.min(...Object.values(fin));Q.elpRes={fin,l,lis,lng};const d=new Date();P.elp=(P.elp||[]).concat([{d:d.getDate()+'/'+(d.getMonth()+1),l}]).slice(-20);save();go({v:'res'})};
+}
+function elpCard(){
+  const {fin,l,lis,lng}=Q.elpRes,ok=l>=4;
+  return `<div class="card" style="text-align:center"><span class="pill ${ok?'ok':'bad'}">${ok?'Nivel suficiente para volar':'Por debajo del nivel 4'}</span><div class="big">Nivel ${l}</div><p class="muted">${lvlName(l)} · estimación orientativa</p>
+<div style="text-align:left;margin:14px 0">${ICAO_C.map(([id,nm])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${nm}</span><b style="color:var(${fin[id]>=4?'--ok':'--bad'})">${fin[id]}</b></div><div class="meter"><i style="width:${(fin[id]-2)/4*100}%;background:var(${fin[id]>=4?'--ok':'--bad'})"></i></div></div>`).join('')}</div>
+<p class="small" style="text-align:left">Comprensión auditiva: <b>${lis} %</b> · Colaciones y vocabulario: <b>${lng} %</b>. La nota de comprensión no puede superar lo que indica tu resultado de escucha, ni la de estructura y vocabulario lo que indica la parte escrita.</p>
+<p style="text-align:left">${l>=5?'Muy bien. Para confirmarlo, el examinador valorará sobre todo cómo manejas lo imprevisto.':l===4?'Estás en el nivel mínimo. Practica más el oral y la escucha para tener margen el día del examen.':'Te falta para el nivel 4. Repasa las unidades, haz los ejercicios de escucha y practica el oral cada día.'} Recuerda: <b>tu nivel es la nota más baja de los seis criterios.</b></p>
+<p class="small muted" style="text-align:left">Es solo una estimación: en el examen real te evalúa un examinador en persona.</p></div>`}
 
 function render(){
   try{
-    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,sim:vSim,simrun:vSimRun,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
+    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,sim:vSim,simrun:vSimRun,eng:vEng,engoral:vEngOral,elpo:vElpo,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
   }catch(e){app.innerHTML='<div class="card"><h2>Algo ha fallado</h2><p class="muted">'+String(e.message).replace(/[&<>]/g,'')+'</p></div>';console.error(e)}
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(V.v==='quiz'&&Q&&Q.i>0){askLeave();return}go({v:b.dataset.v})});
