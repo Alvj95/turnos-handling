@@ -165,6 +165,11 @@ canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;backgroun
 .crit label.on{border-color:var(--blue);background:var(--tip)}.crit input{margin-top:4px}.crit label b{font:700 20px "Barlow Condensed",sans-serif;color:var(--blue);min-width:14px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;max-width:90vw;font-size:15px}
 .seg2 .btn{margin:6px 0}
+.tsec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:0 12px}
+.tsec>summary{list-style:none;cursor:pointer;padding:14px 4px;display:flex;align-items:center;gap:10px}.tsec>summary::-webkit-details-marker{display:none}
+.tsec>summary::after{content:'›';margin-left:auto;font-size:26px;color:var(--mut);transition:transform .2s}.tsec[open]>summary::after{transform:rotate(90deg)}
+.tsec>summary b{display:block;font-size:18px;line-height:1.25}.tsec>summary .s{font-size:14px;color:var(--mut)}
+.tsec .mod{border-color:var(--line)}.asg{margin:14px 4px 8px;font-size:15px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
 nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav.bot button{background:none;border:0;min-height:62px;font-size:12px;padding:0 2px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav.bot button svg{width:24px;height:24px}
@@ -262,6 +267,7 @@ const MODS=[
 <ul><li><b>Integrado:</b> curso completo en una ATO, de cero a piloto comercial con instrumentos, a tiempo completo (unos 18-24 meses). Más rápido, más caro.</li>
 <li><b>Modular:</b> por etapas: PPL → teoría ATPL → horas de vuelo → habilitación nocturna → CPL → IR (vuelo instrumental) → ME (multimotor) → MCC (cooperación en tripulación). Más flexible y se puede compaginar con trabajo.</li></ul>
 <p>La teoría ATPL tiene <b>13 asignaturas</b> (Derecho aéreo, Conocimiento general de aeronaves, Instrumentación, Masa y centrado, Performance, Planificación de vuelo, Factores humanos, Meteorología, Navegación general, Radionavegación, Procedimientos operacionales, Principios de vuelo y Comunicaciones). Aprobado: <b>75 %</b>.</p>
+<div class="tip"><b>Las tienes en la app</b>En <b>Temario → 3 · ATPL(A)</b> están las 13 asignaturas con lecciones y test, y en <b>Tests</b> un examen ATPL por asignatura.</div>
 <p>Al terminar tendrás un <b>"ATPL congelado"</b> (frozen ATPL): CPL + IR + teoría ATPL aprobada. La aerolínea te forma en un tipo de avión (habilitación de tipo) y la licencia ATPL completa llega al acumular <b>1.500 h</b> y cumplir 21 años.</p>
 <h3>Costes orientativos en España (2026)</h3>
 <ul><li>PPL(A): <b>8.000 – 14.000 €</b> según escuela y avión.</li><li>ATPL integrado: <b>70.000 – 120.000 €</b>.</li><li>Ruta modular: algo menos en total, pero repartido en el tiempo.</li><li>Médico Clase 2: unos 100-200 €; Clase 1 inicial: varios cientos de euros.</li></ul>
@@ -275,15 +281,15 @@ const MODS=[
 <p class="small muted">Tu progreso se guarda en este dispositivo y navegador.</p>`},
 {t:'El examen teórico de AESA: qué entra',h:`<p>El examen teórico del PPL(A) tiene <b>9 asignaturas</b> tipo test, y cada una se aprueba con un <b>75 %</b>. Las preguntas cubren el programa europeo de la Parte-FCL. Esta tabla te dice qué entra en cada asignatura y en qué tema de la app está:</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Asignatura</th><th>Lo que más sale</th><th>Temas de la app</th></tr></thead><tbody>
-<tr><td><b>Derecho aéreo</b></td><td>OACI, EASA y AESA; licencias y validez; experiencia reciente; reglas del aire; mínimos VFR; alturas mínimas; niveles semicirculares; espacio aéreo; señales; interceptación; plan de vuelo; NOTAM; accidentes</td><td>7 · Derecho aéreo</td></tr>
-<tr><td><b>Conocimiento general de la aeronave</b></td><td>Estructura, tren y frenos; motor, carburador e hielo; combustible y aceite; sistema eléctrico; hélice; instrumentos y sus errores</td><td>1 · El avión · 3 · Instrumentos · 4 · Motor y sistemas</td></tr>
-<tr><td><b>Performance y planificación</b></td><td>Despegue y aterrizaje; altitud densidad; Vx y Vy; planeo; masa y centrado; combustible y reservas; plan de navegación</td><td>10 · Performance</td></tr>
-<tr><td><b>Factores humanos</b></td><td>Hipoxia, hiperventilación y CO; oídos y buceo; ilusiones; alcohol y medicamentos; fatiga y estrés; memoria; TEM, CRM y toma de decisiones</td><td>8 · Factores humanos</td></tr>
-<tr><td><b>Meteorología</b></td><td>Atmósfera ISA; presión y viento; masas de aire y frentes; nubes y nieblas; engelamiento; turbulencia y tormentas; vientos locales; METAR, TAF, SIGMET y GAMET</td><td>5 · Meteorología</td></tr>
-<tr><td><b>Navegación</b></td><td>Coordenadas y cartas; proyecciones y escalas; rumbos y variación; triángulo de velocidades; cálculo con el computador; tiempo UTC; VOR, ADF, DME y GPS</td><td>6 · Navegación</td></tr>
-<tr><td><b>Procedimientos operacionales</b></td><td>Circuito; estela turbulenta; emergencias; aterrizaje forzoso y amerizaje; fuego; cizalladura; pistas contaminadas</td><td>11 · Procedimientos</td></tr>
-<tr><td><b>Principios de vuelo</b></td><td>Fuerzas; sustentación y resistencia; pérdida y barrena; flaps; efecto suelo; estabilidad; factor de carga; efectos de la hélice</td><td>2 · Principios de vuelo</td></tr>
-<tr><td><b>Comunicaciones</b></td><td>Fraseología; alfabeto y números; colaciones; VHF y transpondedor; fallo de radio y señales luminosas; MAYDAY y PAN PAN</td><td>9 · Comunicaciones (y el curso de inglés)</td></tr></tbody></table></div>
+<tr><td><b>Derecho aéreo</b></td><td>OACI, EASA y AESA; licencias y validez; experiencia reciente; reglas del aire; mínimos VFR; alturas mínimas; niveles semicirculares; espacio aéreo; señales; interceptación; plan de vuelo; NOTAM; accidentes</td><td>Tema 1 · Derecho aéreo</td></tr>
+<tr><td><b>Conocimiento general de la aeronave</b></td><td>Estructura, tren y frenos; motor, carburador e hielo; combustible y aceite; sistema eléctrico; hélice; instrumentos y sus errores</td><td>Temas 2, 3 y 4 · El avión, Instrumentos, Motor y sistemas</td></tr>
+<tr><td><b>Performance y planificación</b></td><td>Despegue y aterrizaje; altitud densidad; Vx y Vy; planeo; masa y centrado; combustible y reservas; plan de navegación</td><td>Tema 5 · Performance</td></tr>
+<tr><td><b>Factores humanos</b></td><td>Hipoxia, hiperventilación y CO; oídos y buceo; ilusiones; alcohol y medicamentos; fatiga y estrés; memoria; TEM, CRM y toma de decisiones</td><td>Tema 6 · Factores humanos</td></tr>
+<tr><td><b>Meteorología</b></td><td>Atmósfera ISA; presión y viento; masas de aire y frentes; nubes y nieblas; engelamiento; turbulencia y tormentas; vientos locales; METAR, TAF, SIGMET y GAMET</td><td>Tema 7 · Meteorología</td></tr>
+<tr><td><b>Navegación</b></td><td>Coordenadas y cartas; proyecciones y escalas; rumbos y variación; triángulo de velocidades; cálculo con el computador; tiempo UTC; VOR, ADF, DME y GPS</td><td>Tema 8 · Navegación</td></tr>
+<tr><td><b>Procedimientos operacionales</b></td><td>Circuito; estela turbulenta; emergencias; aterrizaje forzoso y amerizaje; fuego; cizalladura; pistas contaminadas</td><td>Tema 9 · Procedimientos</td></tr>
+<tr><td><b>Principios de vuelo</b></td><td>Fuerzas; sustentación y resistencia; pérdida y barrena; flaps; efecto suelo; estabilidad; factor de carga; efectos de la hélice</td><td>Tema 10 · Principios de vuelo</td></tr>
+<tr><td><b>Comunicaciones</b></td><td>Fraseología; alfabeto y números; colaciones; VHF y transpondedor; fallo de radio y señales luminosas; MAYDAY y PAN PAN</td><td>Tema 11 · Comunicaciones (y el curso de inglés)</td></tr></tbody></table></div>
 <div class="tip"><b>Cómo prepararla</b>En <b>Tests</b> tienes un <b>examen por asignatura</b> que agrupa los temas como en el examen real: 20 preguntas, 30 minutos y aprobado con 75 %. Cuando apruebes las 9 con margen, haz el examen simulado de todo el temario.</div>
 <p class="small muted">Las fechas, el número de preguntas y los plazos de cada convocatoria los publica AESA: consúltalos en su web antes de inscribirte.</p>`}
 ],q:[
@@ -1417,7 +1423,7 @@ const modPct=m=>{const r=modRead(m)/m.les.length,b=(P.best[m.id]||0)>=75?1:0;ret
 const coursePct=()=>Math.round(MODS.reduce((a,m)=>a+modPct(m),0)/MODS.length);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const GEN=[];
-const findQ=k=>{const[mid,qi]=k.split('|');if(mid==='gen')return GEN[+qi]?{m:{t:GEN[+qi].mt||'Cálculo mental'},q:GEN[+qi],k}:null;const m=MODS.find(x=>x.id===mid)||ENGM.find(x=>x.id===mid)||EXTRA[mid];return m&&m.q[+qi]?{m,q:m.q[+qi],k}:null};
+const findQ=k=>{const[mid,qi]=k.split('|');if(mid==='gen')return GEN[+qi]?{m:{t:GEN[+qi].mt||'Cálculo mental'},q:GEN[+qi],k}:null;const m=modById(mid)||EXTRA[mid];return m&&m.q[+qi]?{m,q:m.q[+qi],k}:null};
 
 function setTop(title,back){
   $('#topRow').innerHTML=(back?'<button class="back" id="bk" aria-label="Volver">‹</button>':'')+`<div class="brand">${title}</div>`;
@@ -2053,7 +2059,7 @@ function vHome(){
   app.innerHTML=`<div class="hero"><div>${gauge(p)}</div><div><h1>${p<1?'Despega desde cero':p>=100?'Curso completado':'Ascendiendo: '+p+' %'}</h1>
 <p class="muted">Teoría, preguntas y tests para empezar a estudiar el PPL(A) en España, desde lo más básico hasta el nivel de los exámenes de AESA.</p></div></div>
 <div class="stats"><div class="stat"><b>${rl}/${totalLes}</b><span>lecciones leídas</span></div><div class="stat"><b>${passed}/${MODS.length}</b><span>tests aprobados</span></div><div class="stat"><b>${wr}</b><span>preguntas por repasar</span></div></div>
-<div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">Tema ${MODS.indexOf(next)} · ${next.t}</p>
+<div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">${PPLORD.includes(next.id)?'Tema '+tnum(next)+' · ':''}${next.t}</p>
 <button class="btn" id="cont">${ni>=0?'Continuar lección':'Hacer el test del tema'}</button></div>
 <button class="btn alt" id="simh">Simulador de vuelo</button>
 <button class="btn alt" id="engh">Inglés aeronáutico y examen ELP</button>
@@ -2071,18 +2077,28 @@ ${P.exams.length?`<div class="card"><h3 style="margin-top:0">Últimos exámenes<
 }
 function vTemario(){
   navOn('temario');setTop('Temario');
-  app.innerHTML=`<p class="muted">${MODS.length} temas · ${totalLes} lecciones · ${totalQ} preguntas. Sigue el orden: cada tema se apoya en el anterior.</p>`+
-  MODS.map((m,i)=>{const p=modPct(m),b=P.best[m.id];return `<button class="mod" data-m="${m.id}"><span class="num ${p>=100?'done':''}">${i}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.s}</span>
-<span class="meter"><i style="width:${p}%"></i></span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`}).join('');
+  const card=(m,num)=>{const p=modPct(m),b=P.best[m.id];return `<button class="mod" data-m="${m.id}"><span class="num ${p>=100?'done':''}" ${String(num).length>2?'style="font-size:16px"':''}>${num}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.en?m.en+' · ':''}${m.s}</span>
+<span class="meter"><i style="width:${p}%"></i></span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`};
+  const atq=ATPL.reduce((a,m)=>a+m.q.length,0),atl=ATPL.reduce((a,m)=>a+m.les.length,0),atp=Math.round(ATPL.reduce((a,m)=>a+modPct(m),0)/ATPL.length);
+  const sec=(id,t,sub,body,open)=>`<details class="tsec" id="${id}" ${open?'open':''}><summary><span><b>${t}</b><span class="s">${sub}</span></span></summary>${body}</details>`;
+  const op=P.tsec||{base:1,ppl:1};
+  app.innerHTML=`<p class="muted">Organizado por niveles: empieza por lo básico, prepara las 9 asignaturas del PPL y sigue con las 13 del ATPL si vas a ser piloto profesional.</p>`+
+  sec('base','1 · Empieza aquí','Requisitos en España y matemáticas',['m0','mat'].map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join(''),op.base)+
+  sec('ppl','2 · PPL(A): las 9 asignaturas del examen de AESA',`${PPLORD.length} temas · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).les.length,0)} lecciones · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).q.length,0)} preguntas`,
+    ASIG.map(([t,ids])=>`<h3 class="asg">${t}</h3>`+ids.map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join('')).join(''),op.ppl)+
+  sec('atpl','3 · ATPL(A): las 13 asignaturas de piloto de línea',`${ATPL.length} asignaturas · ${atl} lecciones · ${atq} preguntas · progreso ${atp} %`,
+    `<div class="tip"><b>Programa EASA ATPL(A)</b>Se estudia en una escuela aprobada (ATO) tras el PPL o en un curso integrado. Cada asignatura se aprueba con un 75 %, todas en 18 meses, con un máximo de 6 convocatorias y 4 intentos por asignatura. Aquí tienes lo esencial de cada una, en el orden y con el número oficial del programa; amplía lo del PPL.</div>`+ATPL.map(m=>card(m,m.c)).join(''),op.atpl);
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go({v:'mod',m:b.dataset.m}));
+  app.querySelectorAll('details.tsec').forEach(d=>d.ontoggle=()=>{P.tsec=Object.assign({base:1,ppl:1},P.tsec);P.tsec[d.id]=d.open?1:0;save()});
 }
 function vMod(){
-  const en=ENGM.find(x=>x.id===V.m),m=en||MODS.find(x=>x.id===V.m),i=MODS.indexOf(m);
+  const en=ENGM.find(x=>x.id===V.m),m=modById(V.m),i=MODS.indexOf(m);
   navOn(en?'eng':m.id==='m0'?'espana':'temario');
+  if(m.c)setTop('ATPL · Asignatura '+m.c,()=>go({v:'temario'}));else
   if(en)setTop('Inglés · Unidad '+(ENGM.indexOf(en)+1),()=>go({v:'eng'}));else
-  setTop(m.id==='m0'?'Requisitos en España':'Tema '+i,m.id==='m0'?null:()=>go({v:'temario'}));
+  setTop(m.id==='m0'?'Requisitos en España':m.id==='mat'?'Matemáticas':'Tema '+tnum(m),m.id==='m0'?null:()=>go({v:'temario'}));
   const b=P.best[m.id];
-  app.innerHTML=`<h1>${m.t}</h1><p class="muted">${m.s}</p>
+  app.innerHTML=`<h1>${m.t}</h1>${m.en?`<p class="small" style="margin:-6px 0 6px"><span class="pill">${m.c} · ${m.en}</span></p>`:''}<p class="muted">${m.s}</p>
 <div class="meter" style="margin-bottom:16px"><i style="width:${modPct(m)}%"></i></div>`+
   m.les.map((l,j)=>`<button class="mod" data-l="${j}"><span class="num ${P.read[lid(m,j)]?'done':''}">${P.read[lid(m,j)]?'✓':j+1}</span><span style="flex:1"><span class="t">${l.t}</span></span><span aria-hidden="true" class="muted">›</span></button>`).join('')+
   `<div class="card"><h3 style="margin-top:0">Test del tema</h3><p class="muted small" style="margin:0">${m.q.length} preguntas · aprobado con 75 %${b!=null?` · tu mejor nota: <b>${b} %</b>`:''}</p>
@@ -2092,7 +2108,7 @@ function vMod(){
   $('#qz').onclick=()=>startQuiz('mod',m.id);
 }
 function vLes(){
-  const en=ENGM.find(x=>x.id===V.m),m=en||MODS.find(x=>x.id===V.m),l=m.les[V.i],last=V.i===m.les.length-1;
+  const en=ENGM.find(x=>x.id===V.m),m=modById(V.m),l=m.les[V.i],last=V.i===m.les.length-1;
   navOn(en?'eng':m.id==='m0'?'espana':'temario');
   setTop(`Lección ${V.i+1} de ${m.les.length}`,()=>go({v:'mod',m:m.id}));
   app.innerHTML=`<p class="muted small" style="margin:0 0 4px">${m.t}</p><h1>${l.t}</h1><div class="lesson">${l.h}</div>
@@ -2115,6 +2131,8 @@ ${la?`<p class="small">Último intento: <span class="pill ${la.ok?'ok':'bad'}">$
 <div class="seg"><button id="praz">Practicar razonamiento</button><button id="peng">Practicar inglés</button></div></div>
 <div class="card"><h2>Examen por asignatura (AESA)</h2><p class="muted small">Las 9 asignaturas del examen teórico del PPL(A): 20 preguntas al azar de los temas de cada una, 30 minutos y aprobado con 75 %. No verás las respuestas hasta el final.</p>
 ${ASIG.map(([t],i)=>{const b=(P.asig||{})[i];return `<button class="mod" data-as="${i}" style="min-height:56px;padding:10px 14px"><span style="flex:1"><span class="t">${t}</span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:'<span class="muted">›</span>'}</button>`}).join('')}</div>
+<div class="card"><h2>Examen ATPL por asignatura</h2><p class="muted small">Las 13 asignaturas del programa EASA ATPL(A): preguntas de nivel ATPL más preguntas base del PPL de la misma materia, unas 20 en total y con 90 s por pregunta. Aprobado con 75 %.</p>
+${ATPL.map((a,i)=>{const b=(P.asig||{})['a'+i];return `<button class="mod" data-as="a${i}" style="min-height:56px;padding:10px 14px"><span class="num" style="font-size:16px">${a.c}</span><span style="flex:1"><span class="t">${a.t}</span><span class="s" style="display:block">${a.en}</span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:'<span class="muted">›</span>'}</button>`}).join('')}</div>
 <div class="card"><h2>Inglés aeronáutico (ELP)</h2><p class="muted small">Simulacro del examen de competencia lingüística: escucha de mensajes ATC, colaciones, vocabulario y parte oral, con un nivel OACI orientativo.</p><button class="btn mag" id="elpt">Empezar simulacro ELP</button><button class="btn alt" id="engt">Ir al curso de inglés</button></div>
 <div class="card"><h2>Examen simulado</h2><p class="muted small">Preguntas al azar de todo el temario, como en el examen teórico: aprobado con 75 %. Con tiempo, 1 minuto y medio por pregunta.</p>
 <b>Número de preguntas</b><div class="seg" id="sn">${[10,20,40].map(n=>`<button data-n="${n}" class="${n===exN?'on':''}">${n}</button>`).join('')}</div>
@@ -2123,7 +2141,7 @@ ${ASIG.map(([t],i)=>{const b=(P.asig||{})[i];return `<button class="mod" data-as
 <button class="btn mag" id="go">Empezar examen</button></div>
 <div class="card"><h2>Cálculo mental</h2><p class="muted small">Problemas nuevos cada vez, como en las pruebas de acceso a escuelas y aerolíneas: operaciones, porcentajes, tiempo, combustible, descenso y viento. 20 preguntas en 10 minutos, sin calculadora.</p><button class="btn" id="mm">Practicar cálculo mental</button></div>
 <div class="card"><h2>Repasar falladas</h2><p class="muted small">${wr?`Tienes ${wr} preguntas falladas. Cada una sale de la lista cuando la aciertas.`:'No tienes preguntas falladas pendientes.'}</p><button class="btn alt" id="rv" ${wr?'':'disabled'}>Repasar ${wr||''}</button></div>
-<h2>Test por tema</h2>`+MODS.map((m,i)=>{const b=P.best[m.id];return `<button class="mod" data-q="${m.id}"><span class="num">${i}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.q.length} preguntas</span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`}).join('');
+<h2>Test por tema</h2>`+['m0','mat',...PPLORD].map(id=>MODS.find(x=>x.id===id)).map(m=>{const b=P.best[m.id];return `<button class="mod" data-q="${m.id}"><span class="num">${tnum(m)}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.q.length} preguntas</span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`}).join('');
   app.querySelectorAll('#sn button').forEach(b=>b.onclick=()=>{exN=+b.dataset.n;vTests()});
   app.querySelectorAll('#sm button').forEach(b=>b.onclick=()=>{exMods=b.dataset.x;vTests()});
   app.querySelectorAll('#st button').forEach(b=>b.onclick=()=>{exTimed=b.dataset.t==='1';vTests()});
@@ -2133,14 +2151,15 @@ ${ASIG.map(([t],i)=>{const b=(P.asig||{})[i];return `<button class="mod" data-as
   $('#pm').onclick=()=>go({v:'mates'});
   $('#acc').onclick=()=>startQuiz('acc');$('#praz').onclick=()=>startQuiz('mod','raz');$('#peng').onclick=()=>startQuiz('mod','eng');
   app.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>startQuiz('mod',b.dataset.q));
-  app.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>startQuiz('asig',+b.dataset.as));
+  app.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>startQuiz('asig',b.dataset.as[0]==='a'?b.dataset.as:+b.dataset.as));
 }
 
 const ASIG=[['Derecho aéreo',['m7']],['Conocimiento general de la aeronave',['m1','m3','m4']],['Performance y planificación',['m10']],['Factores humanos',['m8']],['Meteorología',['m5']],['Navegación',['m6']],['Procedimientos operacionales',['m11']],['Principios de vuelo',['m2']],['Comunicaciones',['m9']]];
+const PPLORD=ASIG.flatMap(a=>a[1]),tnum=m=>m.id==='m0'?'i':m.id==='mat'?'∑':PPLORD.indexOf(m.id)+1;
 /* ============ MOTOR DE TESTS ============ */
 function startQuiz(mode,mid){
   let keys=[],title='';
-  if(mode==='mod'){const m=MODS.find(x=>x.id===mid)||ENGM.find(x=>x.id===mid)||EXTRA[mid];keys=shuffle(m.q.map((_,i)=>m.id+'|'+i));title='Test: '+m.t}
+  if(mode==='mod'){const m=modById(mid)||EXTRA[mid];keys=shuffle(m.q.map((_,i)=>m.id+'|'+i));title='Test: '+m.t}
   else if(mode==='wrong'){keys=shuffle(Object.keys(P.wrong).filter(findQ));title='Repaso de falladas'}
   else if(mode==='acc'){GEN.length=0;const g=(T,mt,n)=>{const r=[];for(let i=0;i<n;i++){GEN.push(genFrom(T,mt));r.push('gen|'+(GEN.length-1))}return r};
     const mat=MODS.find(x=>x.id==='mat');
@@ -2150,7 +2169,8 @@ function startQuiz(mode,mid){
       ['Inglés','Gramática, vocabulario y fraseología aeronáutica.',shuffle(EXTRA.eng.q.map((_,i)=>'eng|'+i)).slice(0,12),8]];
     let from=0;Q={secs:parts.map(([t,d,ks,min])=>{const s={t,d,from,to:from+ks.length,ms:min*60000,min};from+=ks.length;return s})};keys=parts.flatMap(x=>x[2]);title='Prueba de acceso'}
   else if(mode==='prac'){GEN.length=0;for(let i=0;i<mid.n;i++){const c=mid.cats[i%mid.cats.length];GEN.push(genFrom([()=>Object.assign(MCI[c].g(mid.L),{cat:c})],MCI[c].t))}keys=shuffle(GEN.map((_,i)=>'gen|'+i));title=mid.title+' · '+['fácil','normal','difícil'][mid.L-1]}
-  else if(mode==='asig'){const[t,ms]=ASIG[mid];keys=shuffle(ms.flatMap(id=>MODS.find(x=>x.id===id).q.map((_,i)=>id+'|'+i))).slice(0,20);title='Examen: '+t}
+  else if(mode==='asig'){if(typeof mid==='string'){const a=ATPL[+mid.slice(1)],own=shuffle(a.q.map((_,i)=>a.id+'|'+i)),pp=shuffle(a.pp.flatMap(id=>MODS.find(x=>x.id===id).q.map((_,i)=>id+'|'+i)));keys=shuffle(own.concat(pp.slice(0,Math.max(0,20-own.length))));title='ATPL '+a.c+': '+a.t}
+    else{const[t,ms]=ASIG[mid];keys=shuffle(ms.flatMap(id=>MODS.find(x=>x.id===id).q.map((_,i)=>id+'|'+i))).slice(0,20);title='Examen: '+t}}
   else if(mode==='alfa'){GEN.length=0;for(let i=0;i<12;i++)GEN.push(gAlfa(i));keys=shuffle(GEN.map((_,i)=>'gen|'+i));title='Alfabeto y números'}
   else if(mode==='elp'){const sh=id=>shuffle(EXTRA[id].q.map((_,i)=>id+'|'+i));
     const parts=[['Comprensión de mensajes ATC','Escucharás mensajes de control, rutinarios y no rutinarios. Cada uno se puede oír 2 veces. Usa auriculares si puedes.',sh('lis').slice(0,10),12],
@@ -2879,6 +2899,551 @@ function elpCard(){
 <p style="text-align:left">${l>=5?'Muy bien. Para confirmarlo, el examinador valorará sobre todo cómo manejas lo imprevisto.':l===4?'Estás en el nivel mínimo. Practica más el oral y la escucha para tener margen el día del examen.':'Te falta para el nivel 4. Repasa las unidades, haz los ejercicios de escucha y practica el oral cada día.'} Recuerda: <b>tu nivel es la nota más baja de los seis criterios.</b></p>
 <p class="small muted" style="text-align:left">Es solo una estimación: en el examen real te evalúa un examinador en persona.</p></div>`}
 
+/* ============ TEORÍA ATPL(A): 13 ASIGNATURAS EASA ============ */
+const ATPL=[
+{id:'a010',c:'010',t:'Derecho aéreo',en:'Air Law',s:'Convenios internacionales, OACI y EASA, licencias profesionales, espacio aéreo y aeródromos',pp:['m7'],les:[
+{t:'Convenios, anexos OACI y libertades del aire',h:`<p>El <b>Convenio de Chicago (1944)</b> creó la OACI. Sus normas técnicas están en <b>19 anexos</b>; estos son los que más salen en el examen:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Anexo</th><th>Materia</th></tr></thead><tbody>
+<tr><td>1</td><td>Licencias al personal</td></tr><tr><td>2</td><td>Reglamento del aire</td></tr><tr><td>3</td><td>Meteorología</td></tr><tr><td>6</td><td>Operación de aeronaves</td></tr>
+<tr><td>7</td><td>Marcas de nacionalidad y de matrícula</td></tr><tr><td>8</td><td>Aeronavegabilidad</td></tr><tr><td>9</td><td>Facilitación (aduanas, pasaportes)</td></tr><tr><td>10</td><td>Telecomunicaciones</td></tr>
+<tr><td>11</td><td>Servicios de tránsito aéreo</td></tr><tr><td>12</td><td>Búsqueda y salvamento</td></tr><tr><td>13</td><td>Investigación de accidentes</td></tr><tr><td>14</td><td>Aeródromos</td></tr>
+<tr><td>15</td><td>Servicios de información aeronáutica</td></tr><tr><td>17</td><td>Seguridad (actos de interferencia ilícita)</td></tr><tr><td>18</td><td>Mercancías peligrosas</td></tr><tr><td>19</td><td>Gestión de la seguridad operacional (SMS)</td></tr></tbody></table></div>
+<p><b>Libertades del aire</b>. Las dos primeras son técnicas; las siguientes, comerciales:</p><ol>
+<li>Sobrevolar otro Estado sin aterrizar.</li>
+<li>Aterrizar en otro Estado por motivos no comerciales, por ejemplo para repostar.</li>
+<li>Llevar pasajeros o carga desde tu Estado a otro.</li>
+<li>Traer pasajeros o carga desde otro Estado al tuyo.</li>
+<li>Llevar tráfico entre dos Estados extranjeros en un vuelo que empieza o termina en tu Estado.</li></ol>
+<p>El transporte entre dos puntos de un mismo Estado extranjero se llama <b>cabotaje</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Convenio</th><th>Materia</th></tr></thead><tbody>
+<tr><td>Tokio 1963</td><td>Delitos a bordo y poderes del comandante.</td></tr>
+<tr><td>La Haya 1970</td><td>Apoderamiento ilícito (secuestro) de aeronaves.</td></tr>
+<tr><td>Montreal 1971</td><td>Actos ilícitos contra la seguridad, como el sabotaje.</td></tr>
+<tr><td>Varsovia 1929 y Montreal 1999</td><td>Responsabilidad del transportista con los pasajeros y la carga.</td></tr>
+<tr><td>Roma 1952</td><td>Daños a terceros en la superficie.</td></tr></tbody></table></div>
+<p><b>Normativa europea:</b></p><ul>
+<li><b>Reglamento Base</b> (UE) 2018/1139, que crea las competencias de EASA.</li>
+<li><b>Tripulaciones</b>: Reglamento (UE) 1178/2011, con la Part-FCL (licencias) y la Part-MED (certificados médicos).</li>
+<li><b>Operaciones aéreas</b>: Reglamento (UE) 965/2012, con las partes ORO, CAT, NCO, NCC y SPO.</li>
+<li><b>Reglas del aire</b>: SERA, Reglamento (UE) 923/2012.</li></ul>`},
+{t:'Licencias profesionales, espacio aéreo y aeródromos',h:`<div class="scroll"><table class="stack"><thead><tr><th>Licencia</th><th>Edad mínima</th><th>Notas</th></tr></thead><tbody>
+<tr><td>CPL(A)</td><td>18 años</td><td>Piloto comercial. Necesita certificado médico de clase 1.</td></tr>
+<tr><td>ATPL(A)</td><td>21 años</td><td>Necesita 1.500 h de vuelo. Antes se puede tener el ATPL «congelado»: la teoría aprobada con la CPL/IR.</td></tr></tbody></table></div>
+<p><b>Examen teórico ATPL</b> (requisito FCL.025):</p><ul>
+<li>Cada asignatura se aprueba con un <b>75 %</b>.</li>
+<li>Hay que aprobar las 13 en <b>18 meses</b>, con un máximo de <b>6 convocatorias</b> y <b>4 intentos</b> por asignatura.</li>
+<li>Una vez aprobado, vale 36 meses para obtener la CPL o la IR. Para obtener el ATPL vale 7 años desde la última validez de la habilitación IR.</li></ul>
+<p><b>Clases de espacio aéreo</b>:</p><ul>
+<li><b>A</b>: solo IFR.</li>
+<li><b>B a E</b>: espacios controlados.</li>
+<li><b>F y G</b>: espacios no controlados.</li>
+<li>En clase E los vuelos VFR no necesitan autorización.</li>
+<li>Por debajo de FL100 hay un límite de <b>250 kt IAS</b>: para todos los vuelos en las clases D a G, y para los VFR en la clase C.</li></ul>
+<p><b>Fases de búsqueda y salvamento</b> (Anexo 12):</p><ol>
+<li><b>INCERFA</b>: incertidumbre.</li>
+<li><b>ALERFA</b>: alerta.</li>
+<li><b>DETRESFA</b>: socorro.</li></ol>
+<p><b>Aeródromos</b> (Anexo 14):</p><ul>
+<li><b>PAPI</b>: dos luces blancas y dos rojas indican que estás en la senda. Con más blancas vas alto; con más rojas, bajo.</li>
+<li><b>Letreros</b>:<ul><li>De instrucción obligatoria: letras <b>blancas sobre fondo rojo</b> (no se pasa sin autorización).</li><li>De posición: letras <b>amarillas sobre fondo negro</b>.</li><li>De dirección o destino: letras <b>negras sobre fondo amarillo</b>.</li></ul></li>
+<li><b>Marcas de pista</b>: las barras del umbral («teclas de piano») indican la anchura de la pista; además hay una marca de punto de visada y marcas de zona de toma de contacto.</li></ul>`}],
+q:[
+{q:"¿Qué anexo de la OACI trata de las licencias al personal?",o:["Anexo 1","Anexo 2","Anexo 6","Anexo 11"],a:0,e:"El 2 es el Reglamento del aire, el 6 las operaciones y el 11 los servicios ATS."},
+{q:"¿Qué anexo regula la investigación de accidentes?",o:["Anexo 13","Anexo 12","Anexo 14","Anexo 17"],a:0,e:"El 12 es búsqueda y salvamento, el 14 aeródromos y el 17 seguridad."},
+{q:"La 5.ª libertad del aire permite…",o:["Llevar tráfico entre dos Estados extranjeros en un vuelo que empieza o termina en tu Estado","Sobrevolar otro Estado","Aterrizar para repostar","Hacer cabotaje"],a:0,e:"La 1.ª es sobrevolar y la 2.ª, la escala técnica."},
+{q:"¿Qué convenio trata de los delitos a bordo y de los poderes del comandante?",o:["Tokio 1963","Roma 1952","Chicago 1944","Varsovia 1929"],a:0,e:"Roma trata de daños a terceros y Varsovia de la responsabilidad del transportista."},
+{q:"¿Cuál es la edad mínima para la ATPL(A)?",o:["21 años","18 años","23 años","17 años"],a:0,e:"CPL: 18 años; ATPL: 21 años."},
+{q:"En el examen ATPL, ¿cuántos intentos se permiten como máximo por asignatura?",o:["4","6","2","Ilimitados"],a:0,e:"Máximo 4 intentos por asignatura y 6 convocatorias en 18 meses."},
+{q:"¿En qué clase de espacio aéreo solo se admiten vuelos IFR?",o:["A","B","C","D"],a:0,e:"En la clase A no se puede volar VFR."},
+{q:"¿Cuál es la fase de socorro en búsqueda y salvamento?",o:["DETRESFA","INCERFA","ALERFA","MAYFA"],a:0,e:"Las fases son INCERFA, ALERFA y DETRESFA."},
+{q:"En el PAPI ves 3 luces blancas y 1 roja. Vas…",o:["Algo alto","En la senda","Algo bajo","Muy bajo"],a:0,e:"Dos y dos es la senda; más luces blancas significan alto."},
+{q:"Un letrero de instrucción obligatoria tiene…",o:["Letras blancas sobre fondo rojo","Letras amarillas sobre fondo negro","Letras negras sobre fondo amarillo","Letras rojas sobre fondo blanco"],a:0,e:"El de posición es amarillo sobre negro y el de dirección, negro sobre amarillo."},
+{q:"¿Qué reglamento europeo contiene la Part-FCL?",o:["El 1178/2011","El 965/2012","El 923/2012","El 376/2014"],a:0,e:"El 965/2012 es de operaciones y el 923/2012 es SERA."}]},
+
+{id:'a021',c:'021',t:'Conocimiento general de la aeronave',en:'Airframe, Systems, Electrics & Powerplant',s:'Hidráulica, presurización, antihielo, electricidad y motores de turbina',pp:['m1','m4'],les:[
+{t:'Sistemas del avión de transporte',h:`<ul>
+<li><b>Hidráulica</b>: trabaja a unos 3.000 psi y suele tener 2 o 3 sistemas independientes, para tener redundancia. Mueve los mandos de vuelo, el tren, los frenos y los spoilers.<ul><li>La <b>PTU</b> transfiere potencia entre sistemas sin mezclar el líquido.</li><li>La <b>RAT</b> (turbina de aire de impacto) se despliega si fallan los motores o la electricidad.</li></ul></li>
+<li><b>Presurización</b>: la <b>válvula de descarga</b> (<i>outflow valve</i>) regula la presión de cabina.<ul><li>La altitud de cabina máxima en crucero es de unos <b>8.000 ft</b>.</li><li>La <b>presión diferencial</b> (dentro menos fuera) está limitada por la estructura.</li><li>Hay válvulas de seguridad para la presión diferencial positiva y para la negativa.</li></ul></li>
+<li><b>Aire acondicionado</b>: los <b>packs</b> enfrían el aire sangrado de los motores (<i>bleed air</i>) o del APU.</li>
+<li><b>Antihielo y deshielo</b>: los sistemas <b>antihielo</b> evitan que se forme hielo y los de <b>deshielo</b> lo quitan cuando ya se ha formado.<ul><li>Aire caliente en los bordes de ataque y en la entrada de los motores.</li><li>Resistencias eléctricas en las sondas y el parabrisas.</li><li>Botas neumáticas en los turbohélices.</li></ul></li>
+<li><b>Tren de aterrizaje</b>: si falla la hidráulica, tiene extensión de emergencia por gravedad. El <b>antiskid</b> evita que las ruedas se bloqueen y el <b>autobrake</b> frena con la deceleración que eliges.</li>
+<li><b>Mandos de vuelo</b>:<ul><li><b>Fly-by-wire</b>: los mandos se transmiten por señales eléctricas a través de ordenadores.</li><li><b>Spoilers</b>: en vuelo ayudan a alabear y a frenar; en tierra destruyen la sustentación tras la toma.</li><li><b>Amortiguador de guiñada</b> (<i>yaw damper</i>): corrige el balanceo holandés.</li></ul></li>
+<li><b>Oxígeno</b>: la tripulación usa máscaras de colocación rápida. Los pasajeros tienen máscaras que caen y se alimentan de <b>generadores químicos</b>, que duran unos 12-15 minutos: tiempo para descender.</li></ul>`},
+{t:'Electricidad y motores de turbina',h:`<p><b>Sistema eléctrico de un avión de transporte</b>:</p><ul>
+<li>Corriente alterna (AC) de <b>115 V y 400 Hz</b>, trifásica, más corriente continua (DC) de <b>28 V</b>.</li>
+<li>El <b>IDG</b> (generador de accionamiento integrado) mantiene la frecuencia constante aunque cambien las RPM del motor.</li>
+<li>La <b>TRU</b> convierte la AC en DC; el <b>inversor estático</b> convierte la DC de la batería en AC.</li>
+<li>El <b>APU</b> da electricidad y aire en tierra y como respaldo en vuelo.</li></ul>
+<p><b>Motores de turbina</b>: siguen el ciclo de Brayton, en cuatro fases: admisión, compresión, combustión y expansión en la turbina.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Tipo</th><th>Características</th></tr></thead><tbody>
+<tr><td>Turborreactor</td><td>Todo el aire pasa por el núcleo del motor. Mucho ruido y consumo a baja velocidad.</td></tr>
+<tr><td>Turbofán</td><td>Gran parte del aire rodea el núcleo. Una <b>relación de derivación</b> alta (<i>bypass ratio</i>) da más eficiencia y menos ruido.</td></tr>
+<tr><td>Turbohélice</td><td>La turbina mueve una hélice a través de una reductora. Es eficiente a baja velocidad y altitud media.</td></tr></tbody></table></div>
+<ul>
+<li><b>N1</b> y <b>N2</b>: velocidad de giro de los ejes de baja y alta presión.</li>
+<li><b>EGT</b>: temperatura de los gases de escape; es un límite crítico.</li>
+<li>El <b>FADEC</b> controla el motor de forma digital y protege sus límites.</li></ul>
+<p><b>Averías típicas en la puesta en marcha y en vuelo</b>:</p><ul>
+<li><b>Arranque caliente</b> (<i>hot start</i>): la EGT supera su límite.</li>
+<li><b>Arranque colgado</b> (<i>hung start</i>): las RPM se estancan.</li>
+<li><b>Pérdida de compresor</b> (<i>surge</i>): el flujo de aire se invierte. Se nota por un estampido, la EGT sube y las RPM fluctúan.</li></ul>
+<p><b>Sistemas del motor</b>:</p><ul>
+<li><b>Reversa</b>: desvía el chorro hacia delante para frenar en tierra.</li>
+<li><b>Detección y extinción de incendios</b>: cada motor suele tener dos botellas, que se disparan con cargas explosivas (<i>squibs</i>).</li></ul>`}],
+q:[
+{q:"¿A qué presión trabaja típicamente la hidráulica de un avión de transporte?",o:["3.000 psi","300 psi","30 psi","30.000 psi"],a:0,e:"Algunos aviones modernos usan 5.000 psi."},
+{q:"¿Qué componente regula la presión de cabina?",o:["La válvula de descarga (outflow valve)","El pack","La PTU","El IDG"],a:0,e:"Al abrirla o cerrarla deja salir más o menos aire."},
+{q:"¿Cuál es la altitud de cabina máxima habitual en crucero?",o:["8.000 ft","2.000 ft","14.000 ft","25.000 ft"],a:0,e:"Para que los pasajeros estén cómodos y sin hipoxia."},
+{q:"¿De dónde sale el oxígeno de las máscaras de los pasajeros?",o:["De generadores químicos","De botellas en cada fila","Del aire sangrado","Del APU"],a:0,e:"Duran unos 12-15 minutos: tiempo para descender."},
+{q:"¿Qué mantiene constante la frecuencia de la corriente alterna?",o:["El IDG","La TRU","La batería","El inversor estático"],a:0,e:"Integrated Drive Generator."},
+{q:"¿Qué convierte la AC en DC?",o:["La TRU","El IDG","El inversor estático","La RAT"],a:0,e:"El inversor estático hace lo contrario."},
+{q:"Una relación de derivación alta en un turbofán significa…",o:["Más eficiencia y menos ruido","Más consumo","Más velocidad máxima","Que no tiene compresor"],a:0,e:"Gran parte del aire rodea el núcleo y da empuje con poco consumo."},
+{q:"En la puesta en marcha la EGT supera su límite. Es…",o:["Un arranque caliente (hot start)","Un arranque colgado (hung start)","Una pérdida de compresor","Algo normal"],a:0,e:"En el hung start las RPM se estancan."},
+{q:"¿Para qué sirve el amortiguador de guiñada (yaw damper)?",o:["Para corregir el balanceo holandés","Para frenar en tierra","Para la presurización","Para mover el tren"],a:0,e:"El balanceo holandés es frecuente en aviones de ala en flecha."},
+{q:"¿Qué hace el antiskid?",o:["Evita que las ruedas se bloqueen al frenar","Calienta los frenos","Saca el tren","Mantiene el avión en el eje"],a:0,e:"Libera la presión de freno de la rueda que patina."}]},
+
+{id:'a022',c:'022',t:'Instrumentación',en:'Instrumentation',s:'Datos de aire, número de Mach, giróscopos e inerciales, piloto automático, TAWS y TCAS',pp:['m3'],les:[
+{t:'Datos de aire, Mach y sistemas inerciales',h:`<p><b>De IAS a TAS:</b></p><ul>
+<li><b>IAS</b>: velocidad indicada.</li>
+<li><b>CAS</b>: la IAS corregida por los errores de instrumento y de posición.</li>
+<li><b>EAS</b>: la CAS corregida por la compresibilidad, que importa por encima de unos 200 kt y a gran altitud.</li>
+<li><b>TAS</b>: la EAS corregida por la densidad.</li></ul>
+<p>Subiendo a <b>IAS constante</b>, la TAS aumenta. Subiendo a <b>Mach constante</b>, la TAS disminuye hasta la tropopausa, porque la temperatura baja.</p>
+<ul>
+<li><b>Machímetro</b>: el número de Mach es la TAS dividida por la velocidad del sonido local, que solo depende de la temperatura (≈ 38,95 × √T en K, en nudos).</li>
+<li><b>Temperaturas</b>: la <b>SAT</b> es la temperatura estática del aire; la <b>TAT</b> es la total, más alta por el calentamiento por impacto.</li>
+<li><b>ADC</b> (ordenador de datos de aire): calcula la altitud, la velocidad, el Mach y la temperatura y se los envía a las pantallas y al piloto automático.</li>
+<li><b>RVSM</b> (separación vertical mínima reducida): exige altímetros de alta precisión.</li></ul>
+<p><b>Giróscopos</b>:</p><ul>
+<li>Tienen <b>rigidez</b> (mantienen su orientación en el espacio) y <b>precesión</b>.</li>
+<li>Un direccional que no está compensado deriva por la rotación de la Tierra: <b>15°/h × sen(latitud)</b>. Es máximo en los polos y cero en el ecuador.</li></ul>
+<p><b>Sistemas inerciales</b> (IRS):</p><ul>
+<li>Usan <b>giróscopos láser</b> y acelerómetros, sin piezas que giren.</li>
+<li>Hay que <b>alinearlos</b> en tierra sin mover el avión, unos 10 minutos.</li>
+<li>Dan la posición, el rumbo verdadero, la actitud y la velocidad respecto al suelo. Su error crece con el tiempo.</li></ul>
+<p>La <b>válvula de flujo</b> (<i>flux valve</i>) detecta el campo magnético para las brújulas remotas.</p>`},
+{t:'Automatismos, avisos y registradores',h:`<ul>
+<li><b>Piloto automático</b>: tiene modos laterales (rumbo, navegación LNAV, localizador) y verticales (mantener altitud, velocidad vertical, cambio de nivel, VNAV, senda de planeo).<ul><li>El <b>autothrottle</b> o autothrust controla la potencia.</li><li>El <b>FMS</b> gestiona la ruta, la performance y el combustible.</li></ul></li>
+<li><b>Pantallas EFIS</b>: el <b>PFD</b> muestra la actitud, la velocidad, la altitud y los modos activos (FMA). El <b>ND</b> muestra el mapa, la ruta y el radar meteorológico.</li>
+<li><b>TAWS/GPWS</b> (avisos de proximidad al terreno), por modos:<ol><li>Régimen de descenso excesivo.</li><li>Acercamiento excesivo al terreno.</li><li>Pérdida de altitud tras el despegue.</li><li>Poca altura sobre el terreno sin configuración de aterrizaje.</li><li>Por debajo de la senda de planeo.</li><li>Avisos de alabeo y de altura.</li></ol>El EGPWS añade una base de datos del terreno que le permite avisar con antelación.</li>
+<li><b>TCAS II</b>: da un aviso de tráfico (<b>TA</b>) unos 40 s antes del posible conflicto y un aviso de resolución (<b>RA</b>), con una orden vertical, unos 25 s antes.<ul><li>El RA se cumple <b>siempre</b>, aunque contradiga al controlador, y después se le informa: «TCAS RA».</li><li>Funciona con los transpondedores: no detecta un avión sin transpondedor.</li></ul></li>
+<li><b>Registradores</b>: el <b>FDR</b> graba los parámetros de vuelo y el <b>CVR</b>, el sonido de la cabina. Son de color naranja y llevan una baliza subacuática.</li>
+<li><b>Avisador de pérdida</b>: el <b>sacudidor de palanca</b> (<i>stick shaker</i>) avisa de una pérdida inminente.</li></ul>`}],
+q:[
+{q:"Subiendo a IAS constante, la TAS…",o:["Aumenta","Disminuye","No cambia","Se iguala al Mach"],a:0,e:"La densidad baja, así que la TAS sube."},
+{q:"La velocidad del sonido depende solo de…",o:["La temperatura","La presión","La altitud de presión","La humedad"],a:0,e:"a ≈ 38,95 × √T (K), en nudos."},
+{q:"¿Qué temperatura es mayor en vuelo?",o:["La TAT","La SAT","Son iguales","Depende del Mach, pero suele ser mayor la SAT"],a:0,e:"La TAT incluye el calentamiento por impacto."},
+{q:"El error del giróscopo direccional por la rotación de la Tierra es máximo…",o:["En los polos","En el ecuador","A 45° de latitud","No depende de la latitud"],a:0,e:"15°/h × sen(latitud)."},
+{q:"Un IRS necesita alinearse…",o:["En tierra, sin mover el avión, unos 10 minutos","En vuelo recto y nivelado","Con señal GPS","Cada hora"],a:0,e:"Detecta la rotación de la Tierra y la vertical local."},
+{q:"¿Qué haces si recibes un RA del TCAS contrario a una instrucción ATC?",o:["Cumplir el RA e informar al controlador","Seguir al controlador","Ignorar ambos","Esperar a que el controlador confirme"],a:0,e:"El RA tiene prioridad."},
+{q:"¿Qué detecta el TCAS?",o:["Aviones con transpondedor","Cualquier avión, aunque no tenga transpondedor","El terreno","Las tormentas"],a:0,e:"Interroga a los transpondedores de los otros aviones."},
+{q:"El modo 5 del GPWS avisa de…",o:["Estar por debajo de la senda de planeo","Un régimen de descenso excesivo","La pérdida de altitud tras el despegue","El alabeo excesivo"],a:0,e:"«Glideslope»."},
+{q:"¿Qué graba el CVR?",o:["El sonido de la cabina de vuelo","Los parámetros de vuelo","La posición GPS","Las comunicaciones de la cabina de pasajeros"],a:0,e:"El FDR graba los parámetros."},
+{q:"¿Qué muestra el FMA del PFD?",o:["Los modos activos del piloto automático y del autothrust","El combustible","El mapa","El radar meteorológico"],a:0,e:"Flight Mode Annunciator."}]},
+
+{id:'a031',c:'031',t:'Masa y centrado',en:'Mass and Balance',s:'Definiciones de masas, %MAC, hoja de carga y estiba',pp:['m10'],les:[
+{t:'Las masas operativas y sus límites',h:`<div class="scroll"><table class="stack"><thead><tr><th>Masa</th><th>Qué incluye</th></tr></thead><tbody>
+<tr><td><b>Masa básica en vacío</b> (BEM)</td><td>Avión con los fluidos y el equipo fijo, sin tripulación ni combustible utilizable.</td></tr>
+<tr><td><b>Masa operativa en seco</b> (DOM)</td><td>BEM + tripulación y su equipaje + catering y equipo de servicio.</td></tr>
+<tr><td><b>Carga de pago</b> (<i>traffic load</i>)</td><td>Pasajeros + equipaje + carga.</td></tr>
+<tr><td><b>Masa sin combustible</b> (ZFM)</td><td>DOM + carga de pago.</td></tr>
+<tr><td><b>Masa al despegue</b> (TOM)</td><td>ZFM + combustible al despegue.</td></tr>
+<tr><td><b>Masa al aterrizaje</b> (LM)</td><td>TOM − combustible del trayecto.</td></tr></tbody></table></div>
+<p>Cada masa tiene un máximo estructural: <b>MZFM</b>, <b>MTOM</b> y <b>MLM</b>. El MZFM existe porque el combustible de las alas alivia la flexión en su raíz; sin combustible, toda la carga va en el fuselaje.</p>
+<p>La masa al despegue permitida es la <b>menor</b> de estas tres:</p><ul>
+<li>la MTOM (o la limitada por performance);</li>
+<li>la MZFM + el combustible al despegue;</li>
+<li>la MLM + el combustible del trayecto.</li></ul>
+<div class="tip"><b>Ejemplo</b>MTOM 70.000 kg, MLM 62.000 kg, MZFM 58.000 kg. Combustible al despegue 12.000 kg, combustible del trayecto 9.000 kg.<ul><li>Por MTOM: 70.000 kg.</li><li>Por MZFM: 58.000 + 12.000 = 70.000 kg.</li><li>Por MLM: 62.000 + 9.000 = 71.000 kg.</li></ul>La masa máxima al despegue es <b>70.000 kg</b>.</div>
+<p><b>El CG en % de la MAC</b> (cuerda aerodinámica media):</p>
+<p style="text-align:center"><b>%MAC = (CG − LEMAC) / MAC × 100</b></p>
+<p>LEMAC es la posición del borde de ataque de la MAC. Por ejemplo, con LEMAC a 14 m, MAC de 4 m y CG a 15 m: (15 − 14) / 4 = <b>25 % MAC</b>.</p>`},
+{t:'Hoja de carga y mover peso',h:`<ul>
+<li>La <b>hoja de carga y centrado</b> (<i>load and trim sheet</i>) resume las masas y el CG. Muchas veces usa <b>índices</b> en lugar de momentos, para trabajar con números pequeños.</li>
+<li><b>Límites de suelo</b>: la carga por superficie (kg/m²) y la carga lineal (kg por metro de longitud) de cada bodega.</li>
+<li><b>Masas estándar</b>: el operador puede usar masas estándar para los pasajeros y el equipaje, según la normativa, en lugar de pesarlos.</li>
+<li>La carga debe estar <b>sujeta</b> para que no se mueva y desplace el CG en vuelo.</li></ul>
+<p><b>Mover una carga ya embarcada</b>:</p>
+<p style="text-align:center"><b>masa movida = masa total × ΔCG / distancia</b></p>
+<div class="tip"><b>Ejemplo</b>Un avión de 50.000 kg tiene el CG 0,2 m demasiado atrás. ¿Cuánta carga hay que mover 10 m hacia delante?<br>50.000 × 0,2 / 10 = <b>1.000 kg</b>.</div>
+<p><b>Añadir o quitar masa</b>: el nuevo CG es el momento total nuevo dividido por la masa total nueva.</p>
+<p><b>Combustible</b>: según cómo se consuma cada depósito, el CG se mueve en vuelo; algunos aviones trasvasan combustible para optimizarlo. Un CG algo <b>atrasado</b>, dentro de límites, reduce la carga que necesita el estabilizador horizontal, la resistencia y el consumo.</p>`}],
+q:[
+{q:"¿Qué es la masa operativa en seco (DOM)?",o:["BEM + tripulación + catering y equipo de servicio","BEM + combustible","ZFM + combustible","TOM − combustible del trayecto"],a:0,e:"No incluye combustible utilizable ni carga de pago."},
+{q:"¿Qué es la masa sin combustible (ZFM)?",o:["DOM + carga de pago","DOM + combustible","BEM + tripulación","TOM + carga"],a:0,e:"Su máximo es la MZFM."},
+{q:"¿Por qué existe una masa máxima sin combustible?",o:["Porque sin combustible en las alas la flexión en su raíz es mayor","Por el tren de aterrizaje","Por la presurización","Por el ruido"],a:0,e:"El combustible de las alas alivia la flexión."},
+{q:"MTOM 60 t, MLM 52 t, combustible del trayecto 10 t. ¿Qué masa al despegue permite el límite de aterrizaje?",o:["62 t (así que manda la MTOM: 60 t)","52 t","50 t","70 t"],a:0,e:"MLM + trayecto = 62 t, más que la MTOM."},
+{q:"LEMAC 20 m, MAC 5 m, CG a 21,5 m. ¿Dónde está el CG?",o:["30 % MAC","15 % MAC","21,5 % MAC","7 % MAC"],a:0,e:"(21,5 − 20) / 5 = 0,30."},
+{q:"Avión de 40.000 kg. ¿Cuánta carga hay que mover 8 m para desplazar el CG 0,1 m?",o:["500 kg","320 kg","4.000 kg","50 kg"],a:0,e:"40.000 × 0,1 / 8 = 500 kg."},
+{q:"¿Qué ventaja tiene un CG atrasado, dentro de límites?",o:["Menos resistencia y menos consumo","Más estabilidad","Menos velocidad de pérdida en cualquier caso, sin inconvenientes","Mandos más pesados"],a:0,e:"El estabilizador necesita menos carga hacia abajo."},
+{q:"¿Qué es la carga de pago (traffic load)?",o:["Pasajeros, equipaje y carga","El combustible","La tripulación","El catering"],a:0,e:"ZFM = DOM + carga de pago."}]},
+
+{id:'a032',c:'032',t:'Performance',en:'Performance (Aeroplane)',s:'V1, VR y V2, distancias declaradas, segmentos de ascenso, crucero y aterrizaje',pp:['m10'],les:[
+{t:'El despegue de los aviones de clase A',h:`<p>Los aviones de transporte certificados según CS-25 son de <b>clase A</b> de performance: se asegura que pueden seguir el despegue o pararse si falla un motor en el peor momento. Una avioneta monomotor es de clase B.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Velocidad</th><th>Significado</th></tr></thead><tbody>
+<tr><td><b>VMCG</b></td><td>Velocidad mínima de control en tierra con un motor parado.</td></tr>
+<tr><td><b>VEF</b></td><td>Velocidad a la que se supone que falla el motor.</td></tr>
+<tr><td><b>V1</b></td><td>Velocidad de <b>decisión</b>. Si hay un fallo antes de V1, abortas; después de V1, sigues el despegue.</td></tr>
+<tr><td><b>VR</b></td><td>Velocidad de rotación.</td></tr>
+<tr><td><b>V2</b></td><td>Velocidad de seguridad en el despegue: la que mantienes subiendo con un motor parado hasta la altura de seguridad.</td></tr>
+<tr><td><b>VMCA</b></td><td>Velocidad mínima de control en el aire con un motor parado.</td></tr></tbody></table></div>
+<p>Orden de las velocidades: VMCG ≤ VEF &lt; V1 ≤ VR &lt; V2. Además, V2 tiene que ser mayor que VMCA con margen.</p>
+<p><b>Distancias declaradas</b> del aeropuerto:</p><ul>
+<li><b>TORA</b>: recorrido de despegue disponible, la pista.</li>
+<li><b>TODA</b>: TORA + zona libre de obstáculos (<i>clearway</i>).</li>
+<li><b>ASDA</b>: TORA + zona de parada (<i>stopway</i>).</li>
+<li><b>LDA</b>: distancia de aterrizaje disponible.</li></ul>
+<p>El <b>campo compensado</b> (<i>balanced field</i>) es el caso en que la distancia para continuar el despegue y la distancia para abortar son iguales.</p>
+<p><b>Ascenso con un motor parado</b>: se divide en <b>4 segmentos</b>, cada uno con un gradiente mínimo. Hay que salvar los obstáculos con un margen de <b>35 ft</b> (trayectoria neta).</p>
+<p><b>Factores</b>: más flaps acortan el despegue, pero empeoran el ascenso. La pista mojada o contaminada baja la V1, para poder parar. El calor, la altitud y el viento de cola empeoran el despegue.</p>`},
+{t:'Crucero, descenso y aterrizaje',h:`<ul>
+<li><b>Velocidad de máximo alcance</b> (MRC): la que da más millas por kilo de combustible.</li>
+<li><b>Crucero de largo alcance</b> (LRC): da el 99 % del alcance máximo, pero bastante más rápido.</li>
+<li><b>Índice de coste</b> (<i>cost index</i>): relación entre el coste del tiempo y el del combustible. Con 0 se vuela a máximo alcance; con un índice alto, más rápido.</li>
+<li><b>Altitud óptima</b>: sube a medida que el avión pierde peso al gastar combustible. Por eso en vuelos largos se hacen <b>ascensos escalonados</b> (<i>step climbs</i>).</li>
+<li><b>Esquina del ataúd</b> (<i>coffin corner</i>): a mucha altitud, la velocidad de pérdida con sacudidas (<i>buffet</i>) y el Mach límite se acercan y queda muy poco margen.</li>
+<li><b>Drift-down</b>: si falla un motor en crucero, el avión desciende lentamente hasta la altitud que puede mantener. Hay que salvar el terreno en ruta con margen.</li>
+<li><b>Descenso</b>: la regla de los 3 a 1 dice que hacen falta unas <b>3 NM por cada 1.000 ft</b> que bajas.</li></ul>
+<p><b>Aterrizaje</b> (operación comercial):</p><ul>
+<li>La distancia de aterrizaje necesaria en pista seca tiene que caber en el <b>60 %</b> de la LDA en reactores (dividir la real entre 0,6, es decir, × 1,67). En turbohélices, en el <b>70 %</b>.</li>
+<li>En pista mojada se suma un <b>15 %</b> más.</li>
+<li>Calor, altitud, viento de cola, pendiente hacia abajo y más masa alargan el aterrizaje.</li></ul>`}],
+q:[
+{q:"¿Qué es la V1?",o:["La velocidad de decisión: por encima de ella se continúa el despegue","La velocidad de rotación","La velocidad de seguridad en el despegue","La velocidad mínima de control en el aire"],a:0,e:"Si hay un fallo antes de V1, se aborta."},
+{q:"¿Qué es la TODA?",o:["TORA + zona libre de obstáculos (clearway)","TORA + zona de parada (stopway)","La distancia de aterrizaje","La pista sin umbral desplazado"],a:0,e:"La ASDA es TORA + stopway."},
+{q:"¿Cuál es el orden correcto de las velocidades?",o:["V1 ≤ VR < V2","V2 < V1 < VR","VR < V1 < V2","V1 > V2"],a:0,e:"VMCG ≤ VEF < V1 ≤ VR < V2."},
+{q:"¿Qué ocurre con la V1 en pista mojada?",o:["Se reduce, para poder parar dentro de la ASDA","Aumenta","No cambia","Se iguala a V2"],a:0,e:"La frenada es peor."},
+{q:"¿Qué margen de obstáculos da la trayectoria neta de despegue?",o:["35 ft","500 ft","1.000 ft","10 ft"],a:0,e:"Con un motor parado, en los segmentos de ascenso."},
+{q:"El crucero de largo alcance (LRC) da…",o:["El 99 % del alcance máximo, más rápido","El 50 % del alcance","El alcance máximo y la velocidad máxima","La máxima autonomía"],a:0,e:"Se pierde un 1 % de alcance a cambio de velocidad."},
+{q:"¿Qué le pasa a la altitud óptima a medida que se gasta combustible?",o:["Aumenta","Disminuye","No cambia","Se iguala al techo absoluto"],a:0,e:"Por eso se hacen ascensos escalonados."},
+{q:"Un reactor necesita 1.200 m de distancia real de aterrizaje en pista seca. ¿Qué LDA necesita?",o:["2.000 m","1.380 m","1.200 m","1.714 m"],a:0,e:"1.200 / 0,6 = 2.000 m."},
+{q:"¿Cuánto aumenta la distancia necesaria en pista mojada?",o:["Un 15 %","Un 5 %","Un 50 %","Nada"],a:0,e:"Sobre la de pista seca."},
+{q:"¿Cuántas millas necesitas aproximadamente para bajar 30.000 ft?",o:["90 NM","30 NM","300 NM","10 NM"],a:0,e:"Regla de los 3 a 1: 3 NM por cada 1.000 ft."}]},
+
+{id:'a033',c:'033',t:'Planificación y seguimiento del vuelo',en:'Flight Planning and Monitoring',s:'Política de combustible, plan de vuelo OACI, cartas IFR, punto crítico y punto de no retorno',pp:['m10','m6'],les:[
+{t:'Combustible y plan de vuelo',h:`<p><b>Combustible para un vuelo comercial</b>, en este orden:</p><ol>
+<li><b>Rodaje</b> (<i>taxi</i>).</li>
+<li><b>Trayecto</b> (<i>trip</i>): del despegue al aterrizaje en el destino.</li>
+<li><b>Contingencia</b>: normalmente el 5 % del trayecto, con un mínimo establecido por el operador.</li>
+<li><b>Alternativo</b>: del destino al aeropuerto alternativo.</li>
+<li><b>Reserva final</b>: <b>30 minutos</b> en espera a 1.500 ft sobre el aeródromo en reactores y turbohélices, y <b>45 minutos</b> en aviones de pistón.</li>
+<li><b>Adicional</b>: el que exijan ciertas situaciones, por ejemplo si no hay alternativo.</li>
+<li><b>Extra</b>: el que decida el comandante.</li></ol>
+<p><b>Plan de vuelo OACI</b>: estas casillas salen mucho en el examen.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Casilla</th><th>Contenido</th></tr></thead><tbody>
+<tr><td>7</td><td>Identificación (indicativo).</td></tr>
+<tr><td>8</td><td>Reglas de vuelo: <b>I</b> (IFR), <b>V</b> (VFR), <b>Y</b> (primero IFR) o <b>Z</b> (primero VFR). Tipo de vuelo: S regular, N no regular, G aviación general, M militar, X otros.</td></tr>
+<tr><td>9</td><td>Tipo de aeronave y categoría de estela: L, M, H o J.</td></tr>
+<tr><td>10</td><td>Equipo de comunicación, navegación y transpondedor.</td></tr>
+<tr><td>13</td><td>Aeródromo de salida y hora estimada de fuera calzos (EOBT).</td></tr>
+<tr><td>15</td><td>Velocidad de crucero, nivel y ruta.</td></tr>
+<tr><td>16</td><td>Destino, tiempo total estimado y alternativos.</td></tr>
+<tr><td>18</td><td>Otra información.</td></tr>
+<tr><td>19</td><td>Información suplementaria: autonomía, personas a bordo y equipo de supervivencia. No se transmite.</td></tr></tbody></table></div>
+<p>En Europa, los planes de vuelo IFR los procesa el <b>IFPS</b> de EUROCONTROL. Si el vuelo se retrasa más de <b>15 minutos</b>, se envía un mensaje de retraso (DLA).</p>`},
+{t:'Cartas IFR, punto crítico y punto de no retorno',h:`<p><b>Cartas IFR:</b></p><ul>
+<li><b>SID</b>: salida normalizada por instrumentos.</li>
+<li><b>STAR</b>: llegada normalizada.</li>
+<li><b>Cartas de aproximación</b> y <b>cartas de ruta</b>.</li></ul>
+<p><b>Altitudes mínimas:</b></p><ul>
+<li><b>MEA</b>: altitud mínima en ruta, con cobertura de las radioayudas.</li>
+<li><b>MOCA</b>: altitud mínima de franqueamiento de obstáculos.</li>
+<li><b>Grid MORA</b>: margen de 1.000 ft sobre el obstáculo más alto de la cuadrícula, o de 2.000 ft si el terreno pasa de 5.000 ft.</li></ul>
+<p><b>Punto de igual tiempo</b> (PET o punto crítico): desde él se tarda lo mismo en seguir que en volver.</p>
+<p style="text-align:center"><b>Distancia al PET = D × GSv / (GSi + GSv)</b></p>
+<p>D es la distancia total, GSi la velocidad respecto al suelo a la ida y GSv la de vuelta.</p>
+<p><b>Punto de no retorno</b> (PNR o PSR): el punto más lejano desde el que puedes volver con el combustible que tienes.</p>
+<p style="text-align:center"><b>Tiempo hasta el PNR = E × GSv / (GSi + GSv)</b></p>
+<p>E es la autonomía disponible, en horas.</p>
+<div class="tip"><b>Ejemplo</b>D = 1.000 NM, GSi = 400 kt (viento de cara) y GSv = 500 kt.<ul><li>PET = 1.000 × 500 / 900 ≈ <b>556 NM</b> desde la salida.</li><li>Con 4 h de autonomía, tiempo al PNR = 4 × 500 / 900 ≈ 2,22 h; distancia = 2,22 × 400 ≈ <b>889 NM</b>.</li></ul>Con viento de cara a la ida, el PET queda más allá de la mitad del recorrido.</div>
+<p><b>Seguimiento en vuelo</b>: compara el combustible real con el previsto en cada punto de notificación. Si la diferencia crece, revisa si puedes llegar al destino o si tienes que desviarte.</p>`}],
+q:[
+{q:"¿Qué reserva final necesita un reactor?",o:["30 minutos en espera a 1.500 ft sobre el aeródromo","45 minutos","10 minutos","2 horas"],a:0,e:"Los aviones de pistón necesitan 45 minutos."},
+{q:"¿Cuánto es normalmente el combustible de contingencia?",o:["El 5 % del combustible del trayecto","El 20 % del trayecto","30 minutos","El del alternativo"],a:0,e:"Con un mínimo que fija el operador."},
+{q:"En la casilla 8 del plan de vuelo, «Y» significa…",o:["Primero IFR y después VFR","Primero VFR y después IFR","Solo VFR","Vuelo militar"],a:0,e:"I = IFR, V = VFR, Y = IFR→VFR, Z = VFR→IFR."},
+{q:"¿Qué casilla del plan de vuelo no se transmite?",o:["La 19 (información suplementaria)","La 15","La 7","La 10"],a:0,e:"Contiene la autonomía, las personas a bordo y el equipo de supervivencia."},
+{q:"¿A partir de cuántos minutos de retraso se envía un mensaje DLA?",o:["15 minutos","5 minutos","60 minutos","3 horas"],a:0,e:"Hay que modificar la EOBT."},
+{q:"D = 600 NM, GS de ida 250 kt y de vuelta 350 kt. ¿Dónde está el PET?",o:["A 350 NM de la salida","A 300 NM","A 250 NM","A 420 NM"],a:0,e:"600 × 350 / 600 = 350 NM."},
+{q:"Con viento de cara a la ida, el PET queda…",o:["Más allá de la mitad del recorrido","Antes de la mitad","Justo en la mitad","En la salida"],a:0,e:"Volver es más rápido, así que el punto se aleja."},
+{q:"Grid MORA en una zona con terreno por encima de 5.000 ft. ¿Qué margen da?",o:["2.000 ft","1.000 ft","500 ft","3.000 ft"],a:0,e:"1.000 ft si el terreno está por debajo de 5.000 ft."},
+{q:"¿Qué es una STAR?",o:["Una llegada normalizada por instrumentos","Una salida normalizada","Una carta de ruta","Un tipo de aproximación visual"],a:0,e:"La SID es la salida."},
+{q:"Autonomía 5 h, GS de ida 200 kt y de vuelta 300 kt. ¿Tiempo hasta el PNR?",o:["3 h","2 h","2,5 h","4 h"],a:0,e:"5 × 300 / 500 = 3 h."}]},
+
+{id:'a040',c:'040',t:'Factores humanos',en:'Human Performance and Limitations',s:'Fisiología en altitud, aceleraciones, ilusiones, sesgos, automatización y CRM',pp:['m8'],les:[
+{t:'Fisiología avanzada',h:`<p><b>Tipos de hipoxia:</b></p><ul>
+<li><b>Hipóxica</b>: falta oxígeno en el aire, por la altitud.</li>
+<li><b>Anémica</b>: la sangre no transporta bien el oxígeno, por CO o anemia.</li>
+<li><b>Por estancamiento</b>: la sangre circula mal, por ejemplo con fuerzas G o frío.</li>
+<li><b>Histotóxica</b>: las células no pueden usar el oxígeno, por alcohol o drogas.</li></ul>
+<p><b>Tiempo de conciencia útil</b> (TUC), aproximado:</p><ul>
+<li>FL250: de 3 a 5 minutos.</li>
+<li>FL350: de 30 a 60 segundos.</li>
+<li>FL400: unos 15-20 segundos.</li>
+<li>En una <b>descompresión rápida</b> el TUC se reduce casi a la mitad. Por eso, lo primero es <b>ponerse la máscara</b>.</li></ul>
+<p><b>Fuerzas G</b> positivas (+Gz): la sangre baja hacia los pies. Primero se pierde la visión de los colores y la periférica (<i>greyout</i>), después llega la visión negra (<i>blackout</i>) y por último la pérdida de conciencia (G-LOC).</p>
+<p><b>Ilusiones vestibulares:</b></p><ul>
+<li><b>Somatográvica</b>: al acelerar notas que el morro sube, y puede que empujes la palanca hacia abajo. Es muy peligrosa tras un despegue de noche.</li>
+<li><b>Inclinación</b> (<i>the leans</i>): tras un viraje lento que no notaste, al nivelar sientes que te inclinas al lado contrario.</li>
+<li><b>Coriolis</b>: mover la cabeza durante un viraje provoca una desorientación muy fuerte.</li></ul>
+<p><b>Visión:</b></p><ul>
+<li>Los <b>conos</b> ven el color y el detalle; los <b>bastones</b> ven con poca luz.</li>
+<li>La adaptación a la oscuridad tarda unos <b>30 minutos</b>.</li>
+<li>Hay un punto ciego donde sale el nervio óptico.</li></ul>
+<p><b>Oído</b>: una exposición prolongada a más de unos 85-90 dB causa pérdida auditiva.</p>
+<p><b>Desfase horario</b> (<i>jet lag</i>): cuesta más adaptarse volando hacia el <b>este</b>, porque hay que adelantar el reloj biológico.</p>`},
+{t:'Psicología, automatización y CRM',h:`<p><b>Modelo de procesamiento de la información</b>: los sentidos captan, la percepción interpreta con la memoria, se decide y se actúa. Cada paso puede fallar.</p>
+<p><b>Sesgos que más salen en el examen:</b></p><ul>
+<li><b>De confirmación</b>: buscas datos que confirmen lo que ya piensas e ignoras los demás.</li>
+<li><b>De continuación del plan</b> (<i>get-there-itis</i>): sigues con el plan aunque las condiciones han cambiado.</li>
+<li><b>Complacencia</b>: confías demasiado en la automatización y dejas de vigilarla.</li>
+<li><b>Confusión de modo</b>: crees que el piloto automático está en un modo y está en otro.</li>
+<li><b>Efecto sorpresa</b> (<i>startle</i>): un susto bloquea durante unos segundos la capacidad de pensar.</li></ul>
+<p><b>Toma de decisiones con el modelo FOR-DEC:</b></p><ol>
+<li><b>F</b>acts: hechos.</li>
+<li><b>O</b>ptions: opciones.</li>
+<li><b>R</b>isks and benefits: riesgos y beneficios.</li>
+<li><b>D</b>ecision: decisión.</li>
+<li><b>E</b>xecution: ejecución.</li>
+<li><b>C</b>heck: comprobación.</li></ol>
+<p><b>CRM:</b></p><ul>
+<li>El <b>gradiente de autoridad</b> entre comandante y copiloto no debe ser ni muy pronunciado (el copiloto no se atreve a hablar) ni muy plano (nadie decide).</li>
+<li>Estilos de liderazgo: autocrático, democrático y <i>laissez-faire</i>. El adecuado depende de la situación.</li>
+<li>La comunicación tiene barreras, como el ruido, las expectativas, la jerarquía o el idioma. Se superan con fraseología estándar, colaciones y verificación cruzada.</li>
+<li>Los <b>procedimientos operativos estándar</b> (SOP) y las listas de chequeo reducen errores y permiten que dos desconocidos trabajen juntos.</li></ul>
+<p><b>Gestión del riesgo de fatiga</b> (FRMS): sistemas del operador para controlar la fatiga, además de los límites de tiempo de vuelo.</p>`}],
+q:[
+{q:"La hipoxia por intoxicación de CO es de tipo…",o:["Anémico","Hipóxico","Histotóxico","Por estancamiento"],a:0,e:"El CO bloquea la hemoglobina."},
+{q:"¿Cuál es el tiempo de conciencia útil aproximado a FL350?",o:["De 30 a 60 segundos","10 minutos","De 3 a 5 minutos","5 segundos"],a:0,e:"En una descompresión rápida se reduce casi a la mitad."},
+{q:"¿Qué es lo primero ante una descompresión rápida?",o:["Ponerse la máscara de oxígeno","Llamar al controlador","Leer la lista de chequeo","Avisar a los pasajeros"],a:0,e:"Después, iniciar el descenso de emergencia."},
+{q:"Tras un despegue nocturno, al acelerar notas que el morro sube mucho. Es la ilusión…",o:["Somatográvica","Coriolis","De inclinación (leans)","Del agujero negro"],a:0,e:"La aceleración se interpreta como un cabeceo hacia arriba."},
+{q:"Con +Gz, ¿qué se pierde primero?",o:["La visión periférica y del color (greyout)","La conciencia","El oído","El equilibrio"],a:0,e:"Después llegan el blackout y el G-LOC."},
+{q:"¿Cuánto tarda la adaptación completa a la oscuridad?",o:["Unos 30 minutos","1 minuto","5 segundos","2 horas"],a:0,e:"Los bastones se adaptan despacio."},
+{q:"¿Qué desfase horario cuesta más?",o:["Volar hacia el este","Volar hacia el oeste","Volar de norte a sur","Todos igual"],a:0,e:"Adelantar el reloj biológico es más difícil."},
+{q:"Seguir con la aproximación pese a que el tiempo empeora es un ejemplo de…",o:["Sesgo de continuación del plan","Complacencia","Confusión de modo","Efecto sorpresa"],a:0,e:"Get-there-itis."},
+{q:"¿Qué pasa con un gradiente de autoridad muy pronunciado?",o:["El copiloto no se atreve a señalar errores","Nadie toma decisiones","Mejora la comunicación","Sobran las listas de chequeo"],a:0,e:"Si el gradiente es muy plano, nadie decide."},
+{q:"¿Qué significa la «O» de FOR-DEC?",o:["Options (opciones)","Operation (operación)","Order (orden)","Observation (observación)"],a:0,e:"Facts, Options, Risks and benefits, Decision, Execution, Check."}]},
+{id:'a050',c:'050',t:'Meteorología',en:'Meteorology',s:'Circulación general, corrientes en chorro, tropopausa, frentes, ciclones tropicales y TAF',pp:['m5'],les:[
+{t:'La atmósfera a gran escala',h:`<ul>
+<li><b>Circulación general</b>: el aire se organiza en tres células en cada hemisferio, la de <b>Hadley</b> (trópicos), la de <b>Ferrel</b> (latitudes medias) y la <b>polar</b>. De ahí salen los alisios, los vientos del oeste en latitudes medias y el frente polar.</li>
+<li><b>Tropopausa</b>: su altura media es de unos <b>36.000 ft</b> en latitudes medias (11 km en la atmósfera ISA). Está más alta en el ecuador (unos 55.000 ft) y más baja en los polos (unos 26.000-30.000 ft).<ul><li>Por encima, en la estratosfera, la temperatura se mantiene constante a −56,5 °C en la ISA.</li></ul></li>
+<li><b>Corrientes en chorro</b>: vientos fuertes, de <b>60 kt o más</b>, cerca de la tropopausa.<ul><li>El chorro del <b>frente polar</b> está hacia FL300; el <b>subtropical</b>, hacia FL400.</li><li>Soplan del oeste.</li><li>La turbulencia en aire claro (<b>CAT</b>) es más frecuente en el lado <b>polar</b>, el frío.</li></ul></li>
+<li><b>Viento térmico</b>: el viento cambia con la altura según la diferencia de temperatura entre masas de aire. Por eso el viento del oeste se refuerza con la altura sobre el frente polar.</li>
+<li><b>ZCIT</b> (zona de convergencia intertropical): banda de convergencia de los alisios cerca del ecuador, con tormentas. Se mueve con las estaciones y explica los <b>monzones</b>.</li>
+<li><b>Ciclones tropicales</b>: se forman sobre mares a más de 26-27 °C, lejos del ecuador (necesitan la fuerza de Coriolis). Se llaman huracanes o tifones cuando el viento llega a <b>64 kt</b>.</li>
+<li><b>Ceniza volcánica</b>: no se ve en el radar meteorológico. Puede parar los motores. Se sale con un viraje de 180° y descendiendo.</li>
+<li><b>Cartas de altura</b>: la de 300 hPa corresponde aproximadamente a FL300; la de 500 hPa, a FL180.</li></ul>`},
+{t:'Frentes, sistemas de presión y previsiones',h:`<ul>
+<li><b>Frente cálido</b>: el aire cálido sube despacio sobre el frío. Las nubes se suceden así: cirros, cirroestratos, altoestratos y nimboestratos, con lluvia continua y techos bajos. Antes del frente puede haber <b>lluvia engelante</b>.</li>
+<li><b>Frente frío</b>: el aire frío empuja al cálido hacia arriba bruscamente. Da cumulonimbos, chubascos, tormentas y rachas, y la visibilidad mejora tras su paso. El viento <b>rola a la derecha</b> en el hemisferio norte.</li>
+<li><b>Oclusión</b>: el frente frío alcanza al cálido. Mezcla el tiempo de los dos y puede tener tormentas embebidas, ocultas en las nubes.</li>
+<li><b>Sistemas de presión</b>: bajas o depresiones, altas o anticiclones, vaguadas, dorsales y collados (zona entre dos altas y dos bajas).<ul><li>Con las <b>isobaras juntas</b>, el viento es fuerte.</li><li>En el hemisferio norte el viento gira alrededor de las bajas en sentido antihorario y de las altas en sentido horario.</li><li><b>Ley de Buys-Ballot</b>: con el viento a tu espalda, las bajas presiones quedan a tu izquierda.</li></ul></li></ul>
+<p><b>Grupos de cambio del TAF:</b></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Grupo</th><th>Significado</th></tr></thead><tbody>
+<tr><td><b>BECMG</b></td><td>Cambio gradual a nuevas condiciones durante el periodo indicado.</td></tr>
+<tr><td><b>TEMPO</b></td><td>Fluctuaciones temporales, de menos de 1 hora cada una y que en total duran menos de la mitad del periodo.</td></tr>
+<tr><td><b>FM</b></td><td>Cambio rápido a partir de una hora concreta.</td></tr>
+<tr><td><b>PROB30 / PROB40</b></td><td>Probabilidad del 30 % o del 40 %.</td></tr></tbody></table></div>
+<p>Las <b>cartas de tiempo significativo</b> de nivel alto (SWH) muestran los chorros, la CAT, los cumulonimbos y la tropopausa. Las de nivel medio y bajo muestran los frentes, el engelamiento y la isocero.</p>`}],
+q:[
+{q:"¿A qué altura está la tropopausa en la atmósfera ISA?",o:["Unos 36.000 ft (11 km)","10.000 ft","60.000 ft","20.000 ft"],a:0,e:"Más alta en el ecuador y más baja en los polos."},
+{q:"¿Cuál es la temperatura en la estratosfera baja según la ISA?",o:["−56,5 °C","−40 °C","0 °C","−80 °C"],a:0,e:"Se mantiene constante por encima de la tropopausa."},
+{q:"¿A partir de qué velocidad se considera que el viento es una corriente en chorro?",o:["60 kt","20 kt","150 kt","35 kt"],a:0,e:"Las corrientes en chorro pueden superar los 150 kt."},
+{q:"¿En qué lado del chorro es más frecuente la turbulencia en aire claro?",o:["En el polar (frío)","En el ecuatorial","Por debajo del eje","No hay diferencia"],a:0,e:"El gradiente de viento es mayor en el lado polar."},
+{q:"¿Con qué viento se considera huracán un ciclón tropical?",o:["64 kt","34 kt","100 kt","48 kt"],a:0,e:"Hacen falta mares a más de 26-27 °C."},
+{q:"¿Por qué es peligrosa la ceniza volcánica?",o:["No se ve en el radar meteorológico y puede parar los motores","Solo reduce la visibilidad","Produce engelamiento","Solo afecta en tierra"],a:0,e:"Se sale con un viraje de 180° y descendiendo."},
+{q:"Tras el paso de un frente frío en el hemisferio norte, el viento…",o:["Rola a la derecha y la visibilidad mejora","Rola a la izquierda","Queda en calma","Trae niebla"],a:0,e:"Llega aire frío, inestable y limpio."},
+{q:"Con el viento a tu espalda en el hemisferio norte, las bajas presiones están…",o:["A tu izquierda","A tu derecha","Delante","Detrás"],a:0,e:"Es la ley de Buys-Ballot."},
+{q:"En un TAF, «TEMPO» significa…",o:["Fluctuaciones temporales de menos de 1 hora","Cambio gradual","Cambio a partir de una hora","Probabilidad del 30 %"],a:0,e:"En total duran menos de la mitad del periodo."},
+{q:"¿A qué nivel corresponde aproximadamente la carta de 300 hPa?",o:["FL300","FL180","FL100","FL390"],a:0,e:"La de 500 hPa corresponde a unos FL180."}]},
+
+{id:'a061',c:'061',t:'Navegación general',en:'General Navigation',s:'Convergencia, proyecciones, apartamiento, navegación a estima y tiempo',pp:['m6'],les:[
+{t:'La Tierra, las proyecciones y la convergencia',h:`<ul>
+<li>La Tierra es casi una esfera, algo achatada por los polos.</li>
+<li><b>Apartamiento</b> (<i>departure</i>): la distancia en NM recorrida a lo largo de un paralelo.<p style="text-align:center"><b>apartamiento = Δlongitud (en minutos) × cos(latitud)</b></p>Por ejemplo, 10° de longitud a 60° N son 600′ × 0,5 = <b>300 NM</b>.</li>
+<li><b>Convergencia</b>: el ángulo entre los meridianos de dos puntos.<p style="text-align:center"><b>convergencia = Δlongitud × sen(latitud media)</b></p>El <b>ángulo de conversión</b> es la mitad de la convergencia y es la diferencia entre el rumbo ortodrómico y el loxodrómico.</li>
+<li>La <b>ortodrómica</b> siempre está más cerca del polo que la loxodrómica.</li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Proyección</th><th>Escala</th><th>Convergencia en la carta</th><th>Uso</th></tr></thead><tbody>
+<tr><td><b>Mercator directa</b></td><td>Crece con la secante de la latitud</td><td>Cero: los meridianos son paralelos</td><td>Loxodrómica recta; zonas ecuatoriales</td></tr>
+<tr><td><b>Lambert cónica conforme</b></td><td>Exacta en los dos paralelos estándar</td><td>Constante: Δlongitud × sen(paralelo de origen)</td><td>Latitudes medias; cartas de ruta</td></tr>
+<tr><td><b>Estereográfica polar</b></td><td>Exacta en el polo</td><td>Igual a la Δlongitud</td><td>Zonas polares; navegación con cuadrícula</td></tr></tbody></table></div>
+<p>Una proyección es <b>conforme</b> cuando conserva los ángulos; es la condición básica para navegar.</p>`},
+{t:'Navegación a estima, magnetismo y tiempo',h:`<ul>
+<li><b>Regla del 1 en 60</b>: 1 NM de desviación a 60 NM equivale a 1° de error.<ul><li>Error de derrota = desviación × 60 / distancia recorrida.</li><li>Ángulo para volver a la derrota en el destino = error de derrota + desviación × 60 / distancia que falta.</li></ul></li>
+<li><b>Triángulo de velocidades</b>: rumbo y TAS, más el viento, dan la derrota y la velocidad respecto al suelo (GS). La deriva es el ángulo entre el rumbo y la derrota.</li>
+<li><b>Magnetismo terrestre</b>: la <b>inclinación magnética</b> (<i>dip</i>) es máxima en los polos magnéticos. Allí la componente horizontal es tan débil que la brújula no sirve.<ul><li>Las <b>isógonas</b> unen puntos de igual variación; la <b>agónica</b> es la línea de variación cero; las <b>isoclinas</b> unen puntos de igual inclinación.</li></ul></li>
+<li><b>Tiempo</b>: 1 hora equivale a 15° de longitud. La hora media local (LMT) de un punto es la hora UTC más su longitud este (o menos su longitud oeste) en tiempo.<ul><li>Los <b>crepúsculos</b> civil, náutico y astronómico terminan con el sol a 6°, 12° y 18° por debajo del horizonte.</li><li>En latitudes altas, el crepúsculo dura más.</li></ul></li></ul>
+<div class="tip"><b>Ejemplo del 1 en 60</b>Tras 40 NM estás 4 NM a la derecha de la derrota y te quedan 60 NM.<ul><li>Error de derrota: 4 × 60 / 40 = 6°.</li><li>Para ir directo al destino, corriges 6° + 4 × 60 / 60 = <b>10° a la izquierda</b>.</li></ul></div>`}],
+q:[
+{q:"¿Cuál es el apartamiento de 10° de longitud a 60° N?",o:["300 NM","600 NM","520 NM","150 NM"],a:0,e:"600′ × cos 60° = 300 NM."},
+{q:"La convergencia entre dos meridianos es…",o:["Δlongitud × sen(latitud media)","Δlongitud × cos(latitud media)","Δlatitud × sen(longitud)","Siempre cero"],a:0,e:"Es máxima en los polos y cero en el ecuador."},
+{q:"¿Cuánto vale el ángulo de conversión?",o:["La mitad de la convergencia","El doble de la convergencia","Igual a la convergencia","La variación magnética"],a:0,e:"Es la diferencia entre el rumbo ortodrómico y el loxodrómico."},
+{q:"En la proyección de Mercator directa, la loxodrómica es…",o:["Una recta","Una curva hacia el polo","Un círculo","No se puede dibujar"],a:0,e:"Los meridianos son paralelos."},
+{q:"¿Dónde es exacta la escala de la Lambert cónica conforme?",o:["En los dos paralelos estándar","En el ecuador","En el polo","En toda la carta"],a:0,e:"Entre ellos es algo menor y fuera de ellos, algo mayor."},
+{q:"¿Qué proyección se usa en navegación polar?",o:["La estereográfica polar","La Mercator directa","La Lambert","La gnomónica ecuatorial"],a:0,e:"Su convergencia en la carta es igual a la Δlongitud."},
+{q:"Tras 30 NM estás 3 NM desviado. ¿Cuál es el error de derrota?",o:["6°","3°","10°","1°"],a:0,e:"3 × 60 / 30 = 6°."},
+{q:"¿Dónde es máxima la inclinación magnética?",o:["En los polos magnéticos","En el ecuador magnético","En la agónica","En España"],a:0,e:"Allí la brújula no sirve."},
+{q:"¿Con el sol a cuántos grados bajo el horizonte termina el crepúsculo civil?",o:["6°","12°","18°","0°"],a:0,e:"El náutico termina a 12° y el astronómico a 18°."},
+{q:"¿A cuánto tiempo equivalen 30° de longitud?",o:["2 horas","30 minutos","1 hora","4 horas"],a:0,e:"15° = 1 hora."}]},
+
+{id:'a062',c:'062',t:'Radionavegación',en:'Radio Navigation',s:'ILS, VOR y DME, radar primario y secundario, GNSS y navegación basada en prestaciones (PBN)',pp:['m6'],les:[
+{t:'El ILS y las radioayudas clásicas',h:`<p><b>ILS</b> (sistema de aterrizaje por instrumentos):</p><ul>
+<li>El <b>localizador</b> (LOC) da el guiado lateral. Trabaja en VHF, de 108,10 a 111,95 MHz, en las décimas impares.<ul><li>Cobertura: 25 NM dentro de ±10° del eje y 17 NM hasta ±35°.</li><li>La aguja llega a tope con unos <b>2,5°</b> de desviación.</li></ul></li>
+<li>La <b>senda de planeo</b> (GS) da el guiado vertical. Trabaja en UHF (329-335 MHz), emparejada con el localizador.<ul><li>Suele ser de <b>3°</b>, con cobertura de 10 NM.</li><li>La aguja llega a tope con unos <b>0,7°</b>.</li><li>Existen <b>sendas falsas</b> por encima, hacia 6° y 9°.</li></ul></li></ul>
+<div class="scroll"><table class="stack"><thead><tr><th>Radiobaliza</th><th>Tono</th><th>Luz</th></tr></thead><tbody>
+<tr><td>Exterior (OM)</td><td>400 Hz, rayas</td><td>Azul</td></tr>
+<tr><td>Intermedia (MM)</td><td>1.300 Hz, puntos y rayas</td><td>Ámbar</td></tr>
+<tr><td>Interior (IM)</td><td>3.000 Hz, puntos</td><td>Blanca</td></tr></tbody></table></div>
+<p>Hoy muchas radiobalizas se sustituyen por un DME.</p>
+<p><b>Categorías de aproximación ILS:</b></p><ul>
+<li><b>CAT I</b>: altura de decisión (DH) de 200 ft o más y RVR de 550 m o más.</li>
+<li><b>CAT II</b>: DH de 100 ft o más y RVR de 300 m o más.</li>
+<li><b>CAT III</b>: DH inferior a 100 ft o sin DH, con aterrizaje automático.</li></ul>
+<p><b>Otras radioayudas:</b></p><ul>
+<li><b>VOR</b>: el normal tiene un error de unos ±5°; el Doppler (DVOR) es más preciso.</li>
+<li><b>DME</b>: trabaja en UHF (962-1.213 MHz). Mide el tiempo que tarda la señal en ir y volver.</li></ul>`},
+{t:'Radar, GNSS y navegación basada en prestaciones',h:`<ul>
+<li><b>Radar primario</b>: emite un pulso y recibe el eco. No necesita la colaboración del avión, pero no da su identidad ni su altitud.</li>
+<li><b>Radar secundario</b> (SSR): interroga en <b>1.030 MHz</b> y el transpondedor responde en <b>1.090 MHz</b>, con el código (modo A) y la altitud (modo C). El modo S añade una dirección única y el intercambio de datos.</li>
+<li><b>Radar meteorológico</b>: suele trabajar en banda X. Detecta la <b>precipitación</b>, no las nubes ni la turbulencia en aire claro.<ul><li>El color rojo o magenta indica precipitación intensa.</li><li>La lluvia fuerte <b>atenúa</b> la señal, así que detrás puede haber más tormenta de la que se ve.</li><li>La inclinación de la antena (<i>tilt</i>) se ajusta según la altitud.</li></ul></li></ul>
+<p><b>GNSS:</b></p><ul>
+<li>El GPS tiene al menos <b>24 satélites</b> en 6 planos orbitales, a unos 20.200 km de altura.</li>
+<li>El mayor error es el <b>ionosférico</b>; también hay errores de reloj, de efemérides y por reflexiones (multitrayecto).</li>
+<li>El <b>RAIM</b> comprueba la integridad en el propio receptor.</li>
+<li>El <b>SBAS</b> corrige la señal con satélites; en Europa es <b>EGNOS</b>. El <b>GBAS</b> lo hace con estaciones en tierra.</li></ul>
+<p><b>PBN</b> (navegación basada en prestaciones):</p><ul>
+<li><b>RNAV X</b>: precisión de X NM el 95 % del tiempo. Por ejemplo, RNAV 5 en ruta y RNAV 1 en SID y STAR.</li>
+<li><b>RNP X</b>: lo mismo, pero además el avión <b>vigila y avisa</b> si no cumple la precisión (vigilancia y alerta a bordo).</li>
+<li><b>Aproximaciones RNP APCH</b>:<ul><li><b>LNAV</b>: solo guiado lateral.</li><li><b>LNAV/VNAV</b>: guiado vertical barométrico.</li><li><b>LPV</b>: guiado vertical por SBAS, con mínimos parecidos a un ILS CAT I.</li></ul></li></ul>`}],
+q:[
+{q:"¿En qué frecuencias trabaja el localizador del ILS?",o:["De 108,10 a 111,95 MHz, en décimas impares","De 118 a 136 MHz","De 329 a 335 MHz","De 962 a 1.213 MHz"],a:0,e:"La senda de planeo trabaja en UHF (329-335 MHz)."},
+{q:"¿Con cuánta desviación llega a tope la aguja de la senda de planeo?",o:["Unos 0,7°","Unos 2,5°","10°","5°"],a:0,e:"La del localizador llega a tope con unos 2,5°."},
+{q:"¿Qué radiobaliza suena a 400 Hz con rayas y luz azul?",o:["La exterior (OM)","La intermedia (MM)","La interior (IM)","La del DME"],a:0,e:"La intermedia es ámbar a 1.300 Hz; la interior, blanca a 3.000 Hz."},
+{q:"¿Cuál es la DH mínima de una aproximación ILS CAT I?",o:["200 ft","100 ft","50 ft","0 ft"],a:0,e:"Con RVR de 550 m o más."},
+{q:"¿Dónde aparecen las sendas falsas del ILS?",o:["Por encima de la senda real, hacia 6° y 9°","Por debajo","A los lados","No existen"],a:0,e:"Hay que interceptar la senda desde abajo."},
+{q:"¿En qué frecuencia responde el transpondedor?",o:["1.090 MHz","1.030 MHz","121,5 MHz","406 MHz"],a:0,e:"El radar interroga en 1.030 MHz."},
+{q:"¿Qué detecta el radar meteorológico?",o:["La precipitación","La turbulencia en aire claro","La ceniza volcánica","Las nubes sin lluvia"],a:0,e:"La lluvia fuerte atenúa la señal."},
+{q:"¿Cuál es la mayor fuente de error del GPS?",o:["La ionosfera","El reloj del receptor","La luna","La temperatura de cabina"],a:0,e:"El SBAS ayuda a corregirla."},
+{q:"¿Qué diferencia hay entre RNP y RNAV?",o:["La RNP incluye vigilancia y alerta a bordo","La RNAV es más precisa","La RNP no usa GPS","No hay diferencia"],a:0,e:"El avión avisa si no cumple la precisión."},
+{q:"¿Qué es EGNOS?",o:["El sistema SBAS europeo","Un radar de aproximación","Un tipo de DME","Un satélite de comunicaciones"],a:0,e:"Permite aproximaciones LPV."}]},
+
+{id:'a070',c:'070',t:'Procedimientos operacionales',en:'Operational Procedures',s:'Operador y manuales, MEL, RVSM, EDTO, deshielo, mercancías peligrosas y estado de la pista',pp:['m11'],les:[
+{t:'El operador, sus manuales y las operaciones especiales',h:`<ul>
+<li><b>AOC</b> (certificado de operador aéreo): lo necesita una compañía para hacer transporte comercial.</li>
+<li><b>Manual de operaciones</b>: parte A (general), parte B (cada tipo de avión), parte C (rutas y aeródromos) y parte D (formación).</li>
+<li><b>MMEL y MEL</b>: la MMEL es la lista maestra de equipo mínimo, del fabricante. La <b>MEL</b> es la del operador, nunca menos restrictiva que la MMEL. Indica con qué equipos averiados se puede despachar el avión y con qué condiciones.</li>
+<li><b>CDL</b>: lista de desviaciones de configuración, por ejemplo una pieza exterior que falta.</li>
+<li><b>RVSM</b>: entre <b>FL290 y FL410</b> la separación vertical es de 1.000 ft. Exige:<ul><li>dos sistemas independientes de medida de altitud;</li><li>un avisador de altitud;</li><li>un piloto automático que mantenga la altitud;</li><li>un transpondedor con informe de altitud.</li></ul></li>
+<li><b>EDTO / ETOPS</b>: los bimotores que vuelan a más de <b>60 minutos</b> (a velocidad con un motor) de un aeródromo adecuado necesitan una aprobación especial, por ejemplo de 120 o 180 minutos.</li>
+<li><b>Operaciones con baja visibilidad</b> (LVO): se requieren aprobación, formación y aeropuerto con procedimientos de baja visibilidad (LVP) activos.</li>
+<li><b>Deshielo y antihielo en tierra</b>:<ul><li>Los fluidos <b>tipo I</b> son naranjas y casi no protegen.</li><li>Los <b>tipo II y IV</b> son espesos; el IV es verde y protege más tiempo.</li><li>El <b>tiempo de protección</b> (<i>holdover time</i>) empieza al comenzar la última aplicación.</li><li>Antes de despegar se hace una inspección: las alas tienen que estar limpias (concepto de avión limpio).</li></ul></li></ul>`},
+{t:'Mercancías peligrosas, seguridad y estado de la pista',h:`<p><b>Mercancías peligrosas</b> (Anexo 18 y Doc 9284 de la OACI): se dividen en <b>9 clases</b>.</p><ol>
+<li>Explosivos.</li><li>Gases.</li><li>Líquidos inflamables.</li><li>Sólidos inflamables.</li><li>Sustancias comburentes y peróxidos.</li><li>Sustancias tóxicas e infecciosas.</li><li>Material radiactivo.</li><li>Corrosivos.</li><li>Mercancías peligrosas varias, por ejemplo baterías de litio.</li></ol>
+<p>El comandante recibe el <b>NOTOC</b>, el aviso escrito de las mercancías peligrosas a bordo.</p>
+<p><b>Seguridad (security)</b>:</p><ul>
+<li>La puerta de la cabina de vuelo está reforzada.</li>
+<li>Ante una interferencia ilícita se pone el transpondedor en <b>7500</b>.</li>
+<li>Los pasajeros problemáticos se gestionan según el Convenio de Tokio.</li></ul>
+<p><b>Evacuación</b>: para certificar el avión se demuestra que se puede evacuar a todos en <b>90 segundos</b> con la mitad de las salidas.</p>
+<p><b>Estado de la pista con el formato global</b> (GRF):</p><ul>
+<li>Se usa la matriz <b>RCAM</b>, que da a cada tercio de la pista un código <b>RWYCC de 6 a 0</b>.</li>
+<li>6 es pista seca; 5, mojada o con escarcha; los códigos más bajos indican agua estancada, nieve o hielo; 0 es frenado nulo.</li>
+<li>Se comunica en el informe RCR o SNOWTAM.</li></ul>
+<p><b>Otros procedimientos</b>:</p><ul>
+<li><b>Vaciado de combustible</b> (<i>fuel jettison</i>): sirve para bajar al peso máximo de aterrizaje.</li>
+<li><b>Escape de cizalladura</b>: potencia máxima y cabeceo hasta el sacudidor de palanca o la actitud recomendada, sin cambiar la configuración.</li>
+<li><b>Impacto con aves</b>: hay que notificarlo y, a veces, revisar el motor.</li></ul>`}],
+q:[
+{q:"¿Qué parte del manual de operaciones trata de cada tipo de avión?",o:["La parte B","La parte A","La parte C","La parte D"],a:0,e:"La A es general, la C rutas y aeródromos, la D formación."},
+{q:"¿Cómo debe ser la MEL del operador?",o:["Igual de restrictiva o más que la MMEL","Menos restrictiva que la MMEL","Igual a la CDL","Opcional"],a:0,e:"Se basa en la MMEL del fabricante."},
+{q:"¿Entre qué niveles se aplica la RVSM?",o:["FL290 y FL410","FL100 y FL245","FL410 y FL600","FL195 y FL290"],a:0,e:"Con 1.000 ft de separación vertical."},
+{q:"¿A partir de cuántos minutos de un aeródromo adecuado necesita un bimotor aprobación EDTO/ETOPS?",o:["60 minutos","30 minutos","120 minutos","180 minutos"],a:0,e:"Después se aprueban, por ejemplo, 120 o 180 minutos."},
+{q:"¿Qué fluido de deshielo es verde y protege más tiempo?",o:["El tipo IV","El tipo I","El tipo II","El tipo III naranja"],a:0,e:"El tipo I es naranja y casi no protege."},
+{q:"¿Cuándo empieza el tiempo de protección (holdover time)?",o:["Al comenzar la última aplicación del fluido","Al terminar el deshielo","Al rodar","Al despegar"],a:0,e:"Si se supera, hay que repetir el tratamiento."},
+{q:"¿En cuántas clases se dividen las mercancías peligrosas?",o:["9","5","12","3"],a:0,e:"La clase 7 es el material radiactivo."},
+{q:"¿Qué documento informa al comandante de las mercancías peligrosas a bordo?",o:["El NOTOC","El NOTAM","La MEL","El plan de vuelo"],a:0,e:"Notification To Captain."},
+{q:"En el formato GRF, ¿qué código RWYCC tiene una pista seca?",o:["6","0","3","10"],a:0,e:"De 6 (seca) a 0 (frenado nulo)."},
+{q:"¿En cuánto tiempo hay que demostrar que se puede evacuar el avión para certificarlo?",o:["90 segundos","3 minutos","30 segundos","5 minutos"],a:0,e:"Con la mitad de las salidas disponibles."}]},
+
+{id:'a081',c:'081',t:'Principios de vuelo',en:'Principles of Flight',s:'Alta velocidad, ala en flecha, estabilidad, control, aeroelasticidad y VMCA',pp:['m2'],les:[
+{t:'Aerodinámica de alta velocidad',h:`<ul>
+<li><b>Número de Mach</b>: TAS dividida por la velocidad del sonido.<ul><li>Subsónico: menos de 0,75.</li><li>Transónico: de 0,75 a 1,2.</li><li>Supersónico: más de 1,2.</li></ul></li>
+<li><b>Mach crítico</b> (Mcrit): el Mach de vuelo al que el aire alcanza Mach 1 en algún punto del ala, normalmente en el extradós.</li>
+<li>Por encima del Mcrit aparece una <b>onda de choque</b>, la resistencia de onda sube de golpe (<b>Mach de divergencia</b>) y la capa límite se separa detrás del choque, provocando sacudidas (<i>buffet</i>).</li>
+<li><b>Mach tuck</b>: al acercarse a Mach alto, el centro de presiones se mueve hacia atrás y el morro tiende a bajar. Lo corrige el <b>Mach trimmer</b>.</li>
+<li><b>Ala en flecha</b>: retrasa el Mcrit, porque el ala solo «ve» la componente de la velocidad perpendicular al borde de ataque. Sus inconvenientes son:<ul><li>flujo hacia la punta del ala, que provoca pérdida en las puntas y encabritamiento (<i>pitch-up</i>);</li><li>menos sustentación a baja velocidad;</li><li>tendencia al <b>balanceo holandés</b>.</li></ul></li>
+<li>Para frenar el flujo hacia las puntas se usan <b>generadores de vórtices</b>, vallas de ala (<i>fences</i>) y <i>dientes de perro</i>.</li>
+<li><b>Perfiles supercríticos</b>: tienen el extradós más plano, lo que retrasa y debilita la onda de choque.</li>
+<li><b>Esquina del ataúd</b> (<i>coffin corner</i>): a gran altitud, la velocidad de pérdida con sacudidas por baja velocidad y el límite de Mach (sacudidas por alta velocidad) se juntan.</li></ul>`},
+{t:'Estabilidad, control y motor crítico',h:`<ul>
+<li><b>Estabilidad estática longitudinal</b>: el CG debe estar por delante del <b>punto neutro</b>. La distancia entre ambos es el <b>margen estático</b>: cuanto mayor, más estable y más pesado de manejar.</li>
+<li><b>Estabilidad dinámica</b>:<ul><li>El <b>fugoide</b> es una oscilación larga de velocidad y altura.</li><li>El <b>balanceo holandés</b> es una oscilación de guiñada y alabeo. Se produce cuando la estabilidad lateral es fuerte respecto a la direccional y lo corrige el amortiguador de guiñada.</li><li>La <b>inestabilidad en espiral</b> aparece en el caso contrario: estabilidad direccional fuerte y lateral débil.</li></ul></li>
+<li><b>Guiñada adversa</b>: el alerón que baja crea más resistencia. Se reduce con alerones <b>diferenciales</b> (el que sube se mueve más) o <b>Frise</b>, y con spoilers.</li>
+<li><b>Inversión de mando</b>: a alta velocidad, el alerón puede torcer el ala y producir el efecto contrario. Por eso se usan alerones interiores y spoilers a alta velocidad.</li>
+<li><b>Flameo</b> (<i>flutter</i>): una vibración aeroelástica que se amplifica y puede romper la estructura. Se previene con <b>contrapesos</b> (equilibrado másico) en las superficies de mando.</li>
+<li><b>Aletas</b> (<i>tabs</i>):<ul><li>De compensación: quitan la fuerza en los mandos.</li><li>Servoaletas: mueven la superficie.</li><li>Aletas de equilibrado: ayudan a mover la superficie.</li><li>Aletas antiequilibrado: aumentan la fuerza en el mando.</li></ul></li></ul>
+<p><b>Bimotor con un motor parado:</b></p><ul>
+<li>Con hélices que giran en sentido horario vistas desde atrás, el <b>motor crítico es el izquierdo</b>: si falla, el factor P del derecho tiene más brazo y la guiñada es mayor.</li>
+<li><b>VMCA</b> es la velocidad mínima de control con el motor crítico parado, un máximo de <b>5° de alabeo</b> hacia el motor que funciona y la potencia máxima en el otro.</li>
+<li>La VMCA aumenta con el CG atrasado, con más potencia en el motor bueno y con menos altitud densidad.</li></ul>`}],
+q:[
+{q:"¿Qué es el Mach crítico?",o:["El Mach de vuelo al que el aire alcanza Mach 1 en algún punto del ala","Mach 1","La VNE","El Mach máximo operativo"],a:0,e:"A partir de él aparecen las ondas de choque."},
+{q:"¿Para qué sirve el ala en flecha?",o:["Para retrasar el Mach crítico","Para aumentar la sustentación a baja velocidad","Para reducir el balanceo holandés","Para mejorar la pérdida en las puntas"],a:0,e:"Tiene inconvenientes: pérdida en las puntas y balanceo holandés."},
+{q:"¿Qué es el Mach tuck?",o:["La tendencia a bajar el morro a Mach alto","La pérdida a baja velocidad","Un tipo de flameo","Una oscilación de guiñada"],a:0,e:"Se corrige con el Mach trimmer."},
+{q:"¿Qué ventaja tiene un perfil supercrítico?",o:["Retrasa y debilita la onda de choque","Aumenta el Mcrit hasta 2","Reduce el peso","Elimina el balanceo holandés"],a:0,e:"Tiene el extradós más plano."},
+{q:"Para que haya estabilidad longitudinal, el CG debe estar…",o:["Por delante del punto neutro","Por detrás del punto neutro","En el punto neutro","En el borde de salida"],a:0,e:"La distancia entre ambos es el margen estático."},
+{q:"¿Cuándo aparece el balanceo holandés?",o:["Cuando la estabilidad lateral es fuerte respecto a la direccional","Cuando la estabilidad direccional es fuerte respecto a la lateral","Con el CG adelantado","Solo en monomotores"],a:0,e:"El caso contrario da inestabilidad en espiral."},
+{q:"¿Cómo se previene el flameo?",o:["Con contrapesos en las superficies de mando","Con más potencia","Con flaps","Con aletas antiequilibrado"],a:0,e:"El equilibrado másico evita la vibración."},
+{q:"¿Qué es la inversión de mando de alerones?",o:["Que el ala se tuerce y el alerón produce el efecto contrario","Que los cables están cruzados","La guiñada adversa","La pérdida en las puntas"],a:0,e:"A alta velocidad se usan alerones interiores y spoilers."},
+{q:"Con hélices que giran en sentido horario vistas desde atrás, ¿cuál es el motor crítico?",o:["El izquierdo","El derecho","Los dos por igual","Depende del viento"],a:0,e:"Si falla, el factor P del derecho tiene más brazo."},
+{q:"¿Qué hace aumentar la VMCA?",o:["Un CG atrasado","Un CG adelantado","Menos potencia en el motor bueno","Más altitud densidad"],a:0,e:"Con el CG atrás, el timón de dirección tiene menos brazo."}]},
+
+{id:'a090',c:'090',t:'Comunicaciones',en:'Communications',s:'Autorizaciones IFR, informes de posición, fallo de comunicaciones IFR, HF y datalink',pp:['m9'],les:[
+{t:'Comunicaciones IFR',h:`<p><b>Autorización IFR</b>: para colacionarla, recuerda <b>CRAFT</b>:</p><ul>
+<li><b>C</b>learance limit: límite de la autorización, normalmente el destino.</li>
+<li><b>R</b>oute: ruta, por ejemplo la SID.</li>
+<li><b>A</b>ltitude: altitud o nivel inicial.</li>
+<li><b>F</b>requency: frecuencia de salida.</li>
+<li><b>T</b>ransponder: código.</li></ul>
+<p class="ph">Echo Charlie Alfa Bravo Charlie, cleared to Valencia, Sopet two Bravo departure, climb flight level one two zero, squawk four five two one.</p>
+<ul>
+<li><b>Informe de posición</b> (donde no hay radar): indicativo, posición, hora, nivel, siguiente posición con hora estimada y el punto significativo siguiente.</li>
+<li><b>Instrucciones de nivel</b>: «climb flight level two four zero»; «descend to altitude three thousand feet, QNH one zero one three». Si te dicen «when ready», eliges tú cuándo empezar.</li>
+<li><b>Espera</b> (<i>holding</i>): «hold at ROTUN, as published, expect further clearance at one five three zero».</li>
+<li><b>Aproximación</b>: «cleared ILS approach runway two five»; «report established on the localizer».</li>
+<li><b>Velocidad</b>: «reduce speed to one eight zero knots»; «no speed restrictions».</li>
+<li><b>RVSM</b>: un avión sin aprobación lo dice con «negative RVSM».</li>
+<li><b>TCAS</b>: «TCAS RA» cuando empiezas la maniobra y «clear of conflict, returning to flight level…» al terminar.</li></ul>`},
+{t:'Fallo de comunicaciones IFR, HF y datalink',h:`<p><b>Fallo de radio en IFR</b> (SERA y OACI):</p><ol>
+<li>Pon el transpondedor en <b>7600</b>.</li>
+<li><b>En VMC:</b> sigue en VMC, aterriza en el aeródromo adecuado más cercano y notifica tu llegada.</li>
+<li><b>En IMC, si no estás bajo vigilancia radar:</b> mantén el último nivel y la última velocidad asignados, o la altitud mínima de vuelo si es mayor, durante <b>20 minutos</b> desde que alcanzas ese nivel o desde que no puedes notificar en un punto de notificación obligatorio. Después, sigue el nivel y la velocidad del plan de vuelo.</li>
+<li><b>En IMC, si estás bajo vigilancia radar:</b> el plazo es de <b>7 minutos</b> desde que pones 7600 o desde el último punto de notificación previsto, lo que ocurra después.</li>
+<li>Ve a la radioayuda o el punto de la aproximación y empieza a descender a la hora prevista de aproximación (EAT), o lo más cerca posible de ella si no la tienes, a la hora estimada de llegada (ETA).</li>
+<li>Aterriza, si es posible, en los <b>30 minutos</b> siguientes a la ETA o a la EAT.</li></ol>
+<p><b>HF</b> (de 3 a 30 MHz):</p><ul>
+<li>Llega muy lejos porque la onda rebota en la ionosfera. Se usa en zonas oceánicas.</li>
+<li>Las frecuencias más bajas van mejor de noche y las altas, de día.</li>
+<li>Con <b>SELCAL</b> el avión no tiene que escuchar continuamente: suena un aviso cuando le llaman.</li></ul>
+<p><b>Datalink</b>:</p><ul>
+<li><b>CPDLC</b>: mensajes de texto entre piloto y controlador. Se responden con WILCO, UNABLE o STANDBY.</li>
+<li><b>ACARS</b>: mensajes con la compañía.</li>
+<li>Por satélite (SATCOM) se puede usar voz y datos en zonas sin cobertura VHF.</li></ul>
+<p><b>Mensajes y frecuencias especiales</b>:</p><ul>
+<li><b>Mensajes de urgencia y socorro</b>: los ves en Comunicaciones del PPL; son iguales en IFR. Si recibes un MAYDAY de otro avión y nadie contesta, retransmítelo con «MAYDAY RELAY».</li>
+<li><b>VOLMET</b>: emisión continua de METAR y TAF, en VHF o HF.</li></ul>`}],
+q:[
+{q:"En CRAFT, ¿qué significa la «C»?",o:["Clearance limit: límite de la autorización","Callsign","Climb","Contact"],a:0,e:"Clearance limit, Route, Altitude, Frequency, Transponder."},
+{q:"El controlador dice «climb FL240 when ready». ¿Qué significa?",o:["Que puedes empezar a subir cuando quieras","Que subas inmediatamente","Que esperes autorización","Que subas a 2.400 ft"],a:0,e:"Cuando empieces, debes notificarlo si te lo piden."},
+{q:"¿Qué dices al empezar una maniobra por un RA del TCAS?",o:["TCAS RA","MAYDAY","Unable, traffic","Climbing for traffic"],a:0,e:"Al terminar: «clear of conflict, returning to…»."},
+{q:"Fallo de radio en IMC bajo vigilancia radar. ¿Cuánto mantienes el último nivel y la última velocidad?",o:["7 minutos","20 minutos","30 minutos","1 hora"],a:0,e:"Sin vigilancia radar son 20 minutos."},
+{q:"Con fallo de radio en IFR, ¿en qué plazo debes aterrizar si es posible?",o:["En los 30 minutos siguientes a la ETA o la EAT","En 1 hora","Inmediatamente","No hay plazo"],a:0,e:"Para que el controlador pueda proteger tu llegada."},
+{q:"Con fallo de radio en VMC, ¿qué haces?",o:["Sigues en VMC, aterrizas en el aeródromo adecuado más cercano y notificas tu llegada","Mantienes el plan IFR siempre","Pones 7700 y subes","Haces una espera indefinida"],a:0,e:"Y pones el transpondedor en 7600."},
+{q:"¿Por qué llega tan lejos la radio HF?",o:["Porque rebota en la ionosfera","Porque viaja en línea recta","Porque usa satélites","Porque tiene mucha potencia"],a:0,e:"Se usa en zonas oceánicas."},
+{q:"¿Para qué sirve el SELCAL?",o:["Para avisar al avión cuando le llaman en HF","Para cifrar mensajes","Para medir la distancia","Para el ILS"],a:0,e:"Así no hay que escuchar el ruido de la HF continuamente."},
+{q:"¿Qué es el CPDLC?",o:["Comunicaciones por mensajes de texto entre piloto y controlador","Un tipo de radar","El sistema de mensajes con la compañía","Un modo del transpondedor"],a:0,e:"El ACARS es para mensajes con la compañía."},
+{q:"Recibes un MAYDAY de otro avión al que nadie contesta. ¿Qué haces?",o:["Retransmitirlo con «MAYDAY RELAY»","Ignorarlo","Ponerte en 7700","Cambiar de frecuencia"],a:0,e:"Y sigues las instrucciones del controlador."}]}
+];
+const modById=id=>MODS.find(x=>x.id===id)||ENGM.find(x=>x.id===id)||ATPL.find(x=>x.id===id);
 function render(){
   try{
     ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,sim:vSim,simrun:vSimRun,eng:vEng,engoral:vEngOral,elpo:vElpo,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
