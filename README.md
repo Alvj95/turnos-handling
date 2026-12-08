@@ -4,6 +4,11 @@ App web/móvil (PWA) de calendario de turnos para el personal de handling del ae
 
 **Abrir la app:** https://alvj95.github.io/turnos-handling/
 
+## Curso de piloto
+
+App de estudio (PPL y ATPL, tests tipo AESA, inglés ELP y simulador): https://alvj95.github.io/turnos-handling/curso/  
+Se instala igual: en Android, menú ⋮ → **Instalar app**; en iPhone, Safari → **Compartir** → **Añadir a pantalla de inicio**. Funciona sin conexión.
+
 ## Instalar
 
 - **Android**: descarga [TurnosHandling.apk](https://alvj95.github.io/turnos-handling/TurnosHandling.apk) desde el teléfono (también está en **Releases**), ábrelo y permite instalar apps de origen desconocido. Para actualizar, descarga e instala la nueva versión encima.
