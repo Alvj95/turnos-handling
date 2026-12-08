@@ -183,6 +183,28 @@ canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;backgroun
 #gpop .gph{display:flex;align-items:center;gap:8px;font-size:1.05em;color:var(--blue)}#gpop .gph b{flex:1}
 #gpop .gpx{border:0;background:var(--line);color:var(--ink);border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
 #gpop p{margin:8px 0 2px;line-height:1.5}
+.fig0{text-align:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;margin:12px 0}.fig0 figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+.fx{background:var(--tip);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:1.05em;text-align:center;font-variant-numeric:tabular-nums}
+ol.paso{counter-reset:ps;list-style:none;padding-left:0}ol.paso>li{counter-increment:ps;position:relative;padding:4px 0 6px 40px;margin:0 0 4px}
+ol.paso>li::before{content:counter(ps);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--card);font-weight:700;display:grid;place-items:center;font-size:15px}
+details.try{border:1px solid var(--line);background:var(--card);border-radius:12px;margin:8px 0;padding:0 14px}
+details.try summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}details.try summary::after{content:' · Ver solución';font-weight:400;color:var(--blue);font-size:.9em}
+details.try[open] summary::after{content:''}details.try p{margin:0 0 12px;padding:10px 12px;background:var(--okbg);border-radius:10px}
+.welcome{background:var(--okbg);border-color:transparent}
+.card.next{border:2px solid var(--blue)}.nxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.btn.big1{min-height:58px;font-size:19px;margin:12px 0 10px}
+.hsec{margin:22px 0 8px}
+ol.route{list-style:none;padding:0;margin:0 0 8px;position:relative}
+ol.route li{position:relative}ol.route li:not(:last-child)::after{content:'';position:absolute;left:31px;top:58px;bottom:-6px;width:3px;background:var(--line)}
+ol.route li.ok:not(:last-child)::after{background:var(--ok)}
+ol.route button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px;color:var(--ink);font:inherit;cursor:pointer;position:relative;z-index:1}
+ol.route li.cur button{border:2px solid var(--blue);box-shadow:0 4px 14px #1d4f9122}
+.rdot{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 19px "Barlow Condensed",sans-serif;background:var(--tip);color:var(--blue)}
+ol.route li.ok .rdot{background:var(--ok);color:var(--card)}ol.route li.cur .rdot{background:var(--blue);color:var(--card)}
+.rtx{flex:1;display:flex;flex-direction:column;gap:2px}.rtx>span{font-size:14px;color:var(--mut)}.rtx .meter{margin-top:6px}
+ol.route li.ok .rtx b{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;min-height:96px}
+.tile .tic{font-size:24px}.tile span:last-child{font-size:13px;color:var(--mut)}.tile:disabled{opacity:.5}
 .why{background:var(--okbg);border-radius:16px;padding:12px 14px;margin:10px 0 14px;border-left:5px solid var(--ok)}
 .why .wh{font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.3px;color:var(--ok);margin-bottom:4px;text-transform:uppercase}
 .why p{margin:6px 0}.why .ej{color:var(--mut)}.why .ej b{color:var(--ink)}
@@ -231,7 +253,6 @@ nav.bot button.on{color:var(--blue);font-weight:600}
 <button data-v="tests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Tests</button>
 <button data-v="eng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Inglés</button>
 <button data-v="sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 13h5l2-2 2 2 2-2 2 2h5"/><path d="M12 3v3"/></svg>Simulador</button>
-<button data-v="espana"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16l20-6-3-2-6 2-6-5-2 1 4 6-5 2-2-1-1 1z"/><path d="M3 21h18"/></svg>Requisitos</button>
 </nav>
 <script>
 {
@@ -782,6 +803,368 @@ const MODS=[
 {q:"Para llevar pasajeros con PPL necesitas haber hecho en los últimos 90 días:",o:["3 despegues y 3 aterrizajes","1 vuelo de 1 hora","10 despegues y aterrizajes","Un examen con instructor"],a:0,e:"Experiencia reciente: 3 despegues y 3 aterrizajes como piloto a los mandos en los 90 días previos."},
 {q:"¿Cuánto tiempo es válida la habilitación SEP?",o:["24 meses","12 meses","Indefinida","5 años"],a:0,e:"La habilitación de clase SEP se revalida cada 24 meses."}
 ]},
+{id:'mb',t:'Mates y física desde cero',s:'Repaso muy despacio, como si fuera la primera vez: números, fracciones, porcentajes, ecuaciones, unidades y física',les:[
+{t:'Antes de empezar: cómo usar este repaso',h:`<p>Si hace años que no tocas las matemáticas, es <b>normal no acordarse</b>. Aquí no hace falta que sepas nada: empezamos desde lo más básico y cada lección se apoya en la anterior.</p>
+<div class="tip"><b>Cada lección tiene siempre lo mismo:</b>
+<ul style="margin:4px 0 0"><li>✈️ <b>Para qué te sirve</b> en el avión.</li><li>🧩 <b>La idea</b>, explicada con cosas de la vida diaria.</li><li>👣 <b>Un ejemplo resuelto paso a paso</b>, sin saltarse nada.</li><li>⚠️ <b>El error típico</b> que comete casi todo el mundo.</li><li>✍️ <b>Prueba tú</b>: pequeños ejercicios. Piensa la respuesta y luego toca «Ver solución».</li></ul></div>
+<h3>Consejos para que se te quede</h3>
+<ol class="paso"><li><b>Ten papel y boli al lado.</b> Las matemáticas se aprenden haciendo, no solo leyendo.</li>
+<li><b>Una lección al día basta.</b> 15–20 minutos con calma valen más que 3 horas un domingo.</li>
+<li><b>Si algo no lo entiendes, toca la palabra subrayada</b> para ver qué significa, o vuelve a la lección anterior.</li>
+<li><b>Haz los «Prueba tú» antes de mirar la solución.</b> Equivocarse es parte de aprender: así el cerebro lo recuerda mejor.</li></ol>
+<h3>Los símbolos que vas a ver</h3>
+<div class="scroll"><table><thead><tr><th>Símbolo</th><th>Se lee</th><th>Ejemplo</th></tr></thead><tbody>
+<tr><td>+</td><td>más (sumar)</td><td>3 + 2 = 5</td></tr>
+<tr><td>−</td><td>menos (restar)</td><td>7 − 4 = 3</td></tr>
+<tr><td>× o ·</td><td>por (multiplicar)</td><td>4 × 3 = 12</td></tr>
+<tr><td>÷ o /</td><td>entre (dividir)</td><td>12 ÷ 4 = 3</td></tr>
+<tr><td>≈</td><td>aproximadamente</td><td>1 kt ≈ 1,85 km/h</td></tr>
+<tr><td>x² (al cuadrado)</td><td>x por sí mismo</td><td>5² = 5 × 5 = 25</td></tr>
+<tr><td>√ (raíz cuadrada)</td><td>¿qué número por sí mismo da esto?</td><td>√25 = 5</td></tr>
+<tr><td>%</td><td>por ciento</td><td>10 % = 10 de cada 100</td></tr></tbody></table></div>
+<div class="tip"><b>En España los decimales van con coma</b>: 2,5 es «dos y medio». El punto se usa para separar miles: 3.000 es «tres mil». En los manuales en inglés es al revés (2.5 y 3,000), ¡ojo!</div>`},
+
+{t:'Las operaciones y el orden en que se hacen',h:`<p>✈️ <b>Para qué te sirve:</b> todas las fórmulas de vuelo mezclan sumas, restas, multiplicaciones y divisiones. Si las haces en distinto orden, sale otro resultado.</p>
+<h3>🧩 La idea</h3>
+<p>Cuando en una cuenta hay varias operaciones, <b>no se hacen de izquierda a derecha sin más</b>. Hay un orden fijo, como al vestirse: primero los calcetines y después los zapatos.</p>
+<ol class="paso"><li><b>Paréntesis</b> ( ) — lo de dentro, lo primero.</li><li><b>Potencias y raíces</b> (x², √).</li><li><b>Multiplicaciones y divisiones</b>, de izquierda a derecha.</li><li><b>Sumas y restas</b>, de izquierda a derecha.</li></ol>
+<h3>👣 Ejemplo resuelto paso a paso</h3>
+<p><b>Calcula 2 + 3 × 4</b></p>
+<ol class="paso"><li>¿Hay paréntesis? No. ¿Potencias? No.</li><li>¿Multiplicaciones? Sí: 3 × 4 = <b>12</b>. Ahora queda 2 + 12.</li><li>Sumas: 2 + 12 = <b>14</b>.</li></ol>
+<p>Si lo hubieras hecho de izquierda a derecha (2 + 3 = 5; 5 × 4 = 20) te daría 20, que está <b>mal</b>.</p>
+<p><b>Ejemplo de aviación:</b> llevas 40 litros y gastas 25 litros por hora durante 1,5 horas. ¿Cuánto te queda? → 40 − 25 × 1,5</p>
+<ol class="paso"><li>Primero la multiplicación: 25 × 1,5 = <b>37,5</b> litros gastados.</li><li>Después la resta: 40 − 37,5 = <b>2,5 litros</b>. ¡Muy justo! (luego verás que hay que llevar reserva).</li></ol>
+<h3>Los números negativos</h3>
+<p>Piensa en el termómetro: por debajo de 0 °C las temperaturas son negativas. En altura hace frío: a 10.000 ft suele haber unos <b>−5 °C</b>.</p>
+<ul><li>Si estás a <b>−5 °C</b> y la temperatura sube 8 grados: −5 + 8 = <b>3 °C</b>.</li><li>Si estás a 3 °C y baja 10 grados: 3 − 10 = <b>−7 °C</b>.</li><li>La <b>diferencia</b> entre 15 °C y −5 °C es 15 − (−5) = 15 + 5 = <b>20 grados</b>. Restar un negativo es como sumar.</li></ul>
+<h3>Decimales</h3>
+<ul><li>Para <b>multiplicar por 10, 100, 1.000</b> corre la coma 1, 2 o 3 lugares a la <b>derecha</b>: 2,5 × 100 = 250.</li><li>Para <b>dividir entre 10, 100, 1.000</b> córrela a la <b>izquierda</b>: 250 ÷ 100 = 2,5.</li></ul>
+<div class="warn"><b>⚠️ Error típico</b>Hacer las sumas antes que las multiplicaciones. Cuando dudes, pon paréntesis para dejar claro qué va primero: 2 + (3 × 4).</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. 10 − 2 × 3 = ?</summary><p>Primero 2 × 3 = 6. Luego 10 − 6 = <b>4</b>.</p></details>
+<details class="try"><summary>2. (10 − 2) × 3 = ?</summary><p>Primero el paréntesis: 10 − 2 = 8. Luego 8 × 3 = <b>24</b>. ¡Mira cómo cambia con los paréntesis!</p></details>
+<details class="try"><summary>3. Hay 12 °C en el suelo y la temperatura baja 18 grados. ¿Qué temperatura hay arriba?</summary><p>12 − 18 = <b>−6 °C</b>.</p></details>
+<details class="try"><summary>4. 0,75 × 100 = ?</summary><p>Corre la coma dos lugares a la derecha: <b>75</b>.</p></details>`},
+
+{t:'Fracciones sin miedo',h:`<p>✈️ <b>Para qué te sirve:</b> el indicador de combustible marca ¼, ½, ¾… Y muchas preguntas de examen hablan de «la mitad», «un tercio» o «tres cuartos».</p>
+<h3>🧩 La idea: una pizza</h3>
+<p>Una fracción es <b>un trozo de algo</b>. Se escribe con dos números:</p>
+<div class="fx">3/4 → <b>3</b> trozos que coges, de <b>4</b> en que has cortado la pizza</div>
+<ul><li>El de <b>abajo</b> (denominador) dice <b>en cuántos trozos iguales</b> se corta.</li><li>El de <b>arriba</b> (numerador) dice <b>cuántos trozos coges</b>.</li></ul>
+<figure class="fig0"><svg viewBox="0 0 300 90" width="300" style="max-width:100%"><g style="stroke:var(--ink);stroke-width:2">
+<circle cx="45" cy="45" r="35" style="fill:var(--card)"/><path d="M45 45V10A35 35 0 0 1 80 45Z" style="fill:var(--blue)"/><path d="M45 10v70M10 45h70" style="fill:none"/>
+<circle cx="150" cy="45" r="35" style="fill:var(--card)"/><path d="M150 45V10A35 35 0 0 1 150 80Z" style="fill:var(--blue)"/><path d="M150 10v70" style="fill:none"/>
+<circle cx="255" cy="45" r="35" style="fill:var(--card)"/><path d="M255 45V10A35 35 0 1 1 220 45Z" style="fill:var(--blue)"/><path d="M255 10v70M220 45h70" style="fill:none"/></g></svg>
+<figcaption>¼ (un cuarto) · ½ (la mitad) · ¾ (tres cuartos)</figcaption></figure>
+<h3>👣 Calcular una fracción de un número</h3>
+<p><b>¿Cuánto son 3/4 de un depósito de 160 litros?</b></p>
+<ol class="paso"><li><b>Divide entre el de abajo</b> para saber cuánto es un trozo: 160 ÷ 4 = <b>40 litros</b> cada cuarto.</li><li><b>Multiplica por el de arriba</b> para coger los trozos que te piden: 40 × 3 = <b>120 litros</b>.</li></ol>
+<h3>Pasar una fracción a decimal</h3>
+<p>Una fracción es simplemente una división: <b>3/4 = 3 ÷ 4 = 0,75</b>. Estas conviene sabérselas de memoria:</p>
+<div class="scroll"><table><thead><tr><th>Fracción</th><th>Decimal</th><th>Porcentaje</th></tr></thead><tbody>
+<tr><td>1/2</td><td>0,5</td><td>50 %</td></tr><tr><td>1/4</td><td>0,25</td><td>25 %</td></tr><tr><td>3/4</td><td>0,75</td><td>75 %</td></tr><tr><td>1/3</td><td>0,33…</td><td>33 %</td></tr><tr><td>1/5</td><td>0,2</td><td>20 %</td></tr><tr><td>1/10</td><td>0,1</td><td>10 %</td></tr><tr><td>1/8</td><td>0,125</td><td>12,5 %</td></tr></tbody></table></div>
+<h3>Fracciones iguales</h3>
+<p>1/2 de pizza es lo mismo que 2/4 o 4/8: has comido lo mismo, solo que en trozos más pequeños. Si <b>multiplicas o divides arriba y abajo por el mismo número</b>, la fracción no cambia: 6/8 = 3/4 (dividiendo los dos entre 2).</p>
+<h3>Sumar fracciones</h3>
+<ol class="paso"><li>Si tienen el <b>mismo número abajo</b>, suma los de arriba: 1/4 + 2/4 = <b>3/4</b>.</li><li>Si no, conviértelas para que tengan el mismo abajo: 1/2 + 1/4 → 1/2 es 2/4 → 2/4 + 1/4 = <b>3/4</b>.</li></ol>
+<div class="warn"><b>⚠️ Error típico</b>Sumar los de abajo: 1/2 + 1/4 NO es 2/6. Los de abajo dicen el tamaño de los trozos; solo se suman trozos del mismo tamaño.</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. ¿Cuánto es 1/4 de 200?</summary><p>200 ÷ 4 = <b>50</b>.</p></details>
+<details class="try"><summary>2. ¿Cuánto es 2/3 de 90?</summary><p>90 ÷ 3 = 30 (un tercio). 30 × 2 = <b>60</b>.</p></details>
+<details class="try"><summary>3. El depósito tiene 120 L y marca ½. ¿Cuántos litros hay?</summary><p>La mitad de 120 = <b>60 litros</b>.</p></details>
+<details class="try"><summary>4. 1/2 + 1/4 = ?</summary><p>1/2 = 2/4. Entonces 2/4 + 1/4 = <b>3/4</b> (o 0,75).</p></details>`},
+
+{t:'Porcentajes de verdad',h:`<p>✈️ <b>Para qué te sirve:</b> la reserva de combustible, la pendiente de una pista, el peso que puedes cargar o el resultado de tus exámenes (se aprueba con un 75 %).</p>
+<h3>🧩 La idea</h3>
+<p><b>«Por ciento» significa «de cada 100»</b>. Un 20 % de descuento: de cada 100 € te quitan 20. Un 75 % en el examen: de cada 100 preguntas aciertas 75.</p>
+<h3>El truco del 10 %</h3>
+<p>Calcular el <b>10 %</b> es facilísimo: <b>quita un cero</b> o corre la coma un lugar a la izquierda.</p>
+<ul><li>10 % de 350 = <b>35</b></li><li>10 % de 48 = <b>4,8</b></li></ul>
+<p>A partir del 10 % sacas casi todos:</p>
+<div class="scroll"><table><thead><tr><th>Quieres</th><th>Cómo</th><th>Ejemplo con 240</th></tr></thead><tbody>
+<tr><td>10 %</td><td>quita un cero</td><td>24</td></tr><tr><td>5 %</td><td>la mitad del 10 %</td><td>12</td></tr><tr><td>20 %</td><td>10 % × 2</td><td>48</td></tr><tr><td>15 %</td><td>10 % + 5 %</td><td>24 + 12 = 36</td></tr><tr><td>25 %</td><td>la cuarta parte (÷ 4)</td><td>60</td></tr><tr><td>50 %</td><td>la mitad</td><td>120</td></tr><tr><td>1 %</td><td>quita dos ceros</td><td>2,4</td></tr></tbody></table></div>
+<h3>👣 Los tres tipos de pregunta</h3>
+<p><b>A) ¿Cuánto es el 30 % de 150 litros?</b></p>
+<ol class="paso"><li>10 % de 150 = 15.</li><li>30 % = 3 veces el 10 % = 15 × 3 = <b>45 litros</b>.</li></ol>
+<p><b>B) Has acertado 15 de 20 preguntas. ¿Qué porcentaje es?</b></p>
+<ol class="paso"><li>Divide la parte entre el total: 15 ÷ 20 = 0,75.</li><li>Multiplica por 100: 0,75 × 100 = <b>75 %</b>. ¡Aprobado justo!</li></ol>
+<p><b>C) Necesitas el viaje más un 30 % de reserva. El viaje gasta 60 L. ¿Cuánto cargas?</b></p>
+<ol class="paso"><li>El 30 % de 60 = 18 L.</li><li>Súmalo: 60 + 18 = <b>78 L</b>.</li><li>Atajo: «subir un 30 %» es multiplicar por 1,30 → 60 × 1,3 = 78.</li></ol>
+<div class="warn"><b>⚠️ Error típico</b>Pensar que subir un 10 % y luego bajar un 10 % te deja igual. 100 + 10 % = 110; 110 − 10 % = 99. ¡No es 100! Cada porcentaje se calcula sobre el número que tienes en ese momento.</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. ¿Cuánto es el 10 % de 90?</summary><p><b>9</b>.</p></details>
+<details class="try"><summary>2. ¿Cuánto es el 25 % de 80 kg?</summary><p>La cuarta parte: 80 ÷ 4 = <b>20 kg</b>.</p></details>
+<details class="try"><summary>3. Aciertas 18 de 24 preguntas. ¿Apruebas (75 %)?</summary><p>18 ÷ 24 = 0,75 → <b>75 %</b>. Sí, justo.</p></details>
+<details class="try"><summary>4. Un curso cuesta 8.000 € y sube un 5 %. ¿Nuevo precio?</summary><p>10 % = 800, 5 % = 400. 8.000 + 400 = <b>8.400 €</b>.</p></details>`},
+
+{t:'La regla de tres',h:`<p>✈️ <b>Para qué te sirve:</b> es la herramienta que más vas a usar. «Si en 1 hora gasto 30 litros, ¿cuánto gasto en 2 horas y 20 minutos?». Todo eso es una regla de tres.</p>
+<h3>🧩 La idea</h3>
+<p>Tienes una pareja de datos que conoces y quieres saber el dato que falta de otra pareja. Como cuando cocinas: «si para 4 personas uso 200 g de arroz, ¿cuánto uso para 6?».</p>
+<h3>👣 Regla de tres directa (más → más)</h3>
+<p><b>El avión gasta 30 litros en 60 minutos. ¿Cuánto gasta en 40 minutos?</b></p>
+<ol class="paso"><li><b>Escribe lo que sabes</b> en dos filas, cada cosa en su columna:<div class="fx">60 min → 30 L<br>40 min → <b>x</b> L</div></li>
+<li><b>Pregúntate:</b> si vuelo menos tiempo, ¿gasto menos? Sí → es <b>directa</b>.</li>
+<li><b>Multiplica en cruz</b> y divide por el que queda: x = 40 × 30 ÷ 60.</li>
+<li>Calcula: 40 × 30 = 1.200; 1.200 ÷ 60 = <b>20 litros</b>.</li></ol>
+<p><b>Truco mental:</b> pasa primero a «1 unidad». 30 L en 60 min → <b>0,5 L por minuto</b>. En 40 min: 40 × 0,5 = 20 L. Así casi nunca te equivocas.</p>
+<h3>👣 Regla de tres inversa (más → menos)</h3>
+<p><b>A 100 kt tardas 60 minutos. ¿Cuánto tardas a 120 kt?</b></p>
+<ol class="paso"><li>Pregúntate: si voy <b>más rápido</b>, ¿tardo <b>más</b>? No, tardo <b>menos</b> → es <b>inversa</b>.</li>
+<li>En la inversa se multiplica en línea (lo de la misma fila) y se divide: x = 100 × 60 ÷ 120.</li>
+<li>100 × 60 = 6.000; 6.000 ÷ 120 = <b>50 minutos</b>.</li></ol>
+<p>Comprueba siempre con sentido común: ir más rápido → menos tiempo. 50 &lt; 60 ✓.</p>
+<div class="warn"><b>⚠️ Error típico</b>Usar la directa cuando es inversa. Antes de calcular, di en voz alta: «si esto sube, ¿aquello sube o baja?».</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. En 2 horas gastas 50 litros. ¿Cuánto en 3 horas?</summary><p>Por hora: 50 ÷ 2 = 25 L. En 3 h: 25 × 3 = <b>75 L</b>.</p></details>
+<details class="try"><summary>2. Recorres 90 NM en 45 minutos. ¿Cuántas NM en 1 hora?</summary><p>En 1 min: 90 ÷ 45 = 2 NM. En 60 min: 2 × 60 = <b>120 NM</b> (vas a 120 kt).</p></details>
+<details class="try"><summary>3. Entre 2 personas revisáis el avión en 30 min. ¿Y entre 3? (inversa)</summary><p>Más personas → menos tiempo. 2 × 30 ÷ 3 = <b>20 minutos</b>.</p></details>`},
+
+{t:'Ecuaciones: despejar la x',h:`<p>✈️ <b>Para qué te sirve:</b> las fórmulas de aviación (distancia = velocidad × tiempo, peso, centrado…) muchas veces te dan el resultado y te piden uno de los datos. Tendrás que «despejar».</p>
+<h3>🧩 La idea: una balanza</h3>
+<p>Una ecuación es una <b>balanza equilibrada</b>: lo de la izquierda del «=» pesa lo mismo que lo de la derecha. La <b>x</b> es una caja con un peso que no conoces.</p>
+<figure class="fig0"><svg viewBox="0 0 300 120" width="300" style="max-width:100%"><g style="stroke:var(--ink);stroke-width:2;fill:none"><path d="M150 25v80M110 105h80M40 40h220"/><path d="M40 40l-20 40h40zM260 40l-20 40h40z"/></g>
+<rect x="15" y="58" width="22" height="22" rx="3" style="fill:var(--mag)"/><text x="26" y="74" text-anchor="middle" style="fill:#fff;font:700 14px sans-serif">x</text>
+<rect x="40" y="62" width="18" height="18" rx="3" style="fill:var(--blue)"/><text x="49" y="75" text-anchor="middle" style="fill:#fff;font:700 11px sans-serif">5</text>
+<rect x="245" y="58" width="30" height="22" rx="3" style="fill:var(--blue)"/><text x="260" y="74" text-anchor="middle" style="fill:#fff;font:700 13px sans-serif">12</text></svg>
+<figcaption>x + 5 = 12. Si quitas 5 de los dos lados, sigue equilibrada: x = 7.</figcaption></figure>
+<p><b>La regla de oro:</b> puedes hacer lo que quieras, <b>siempre que lo hagas en los dos lados</b>. Así la balanza no se descompensa.</p>
+<p>En la práctica se resume así:</p>
+<ul><li>Lo que está <b>sumando</b> pasa al otro lado <b>restando</b> (y al revés).</li><li>Lo que está <b>multiplicando</b> pasa al otro lado <b>dividiendo</b> (y al revés).</li></ul>
+<h3>👣 Ejemplos paso a paso</h3>
+<p><b>x + 5 = 12</b></p><ol class="paso"><li>El 5 está sumando → pasa restando: x = 12 − 5.</li><li><b>x = 7</b>. Comprueba: 7 + 5 = 12 ✓.</li></ol>
+<p><b>3x = 24</b> (3x significa 3 × x)</p><ol class="paso"><li>El 3 está multiplicando → pasa dividiendo: x = 24 ÷ 3.</li><li><b>x = 8</b>. Comprueba: 3 × 8 = 24 ✓.</li></ol>
+<p><b>2x + 4 = 20</b></p><ol class="paso"><li>Primero aparta lo que suma: 2x = 20 − 4 = 16.</li><li>Luego lo que multiplica: x = 16 ÷ 2 = <b>8</b>.</li><li>Comprueba: 2 × 8 + 4 = 20 ✓.</li></ol>
+<h3>👣 Despejar una fórmula de vuelo</h3>
+<p>La fórmula es <b>distancia = velocidad × tiempo</b>. Te dan distancia (150 NM) y velocidad (100 kt). ¿Tiempo?</p>
+<ol class="paso"><li>Escribe: 150 = 100 × t.</li><li>El 100 multiplica a t → pasa dividiendo: t = 150 ÷ 100.</li><li><b>t = 1,5 horas</b> = 1 h 30 min.</li></ol>
+<div class="warn"><b>⚠️ Error típico</b>Pasar un número al otro lado sin cambiarle la operación (que lo que suma pase sumando). Comprueba siempre sustituyendo tu resultado en la ecuación original.</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. x − 4 = 10</summary><p>El 4 resta → pasa sumando: x = 10 + 4 = <b>14</b>.</p></details>
+<details class="try"><summary>2. 5x = 45</summary><p>x = 45 ÷ 5 = <b>9</b>.</p></details>
+<details class="try"><summary>3. 4x + 2 = 30</summary><p>4x = 28 → x = <b>7</b>.</p></details>
+<details class="try"><summary>4. Consumo = litros ÷ horas. Gastas 25 L/h y tienes 100 L. ¿Cuántas horas puedes volar?</summary><p>25 = 100 ÷ h → h = 100 ÷ 25 = <b>4 horas</b> (sin contar la reserva).</p></details>`},
+
+{t:'Potencias, raíces y números muy grandes',h:`<p>✈️ <b>Para qué te sirve:</b> la sustentación depende de la velocidad <b>al cuadrado</b>, Pitágoras usa raíces y en física salen números enormes o diminutos.</p>
+<h3>🧩 Potencias: multiplicar un número por sí mismo</h3>
+<ul><li><b>5²</b> («cinco al cuadrado») = 5 × 5 = <b>25</b>. Se llama «cuadrado» porque es el área de un cuadrado de lado 5.</li><li><b>2³</b> («dos al cubo») = 2 × 2 × 2 = <b>8</b>.</li><li><b>10⁴</b> = 10 × 10 × 10 × 10 = 10.000 (un 1 con 4 ceros).</li></ul>
+<div class="warn"><b>⚠️ Error típico</b>Pensar que 5² es 5 × 2 = 10. ¡No! Es 5 × 5 = 25. El numerito pequeño dice cuántas veces se repite el número.</div>
+<h3>¿Por qué importa en vuelo?</h3>
+<p>La sustentación y la resistencia crecen con la <b>velocidad al cuadrado</b>. Si vas al <b>doble</b> de velocidad, la fuerza no es el doble: es <b>2² = 4 veces</b> más. Si vas al triple, 3² = <b>9 veces</b> más.</p>
+<h3>🧩 Raíz cuadrada: el camino de vuelta</h3>
+<p>La raíz cuadrada (√) responde a: «¿<b>qué número multiplicado por sí mismo</b> da esto?».</p>
+<ul><li>√25 = 5, porque 5 × 5 = 25.</li><li>√100 = 10, porque 10 × 10 = 100.</li><li>√2.500 = 50.</li></ul>
+<p>Cuadrados que conviene saber: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.</p>
+<h3>👣 Estimar una raíz que no es exacta</h3>
+<p><b>¿Cuánto es √50?</b></p>
+<ol class="paso"><li>Busca los cuadrados que la rodean: 49 (7²) y 64 (8²).</li><li>50 está muy cerca de 49 → √50 es un poco más de 7: <b>≈ 7,1</b>.</li></ol>
+<h3>Números muy grandes o muy pequeños</h3>
+<p>En vez de escribir 300.000.000, se escribe <b>3 × 10⁸</b> (un 3 seguido de 8 ceros). Y 0,001 es <b>10⁻³</b> (el signo menos significa «dividir»).</p>
+<p>Los prefijos que verás:</p>
+<ul><li><b>k</b> (kilo) = mil: 1 km = 1.000 m.</li><li><b>M</b> (mega) = un millón: 1 MHz = 1.000.000 Hz.</li><li><b>h</b> (hecto) = cien: 1 hPa = 100 Pa.</li><li><b>m</b> (mili) = una milésima: 1 mm = 0,001 m.</li></ul>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. 7² = ?</summary><p>7 × 7 = <b>49</b>.</p></details>
+<details class="try"><summary>2. √81 = ?</summary><p><b>9</b>, porque 9 × 9 = 81.</p></details>
+<details class="try"><summary>3. Si vuelas a 1,5 veces la velocidad, ¿cuánto aumenta la resistencia?</summary><p>1,5² = 1,5 × 1,5 = <b>2,25 veces</b> (más del doble).</p></details>
+<details class="try"><summary>4. ¿Cuántos Hz son 118 MHz?</summary><p>118 × 1.000.000 = <b>118.000.000 Hz</b>.</p></details>`},
+
+{t:'Unidades y cómo convertirlas',h:`<p>✈️ <b>Para qué te sirve:</b> en aviación se mezclan unidades: altura en <b>pies</b>, velocidad en <b>nudos</b>, distancia en <b>millas náuticas</b>, peso en <b>kg o libras</b>, combustible en <b>litros o galones</b>. Convertir bien evita errores graves.</p>
+<h3>Las unidades de aviación</h3>
+<div class="scroll"><table><thead><tr><th>Qué</th><th>Unidad</th><th>Equivale a</th><th>Para estimar de cabeza</th></tr></thead><tbody>
+<tr><td>Altura</td><td>pie (ft)</td><td>0,3048 m</td><td>m = ft × 0,3 · ft = m × 3,3</td></tr>
+<tr><td>Distancia</td><td>milla náutica (NM)</td><td>1,852 km</td><td>km ≈ NM × 2 (un poco menos)</td></tr>
+<tr><td>Velocidad</td><td>nudo (kt)</td><td>1,852 km/h</td><td>km/h ≈ kt × 2 (un poco menos)</td></tr>
+<tr><td>Peso</td><td>libra (lb)</td><td>0,454 kg</td><td>kg ≈ lb ÷ 2,2</td></tr>
+<tr><td>Combustible</td><td>galón USA (USG)</td><td>3,785 L</td><td>L ≈ USG × 4 (un poco menos)</td></tr>
+<tr><td>Presión</td><td>hectopascal (hPa)</td><td>= milibar</td><td>1013 hPa al nivel del mar</td></tr></tbody></table></div>
+<h3>🧩 El método infalible</h3>
+<p>Para convertir, <b>multiplica o divide por la equivalencia</b>. Para saber cuál de las dos, piensa: <b>¿el número tiene que salir más grande o más pequeño?</b></p>
+<ul><li>Un metro es más grande que un pie → <b>en metros sale un número más pequeño</b>.</li><li>Una milla náutica es más grande que un km → <b>en km sale un número más grande</b>.</li></ul>
+<h3>👣 Ejemplo paso a paso</h3>
+<p><b>Vuelas a 3.000 ft. ¿Cuántos metros son?</b></p>
+<ol class="paso"><li>1 ft = 0,3 m (aprox.). Los metros son más grandes → el número debe salir <b>más pequeño</b>.</li><li>Multiplica: 3.000 × 0,3 = <b>900 m</b> (exacto: 914 m).</li></ol>
+<p><b>La pista mide 1.200 m. ¿Cuántos pies son?</b></p>
+<ol class="paso"><li>Los pies son más pequeños → el número debe salir <b>más grande</b>.</li><li>Multiplica por 3,3: 1.200 × 3,3 ≈ <b>3.960 ft</b>.</li></ol>
+<h3>⏱️ Las horas NO son decimales normales</h3>
+<p>Una hora tiene <b>60</b> minutos, no 100. Por eso:</p>
+<ul><li>1,5 h = 1 h y <b>media</b> = 1 h <b>30 min</b> (no 1 h 50 min).</li><li>0,25 h = un cuarto de hora = <b>15 min</b>.</li><li>0,1 h = <b>6 min</b> (porque 60 × 0,1 = 6).</li><li>Para pasar decimales de hora a minutos: <b>multiplica por 60</b>. 0,4 h × 60 = <b>24 min</b>.</li><li>Para pasar minutos a horas: <b>divide entre 60</b>. 45 min ÷ 60 = <b>0,75 h</b>.</li></ul>
+<div class="warn"><b>⚠️ Error típico</b>Leer 1,5 h como «1 hora y 50 minutos». Es 1 hora y 30 minutos. Y al sumar horas: 1 h 40 min + 0 h 30 min = 2 h 10 min (no 1 h 70 min).</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. 100 kt, ¿cuántos km/h son aprox.?</summary><p>100 × 1,85 ≈ <b>185 km/h</b>.</p></details>
+<details class="try"><summary>2. 50 NM, ¿cuántos km?</summary><p>50 × 1,85 ≈ <b>93 km</b>.</p></details>
+<details class="try"><summary>3. 2,25 h, ¿cuántas horas y minutos?</summary><p>0,25 × 60 = 15 → <b>2 h 15 min</b>.</p></details>
+<details class="try"><summary>4. 40 USG, ¿cuántos litros?</summary><p>40 × 3,785 ≈ <b>151 L</b>.</p></details>`},
+
+{t:'Velocidad, distancia, tiempo y combustible',h:`<p>✈️ <b>Para qué te sirve:</b> es el cálculo principal de la navegación: ¿cuánto tardo?, ¿a qué hora llego?, ¿me llega el combustible?</p>
+<h3>🧩 La idea: el triángulo</h3>
+<figure class="fig0"><svg viewBox="0 0 220 150" width="220" style="max-width:100%"><path d="M110 10L205 140H15Z" style="fill:var(--tip);stroke:var(--blue);stroke-width:3"/><path d="M50 95h120M110 95v45" style="stroke:var(--blue);stroke-width:3"/>
+<text x="110" y="78" text-anchor="middle" style="fill:var(--ink);font:700 26px sans-serif">D</text><text x="72" y="128" text-anchor="middle" style="fill:var(--ink);font:700 24px sans-serif">V</text><text x="148" y="128" text-anchor="middle" style="fill:var(--ink);font:700 24px sans-serif">T</text></svg>
+<figcaption>Tapa con el dedo lo que buscas y mira lo que queda.</figcaption></figure>
+<ul><li>¿Buscas la <b>distancia</b>? Tapa D → quedan V y T juntas: <b>D = V × T</b>.</li><li>¿Buscas el <b>tiempo</b>? Tapa T → D encima de V: <b>T = D ÷ V</b>.</li><li>¿Buscas la <b>velocidad</b>? Tapa V → D encima de T: <b>V = D ÷ T</b>.</li></ul>
+<p>Con nudos y millas náuticas todo encaja: 1 kt = 1 NM por hora. Si vas a <b>120 kt</b>, recorres <b>120 NM en una hora</b>, es decir <b>2 NM cada minuto</b>.</p>
+<h3>👣 Ejemplo completo de un vuelo</h3>
+<p><b>Vas de un aeródromo a otro a 90 NM. Tu velocidad respecto al suelo es 120 kt, sales a las 10:15 y el avión gasta 30 L/h. ¿Cuánto tardas, a qué hora llegas y cuánto combustible gastas?</b></p>
+<ol class="paso"><li><b>Tiempo:</b> T = D ÷ V = 90 ÷ 120 = 0,75 h.</li><li><b>A minutos:</b> 0,75 × 60 = <b>45 minutos</b>. (O con el truco: 120 kt = 2 NM/min → 90 ÷ 2 = 45 min.)</li><li><b>Hora de llegada:</b> 10:15 + 45 min = <b>11:00</b>.</li><li><b>Combustible:</b> 30 L/h × 0,75 h = <b>22,5 L</b>.</li><li><b>Con reserva</b> (por ejemplo 30 minutos más = 15 L): 22,5 + 15 = <b>37,5 L</b> como mínimo.</li></ol>
+<h3>El viento lo cambia todo</h3>
+<p>Lo que importa para el tiempo es la <b>velocidad respecto al suelo</b> (GS), no la del anemómetro.</p>
+<ul><li>Vuelas a 100 kt con <b>20 kt de viento de cara</b> → avanzas a 100 − 20 = <b>80 kt</b> sobre el suelo.</li><li>Con <b>20 kt de viento de cola</b> → 100 + 20 = <b>120 kt</b>.</li></ul>
+<div class="warn"><b>⚠️ Error típico</b>Usar la velocidad del anemómetro en vez de la velocidad respecto al suelo, o mezclar minutos y horas en la misma cuenta. Pasa todo a horas, o todo a minutos, antes de calcular.</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. A 90 kt, ¿cuánto tardas en 30 NM?</summary><p>90 kt = 1,5 NM/min. 30 ÷ 1,5 = <b>20 minutos</b>.</p></details>
+<details class="try"><summary>2. En 40 minutos recorres 80 NM. ¿Velocidad?</summary><p>2 NM/min → × 60 = <b>120 kt</b>.</p></details>
+<details class="try"><summary>3. Gastas 24 L/h. ¿Cuánto en 1 h 15 min?</summary><p>1 h 15 min = 1,25 h. 24 × 1,25 = <b>30 L</b>.</p></details>
+<details class="try"><summary>4. Velocidad 110 kt, viento de cara 15 kt. ¿Velocidad respecto al suelo?</summary><p>110 − 15 = <b>95 kt</b>.</p></details>`},
+
+{t:'Ángulos, triángulos y el truco del reloj',h:`<p>✈️ <b>Para qué te sirve:</b> los rumbos se dan en grados, el viento cruzado se calcula con ángulos y las distancias en línea recta con triángulos.</p>
+<h3>🧩 Los grados y la brújula</h3>
+<p>Una vuelta completa son <b>360°</b>. En aviación los rumbos se cuentan desde el norte, girando como las agujas del reloj:</p>
+<ul><li><b>000°</b> (o 360°) norte · <b>090°</b> este · <b>180°</b> sur · <b>270°</b> oeste.</li><li><b>El rumbo contrario</b> (para volver): suma 180° (o resta si te pasas de 360). Vas al 060° → vuelves al 240°. Vas al 300° → vuelves al 120°.</li></ul>
+<h3>🧩 Pitágoras: la distancia en línea recta</h3>
+<p>En un triángulo con una <b>esquina recta</b> (90°), el lado largo se calcula así:</p>
+<div class="fx">lado largo² = lado 1² + lado 2²</div>
+<p><b>Vuelas 30 NM al norte y luego 40 NM al este. ¿A qué distancia en línea recta estás del punto de salida?</b></p>
+<ol class="paso"><li>Eleva al cuadrado cada lado: 30² = 900 y 40² = 1.600.</li><li>Súmalos: 900 + 1.600 = 2.500.</li><li>Haz la raíz: √2.500 = <b>50 NM</b>.</li></ol>
+<p>Truco: el triángulo <b>3-4-5</b> (y sus múltiplos 6-8-10, 30-40-50) sale mucho en los exámenes.</p>
+<h3>🧩 Seno y coseno sin miedo</h3>
+<p>Imagina el viento como una flecha que llega torcida a la pista. Una parte te empuja <b>de lado</b> (viento cruzado) y otra parte <b>de frente</b> (viento de cara). El <b>seno</b> y el <b>coseno</b> solo dicen <b>qué parte</b> va a cada lado según el ángulo.</p>
+<h3>⏰ El truco del reloj (para el viento cruzado)</h3>
+<p>Piensa en el ángulo entre el viento y la pista como <b>minutos de un reloj</b>:</p>
+<div class="scroll"><table><thead><tr><th>Ángulo</th><th>Como en el reloj</th><th>Parte del viento que es cruzado</th></tr></thead><tbody>
+<tr><td>15°</td><td>15 min = ¼ de hora</td><td>¼ (25 %)</td></tr><tr><td>30°</td><td>30 min = ½ hora</td><td>½ (50 %)</td></tr><tr><td>45°</td><td>45 min = ¾ de hora</td><td>¾ (75 %)</td></tr><tr><td>60° o más</td><td>una hora entera</td><td>todo (100 %)</td></tr></tbody></table></div>
+<p><b>Pista 09 (rumbo 090°). El viento viene del 120° con 20 kt. ¿Viento cruzado?</b></p>
+<ol class="paso"><li>Diferencia de ángulo: 120 − 90 = <b>30°</b>.</li><li>30° = media hora en el reloj → la mitad del viento.</li><li>Cruzado = 20 × ½ = <b>10 kt</b>.</li></ol>
+<p>(Con la calculadora: 20 × seno 30° = 20 × 0,5 = 10 kt. ¡El mismo resultado!)</p>
+<div class="warn"><b>⚠️ Error típico</b>Olvidar que el viento se da en dirección «de donde viene». Viento del 120° viene desde el sureste y sopla hacia el noroeste.</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. Vas al rumbo 045°. ¿Cuál es el rumbo para volver?</summary><p>45 + 180 = <b>225°</b>.</p></details>
+<details class="try"><summary>2. Lados de 6 y 8 NM con esquina recta. ¿Distancia directa?</summary><p>36 + 64 = 100 → √100 = <b>10 NM</b>.</p></details>
+<details class="try"><summary>3. Pista 27 (270°), viento del 300° con 16 kt. ¿Cruzado?</summary><p>Diferencia 30° → la mitad: <b>8 kt</b>.</p></details>
+<details class="try"><summary>4. Pista 18 (180°), viento del 225° con 20 kt. ¿Cruzado?</summary><p>Diferencia 45° → ¾: 20 × 0,75 = <b>15 kt</b>.</p></details>`},
+
+{t:'Física 1: fuerzas y flechas (vectores)',h:`<p>✈️ <b>Para qué te sirve:</b> un avión vuela porque hay cuatro fuerzas en equilibrio. Y el viento se suma a tu velocidad como una flecha.</p>
+<h3>🧩 Qué es una fuerza</h3>
+<p>Una fuerza es <b>un empujón o un tirón</b>. Para describirla no basta con decir «cuánto»: también hay que decir <b>hacia dónde</b>. Por eso se dibuja como una <b>flecha</b>: lo larga que es dice la fuerza y hacia dónde apunta dice la dirección. A esto se le llama <b>vector</b>.</p>
+<p>Las fuerzas se miden en <b>newtons (N)</b>. Para hacerte una idea: sostener una botella de 1 litro en la mano es aguantar unos <b>10 N</b>.</p>
+<h3>Las cuatro fuerzas del avión</h3>
+<figure class="fig0"><svg viewBox="0 0 300 200" width="300" style="max-width:100%"><g style="stroke-width:5;fill:none" stroke-linecap="round">
+<path d="M150 90V25M140 37l10-12 10 12" style="stroke:var(--ok)"/><path d="M150 110v65M140 163l10 12 10-12" style="stroke:var(--bad)"/><path d="M175 100h80M243 90l12 10-12 10" style="stroke:var(--blue)"/><path d="M125 100H45M57 90l-12 10 12 10" style="stroke:var(--mag)"/></g>
+<ellipse cx="150" cy="100" rx="38" ry="10" style="fill:var(--ink)"/>
+<text x="160" y="25" style="fill:var(--ok);font:700 14px sans-serif">Sustentación</text><text x="160" y="185" style="fill:var(--bad);font:700 14px sans-serif">Peso</text><text x="215" y="85" style="fill:var(--blue);font:700 14px sans-serif">Tracción</text><text x="20" y="85" style="fill:var(--mag);font:700 14px sans-serif">Resistencia</text></svg>
+<figcaption>Si cada flecha está compensada con la de enfrente, el avión vuela recto y a velocidad constante.</figcaption></figure>
+<ul><li><b>Sustentación</b> (arriba) contra <b>peso</b> (abajo).</li><li><b>Tracción</b> de la hélice (adelante) contra <b>resistencia</b> del aire (atrás).</li></ul>
+<p>Si la sustentación es mayor que el peso, el avión sube. Si la tracción es mayor que la resistencia, acelera.</p>
+<h3>🧩 Sumar flechas</h3>
+<ul><li><b>En la misma dirección</b>, se suman: 100 kt de avión + 20 kt de viento de cola = 120 kt.</li><li><b>En direcciones contrarias</b>, se restan: 100 kt − 20 kt de viento de cara = 80 kt.</li><li><b>En ángulo recto</b>, se usa Pitágoras: 40 N hacia un lado y 30 N hacia otro dan 50 N en diagonal.</li></ul>
+<h3>👣 Ejemplo: por qué el avión «va de lado»</h3>
+<ol class="paso"><li>Quieres ir al norte a 100 kt.</li><li>Sopla viento del oeste (te empuja hacia el este) a 20 kt.</li><li>Las dos flechas se suman: avanzas hacia el norte <b>y</b> te desplazas hacia el este. Tu camino real se tuerce.</li><li>Para ir recto, apuntas el morro un poco hacia el oeste, contra el viento. Esto es <b>corregir la deriva</b>.</li></ol>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. Si el peso es mayor que la sustentación, ¿qué hace el avión?</summary><p><b>Baja</b> (desciende).</p></details>
+<details class="try"><summary>2. Dos personas empujan un coche hacia delante con 300 N cada una. ¿Fuerza total?</summary><p>Misma dirección → se suman: <b>600 N</b>.</p></details>
+<details class="try"><summary>3. ¿Qué dos datos necesita un vector?</summary><p>El <b>tamaño</b> (cuánto) y la <b>dirección</b> (hacia dónde).</p></details>`},
+
+{t:'Física 2: movimiento, masa, peso y Newton',h:`<p>✈️ <b>Para qué te sirve:</b> entender por qué el avión tarda en acelerar en la pista, por qué en un viraje te sientes más pesado y qué es el factor de carga.</p>
+<h3>🧩 Velocidad y aceleración</h3>
+<ul><li><b>Velocidad:</b> cuánto avanzas en un tiempo (km/h, kt, m/s).</li><li><b>Aceleración:</b> cuánto <b>cambia</b> la velocidad cada segundo. Pisar el acelerador del coche es acelerar; frenar es acelerar al revés.</li></ul>
+<p>Si un avión pasa de 0 a 30 m/s en 15 segundos, gana 2 m/s cada segundo: su aceleración es <b>2 m/s²</b> («metros por segundo, cada segundo»).</p>
+<h3>🧩 Masa y peso no son lo mismo</h3>
+<ul><li><b>Masa</b> (kg): la cantidad de materia. Es la misma en la Tierra que en la Luna.</li><li><b>Peso</b> (N): la fuerza con la que la Tierra tira de esa masa. <b>Peso = masa × g</b>, con <b>g ≈ 9,81 m/s²</b> (para cuentas rápidas, 10).</li></ul>
+<p>Un avión de 1.000 kg pesa unos 1.000 × 10 = <b>10.000 N</b>. (En el día a día decimos «pesa 1.000 kilos», y no pasa nada, pero en física hay que distinguirlo.)</p>
+<h3>Las tres leyes de Newton</h3>
+<ol class="paso"><li><b>Inercia:</b> las cosas siguen como están (quietas o moviéndose recto) si nada las empuja. Por eso en el coche te vas hacia delante al frenar.</li>
+<li><b>Fuerza = masa × aceleración (F = m · a):</b> cuanta más masa, más fuerza hace falta para acelerarla. Un avión cargado tarda más en despegar.</li>
+<li><b>Acción y reacción:</b> si empujas algo, ese algo te empuja a ti igual. La hélice empuja el aire hacia atrás y el aire empuja el avión hacia delante.</li></ol>
+<h3>👣 Ejemplo con F = m · a</h3>
+<p><b>¿Qué fuerza hace falta para acelerar un avión de 800 kg a 2 m/s²?</b></p>
+<ol class="paso"><li>Escribe la fórmula: F = m × a.</li><li>Sustituye: F = 800 × 2.</li><li><b>F = 1.600 N</b>.</li></ol>
+<h3>El factor de carga (las «g»)</h3>
+<p>En un viraje, además del peso, el ala tiene que «tirar» del avión hacia el centro de la curva. Te sientes más pesado, como en una curva cerrada de una montaña rusa.</p>
+<ul><li>Vuelo recto: <b>1 g</b> (tu peso normal).</li><li>Viraje de 60° de inclinación: <b>2 g</b> (te sientes el doble de pesado y el ala sostiene el doble).</li></ul>
+<div class="warn"><b>⚠️ Error típico</b>Confundir kg (masa) con N (fuerza). Si una pregunta pide el peso «en newtons», multiplica los kg por 9,81 (o por 10 si te dejan aproximar).</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. ¿Cuánto pesa (en N) una persona de 70 kg? (usa g = 10)</summary><p>70 × 10 = <b>700 N</b>.</p></details>
+<details class="try"><summary>2. Un coche pasa de 0 a 20 m/s en 10 s. ¿Aceleración?</summary><p>20 ÷ 10 = <b>2 m/s²</b>.</p></details>
+<details class="try"><summary>3. ¿Qué ley explica que la hélice haga avanzar el avión?</summary><p>La <b>tercera</b>: acción y reacción.</p></details>`},
+
+{t:'Física 3: energía, trabajo y potencia',h:`<p>✈️ <b>Para qué te sirve:</b> entender que altura y velocidad se pueden intercambiar (como en un planeo), por qué frenar a más velocidad cuesta tanto y qué son los caballos del motor.</p>
+<h3>🧩 Energía: la capacidad de hacer algo</h3>
+<ul><li><b>Energía cinética</b> (de movimiento): la tiene todo lo que se mueve. <b>E = ½ · m · v²</b>.</li><li><b>Energía potencial</b> (de altura): la tiene todo lo que está arriba y puede caer. <b>E = m · g · h</b>.</li></ul>
+<p>Se miden en <b>julios (J)</b>.</p>
+<h3>👣 ¿Por qué la velocidad al cuadrado importa tanto?</h3>
+<p><b>Un avión aterriza a 60 kt y otro igual a 120 kt (el doble). ¿Cuánta más energía tiene que frenar el segundo?</b></p>
+<ol class="paso"><li>La energía va con <b>v²</b>.</li><li>Doble velocidad → 2² = <b>4 veces</b> más energía.</li><li>Necesita mucha más pista para parar. Por eso <b>aterrizar demasiado rápido es peligroso</b>.</li></ol>
+<h3>🧩 Cambiar altura por velocidad</h3>
+<p>Como en un tobogán: arriba estás quieto (mucha energía de altura) y abajo vas rápido (mucha energía de movimiento). La energía <b>no desaparece, se transforma</b>.</p>
+<ul><li>Si bajas el morro, pierdes altura y <b>ganas velocidad</b>.</li><li>Si subes el morro sin dar motor, ganas algo de altura pero <b>pierdes velocidad</b> (cuidado con la pérdida).</li><li>Sin motor, el avión <b>planea</b>: va gastando la energía de la altura para seguir avanzando.</li></ul>
+<h3>Trabajo y potencia</h3>
+<ul><li><b>Trabajo</b> = fuerza × distancia. Empujar un avión 10 m con 300 N = 3.000 J.</li><li><b>Potencia</b> = trabajo ÷ tiempo. Es <b>lo rápido</b> que haces el trabajo. Se mide en <b>vatios (W)</b> o en <b>caballos (CV o HP)</b>. 1 HP ≈ 746 W.</li><li>Una Cessna 172 tiene un motor de unos <b>160 HP</b>; un coche normal, de 100 a 150 CV.</li></ul>
+<div class="warn"><b>⚠️ Error típico</b>Pensar que a doble velocidad la energía es el doble. Es el <b>cuádruple</b>. Lo mismo ocurre con la sustentación y la resistencia.</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. Si triplicas la velocidad, ¿cuánto aumenta la energía cinética?</summary><p>3² = <b>9 veces</b>.</p></details>
+<details class="try"><summary>2. Se te para el motor a 3.000 ft. ¿De dónde sale la energía para seguir volando?</summary><p>De la <b>altura</b> (energía potencial): el avión planea bajando.</p></details>
+<details class="try"><summary>3. Empujas el avión al hangar 20 m con 250 N. ¿Trabajo?</summary><p>250 × 20 = <b>5.000 J</b>.</p></details>`},
+
+{t:'Física 4: presión, densidad y temperatura del aire',h:`<p>✈️ <b>Para qué te sirve:</b> el altímetro mide presión, el ala y el motor rinden según la densidad del aire, y la temperatura cambia con la altura. Es la base de la meteorología y del rendimiento.</p>
+<h3>🧩 Presión: fuerza repartida en una superficie</h3>
+<div class="fx">Presión = Fuerza ÷ Superficie</div>
+<p>Por eso un <b>tacón fino se clava</b> en la tierra y una zapatilla no: el mismo peso repartido en menos superficie hace más presión.</p>
+<p>El aire también pesa: toda la atmósfera que tienes encima empuja. Al nivel del mar esa presión es de unos <b>1013 hPa</b> (hectopascales).</p>
+<h3>Al subir, la presión baja</h3>
+<p>Cuanto más subes, menos aire tienes encima, así que la presión baja. Cerca del suelo, <b>cada 30 ft (unos 9 m) que subes, la presión baja 1 hPa</b>. El altímetro aprovecha esto: mide la presión y la convierte en altura.</p>
+<p><b>Ejemplo:</b> si la presión baja de 1013 a 1003 hPa (10 hPa), has subido unos 10 × 30 = <b>300 ft</b>.</p>
+<h3>🧩 Densidad: cuánto aire cabe en un espacio</h3>
+<div class="fx">Densidad = masa ÷ volumen</div>
+<p>Al nivel del mar, un metro cúbico de aire tiene una masa de unos <b>1,2 kg</b>. Con menos densidad:</p>
+<ul><li>el <b>ala sustenta menos</b> (hay menos aire que desviar);</li><li>el <b>motor rinde menos</b> (le entra menos oxígeno);</li><li>la <b>hélice empuja menos</b>.</li></ul>
+<p>La densidad <b>baja</b> con la <b>altura</b>, con el <b>calor</b> y con la <b>humedad</b>. Un aeródromo alto un día caluroso de verano es la peor combinación: necesitas mucha más pista.</p>
+<h3>🧩 Temperatura y la atmósfera estándar (ISA)</h3>
+<p>Para hacer cálculos se usa una atmósfera «de referencia» llamada <b>ISA</b>:</p>
+<ul><li>Al nivel del mar: <b>15 °C</b> y <b>1013 hPa</b>.</li><li>La temperatura <b>baja unos 2 °C cada 1.000 ft</b> que subes.</li></ul>
+<p><b>¿Qué temperatura ISA hay a 5.000 ft?</b></p>
+<ol class="paso"><li>Has subido 5 veces 1.000 ft.</li><li>Baja 5 × 2 = 10 °C.</li><li>15 − 10 = <b>5 °C</b>.</li></ol>
+<h3>Bernoulli, en una frase</h3>
+<p>Donde el aire <b>va más rápido, su presión es más baja</b>. Encima del ala el aire acelera, la presión baja y el ala es «aspirada» hacia arriba. Es parte de por qué vuela un avión (lo verás en Principios de vuelo).</p>
+<div class="warn"><b>⚠️ Error típico</b>Pensar que el aire caliente «ayuda» porque sube. Para el avión es al revés: aire caliente = menos denso = peor rendimiento.</div>
+<h3>✍️ Prueba tú</h3>
+<details class="try"><summary>1. ¿Qué temperatura ISA hay a 3.000 ft?</summary><p>15 − (3 × 2) = <b>9 °C</b>.</p></details>
+<details class="try"><summary>2. La presión baja 20 hPa. ¿Cuánto has subido aprox.?</summary><p>20 × 30 = <b>600 ft</b>.</p></details>
+<details class="try"><summary>3. ¿Despegarás mejor un día frío o uno caluroso?</summary><p>En uno <b>frío</b>: el aire es más denso y el ala y el motor rinden más.</p></details>`}
+],q:[
+{q:"¿Cuánto es 2 + 3 × 4?",o:["14","20","24","9"],a:0,e:"Primero la multiplicación: 3 × 4 = 12; luego 2 + 12 = 14."},
+{q:"¿Cuánto es (8 − 2) × 5?",o:["30","−2","40","18"],a:0,e:"Primero el paréntesis: 8 − 2 = 6; luego 6 × 5 = 30."},
+{q:"Hay 6 °C en el suelo y arriba la temperatura es 10 grados menor. ¿Cuánto hay arriba?",o:["−4 °C","4 °C","−16 °C","16 °C"],a:0,e:"6 − 10 = −4 °C."},
+{q:"¿Cuánto es 3/4 de 120 litros?",o:["90 L","40 L","80 L","100 L"],a:0,e:"120 ÷ 4 = 30 (un cuarto); 30 × 3 = 90 L."},
+{q:"1/4 en decimal es:",o:["0,25","0,4","0,14","2,5"],a:0,e:"1 ÷ 4 = 0,25."},
+{q:"1/2 + 1/4 =",o:["3/4","2/6","1/6","2/4"],a:0,e:"1/2 = 2/4; 2/4 + 1/4 = 3/4. Los de abajo no se suman."},
+{q:"El 10 % de 450 es:",o:["45","4,5","40","450"],a:0,e:"Quita un cero: 45."},
+{q:"El 15 % de 200 es:",o:["30","15","20","35"],a:0,e:"10 % = 20 y 5 % = 10; 20 + 10 = 30."},
+{q:"Aciertas 30 de 40 preguntas. ¿Qué porcentaje es?",o:["75 %","70 %","80 %","30 %"],a:0,e:"30 ÷ 40 = 0,75 → 75 %."},
+{q:"Un vuelo gasta 50 L y quieres un 20 % más de reserva. ¿Cuánto cargas?",o:["60 L","70 L","52 L","55 L"],a:0,e:"20 % de 50 = 10; 50 + 10 = 60 L."},
+{q:"Gastas 36 litros en 60 minutos. ¿Cuánto en 20 minutos?",o:["12 L","18 L","9 L","24 L"],a:0,e:"Regla de tres directa: 20 × 36 ÷ 60 = 12 L."},
+{q:"A 100 kt tardas 30 minutos. ¿Cuánto a 150 kt?",o:["20 min","45 min","25 min","15 min"],a:0,e:"Inversa (más rápido, menos tiempo): 100 × 30 ÷ 150 = 20 min."},
+{q:"Despeja la x: x + 7 = 15",o:["8","22","7","15"],a:0,e:"El 7 pasa restando: x = 15 − 7 = 8."},
+{q:"Despeja la x: 4x = 36",o:["9","32","40","144"],a:0,e:"El 4 pasa dividiendo: x = 36 ÷ 4 = 9."},
+{q:"Despeja la x: 3x + 3 = 18",o:["5","7","6","4"],a:0,e:"3x = 15; x = 5."},
+{q:"6² =",o:["36","12","8","66"],a:0,e:"6 × 6 = 36 (no 6 × 2)."},
+{q:"√64 =",o:["8","32","16","6"],a:0,e:"8 × 8 = 64."},
+{q:"Si vuelas al doble de velocidad, la sustentación (con todo lo demás igual) se multiplica por:",o:["4","2","8","No cambia"],a:0,e:"Va con la velocidad al cuadrado: 2² = 4."},
+{q:"1,5 horas son:",o:["1 h 30 min","1 h 50 min","1 h 15 min","1 h 05 min"],a:0,e:"Media hora son 30 minutos: 0,5 × 60 = 30."},
+{q:"0,2 horas son:",o:["12 minutos","20 minutos","2 minutos","24 minutos"],a:0,e:"0,2 × 60 = 12 min."},
+{q:"Aproximadamente, 2.000 ft son:",o:["600 m","6.600 m","200 m","1.000 m"],a:0,e:"× 0,3: 2.000 × 0,3 = 600 m (exacto: 610 m)."},
+{q:"Vuelas a 120 kt. ¿Cuántas NM recorres en 1 minuto?",o:["2 NM","1,2 NM","12 NM","0,5 NM"],a:0,e:"120 NM en 60 min → 2 NM cada minuto."},
+{q:"Distancia 60 NM a 90 kt. ¿Tiempo de vuelo?",o:["40 min","60 min","30 min","1 h 30 min"],a:0,e:"60 ÷ 90 = 0,67 h × 60 = 40 min (o 1,5 NM/min → 60 ÷ 1,5 = 40)."},
+{q:"Velocidad 100 kt con 25 kt de viento de cara. ¿Velocidad respecto al suelo?",o:["75 kt","125 kt","100 kt","50 kt"],a:0,e:"Viento de cara resta: 100 − 25 = 75 kt."},
+{q:"Rumbo de ida 070°. ¿Rumbo de vuelta?",o:["250°","110°","290°","170°"],a:0,e:"70 + 180 = 250°."},
+{q:"Vuelas 30 NM al sur y 40 NM al oeste. ¿A qué distancia en línea recta estás?",o:["50 NM","70 NM","10 NM","35 NM"],a:0,e:"Pitágoras: √(900 + 1.600) = √2.500 = 50."},
+{q:"Pista 09 (090°), viento del 120° con 20 kt. Viento cruzado aproximado:",o:["10 kt","20 kt","15 kt","5 kt"],a:0,e:"Diferencia 30° → la mitad del viento (truco del reloj): 10 kt."},
+{q:"Si la sustentación es mayor que el peso, el avión:",o:["Sube","Baja","Acelera","Frena"],a:0,e:"La fuerza hacia arriba gana a la de abajo."},
+{q:"El peso de una masa de 500 kg (g = 10) es:",o:["5.000 N","500 N","50 N","50.000 N"],a:0,e:"Peso = m × g = 500 × 10."},
+{q:"¿Qué fuerza acelera 600 kg a 3 m/s²?",o:["1.800 N","200 N","603 N","180 N"],a:0,e:"F = m × a = 600 × 3."},
+{q:"La hélice empuja el aire hacia atrás y el avión avanza. Es la ley de:",o:["Acción y reacción","Inercia","Gravedad","Bernoulli"],a:0,e:"Tercera ley de Newton."},
+{q:"Con el motor parado, el avión puede seguir volando gracias a:",o:["Su altura (energía potencial)","El viento","La batería","El combustible que queda"],a:0,e:"Cambia altura por velocidad: planea."},
+{q:"Temperatura ISA a 4.000 ft:",o:["7 °C","11 °C","15 °C","−1 °C"],a:0,e:"15 − 4 × 2 = 7 °C."},
+{q:"Un día muy caluroso, el avión:",o:["Necesita más pista: el aire es menos denso","Despega antes","Rinde igual","Consume menos"],a:0,e:"Calor = menos densidad = menos sustentación y potencia."},
+{q:"Cerca del suelo, 1 hPa de presión equivale a unos:",o:["30 ft","300 ft","3 ft","1.000 ft"],a:0,e:"Regla práctica: 1 hPa ≈ 30 ft."}
+]},
+
 {id:'mat',t:'Matemáticas para las pruebas de acceso',s:'Cálculo mental, problemas de vuelo, unidades, álgebra y física',les:[
 {t:'Cómo son las pruebas de acceso',h:`<p>Para entrar en una escuela de piloto profesional (ATO) o en un programa de cadetes de una aerolínea suele haber un <b>proceso de selección</b>. La PPL por ocio normalmente no lo exige, pero si tu meta es volar profesionalmente te tocará pasarlo. Cambia de una escuela a otra, pero casi siempre incluye:</p>
 <ul><li><b>Matemáticas y física</b> de nivel bachillerato: fracciones, porcentajes, ecuaciones, proporciones, trigonometría básica, unidades y movimiento.</li>
@@ -2051,9 +2434,7 @@ function setTop(title,back){
   if(back)$('#bk').onclick=back;
 }
 function go(v){engStop();if(timer){clearInterval(timer);timer=null}if(SIM){SIM.stop();SIM=null}V=v;render();window.scrollTo(0,0)}
-function navOn(t){new MutationObserver(()=>queueMicrotask(GL)).observe(app,{childList:true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GPOP)GPOP.classList.remove('on')});
-document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t))}
+function navOn(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t))}
 
 function gauge(p){
   const hy=58+p*0.32;
@@ -2657,7 +3038,7 @@ let mCfg={L:2,n:20,typed:false};
 function vMates(){
   navOn('tests');setTop('Practicar matemáticas',()=>go({v:'tests'}));
   const tot=MC.reduce((a,c)=>a+mst(c.id).n,0),okc=MC.reduce((a,c)=>a+mst(c.id).ok,0),wk=weakCats();
-  app.innerHTML=`<p class="muted">Problemas nuevos cada vez, con pista y explicación paso a paso. Elige un tipo de problema o deja que la app te ponga tus puntos débiles.</p>
+  app.innerHTML=`<div class="tip"><b>¿No te acuerdas de cómo se hacía?</b>Antes de practicar, repasa la teoría explicada desde cero, con ejemplos resueltos paso a paso.<button class="btn alt" id="mb0" style="margin:8px 0 0">📘 Mates y física desde cero</button></div><p class="muted">Problemas nuevos cada vez, con pista y explicación paso a paso. Elige un tipo de problema o deja que la app te ponga tus puntos débiles.</p>
 ${tot?`<div class="stats"><div class="stat"><b>${tot}</b><span>problemas hechos</span></div><div class="stat"><b>${Math.round(okc/tot*100)} %</b><span>aciertos</span></div><div class="stat"><b>${MC.filter(c=>(macc(c.id)??0)>=80&&mst(c.id).n>=5).length}/${MC.length}</b><span>tipos dominados</span></div></div>`:''}
 <div class="card"><b>Nivel</b><div class="seg" id="lv">${['Fácil','Normal','Difícil'].map((t,i)=>`<button data-l="${i+1}" class="${mCfg.L===i+1?'on':''}">${t}</button>`).join('')}</div>
 <b>Cómo responder</b><div class="seg" id="ty"><button data-t="0" class="${!mCfg.typed?'on':''}">Elegir opción</button><button data-t="1" class="${mCfg.typed?'on':''}">Escribir resultado</button></div>
@@ -2669,34 +3050,51 @@ ${tot?`<div class="stats"><div class="stat"><b>${tot}</b><span>problemas hechos<
   app.querySelectorAll('#lv button').forEach(b=>b.onclick=()=>{mCfg.L=+b.dataset.l;vMates()});
   app.querySelectorAll('#ty button').forEach(b=>b.onclick=()=>{mCfg.typed=b.dataset.t==='1';vMates()});
   app.querySelectorAll('#nn button').forEach(b=>b.onclick=()=>{mCfg.n=+b.dataset.n;vMates()});
+  $('#mb0').onclick=()=>go({v:'mod',m:'mb'});
   $('#wk').onclick=()=>startQuiz('prac',Object.assign({},mCfg,{cats:wk,title:'Puntos débiles'}));
   $('#mx').onclick=()=>startQuiz('prac',Object.assign({},mCfg,{cats:MC.map(c=>c.id),title:'Mezcla de matemáticas'}));
   app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>startQuiz('prac',Object.assign({},mCfg,{cats:[b.dataset.c],title:MCI[b.dataset.c].t})));
 }
+/* ============ INICIO: RUTA PASO A PASO ============ */
+const modNext=ids=>{for(const id of ids){const m=modById(id);if(!m||modPct(m)>=100)continue;const i=m.les.findIndex((_,k)=>!P.read[lid(m,k)]);
+  return i>=0?{t:m.les[i].t,sub:m.t+' · lección '+(i+1)+' de '+m.les.length,b:i===0?'Empezar':'Continuar',fn:()=>go({v:'les',m:m.id,i})}:{t:'Test: '+m.t,sub:'Has leído todo el tema. Toca comprobar lo aprendido (aprobado con 75 %).',b:'Hacer el test',fn:()=>startQuiz('mod',m.id)}}return null};
+const avgPct=ids=>Math.round(ids.reduce((a,id)=>a+modPct(modById(id)),0)/ids.length);
+function routeSteps(){
+  const pplIds=PPLORD,engIds=ENGM.map(m=>m.id),atIds=ATPL.map(m=>m.id),asg=P.asig||{};
+  const nAsig=ASIG.filter((_,i)=>(asg[i]||0)>=75).length;
+  return [
+   {ic:'🧭',t:'Conoce el camino',s:'Qué licencias hay, requisitos y costes en España',ids:['m0']},
+   {ic:'🧮',t:'Mates y física desde cero',s:'Repaso muy despacio, con ejemplos paso a paso',ids:['mb']},
+   {ic:'➗',t:'Matemáticas de las pruebas de acceso',s:'Cálculo mental y problemas de vuelo',ids:['mat']},
+   {ic:'✈️',t:'Teoría del PPL',s:'Los temas de las 9 asignaturas, uno detrás de otro',ids:pplIds},
+   {ic:'📝',t:'Exámenes de AESA',s:`Un examen por asignatura · aprobados ${nAsig}/9`,pct:Math.round(nAsig/9*100),
+    next:()=>{const i=ASIG.findIndex((_,k)=>(asg[k]||0)<75);return i<0?null:{t:'Examen: '+ASIG[i][0],sub:'20 preguntas · 30 minutos · aprobado con 75 %',b:'Hacer el examen',fn:()=>startQuiz('asig',i)}}},
+   {ic:'🗣️',t:'Inglés aeronáutico',s:'Radio, fraseología y examen ELP',ids:engIds},
+   {ic:'🎓',t:'ATPL en inglés (piloto profesional)',s:'Las 13 asignaturas de piloto de línea',ids:atIds}
+  ].map(s=>{if(s.ids){s.pct=avgPct(s.ids);s.next=()=>modNext(s.ids)}s.n=s.next();s.done=!s.n;return s});
+}
 function vHome(){
   navOn('home');setTop('Curso de piloto · PPL(A)');
-  const p=coursePct(),rl=Object.keys(P.read).length,wr=Object.keys(P.wrong).filter(findQ).length;
-  const passed=MODS.filter(m=>(P.best[m.id]||0)>=75).length;
-  const next=MODS.find(m=>modPct(m)<100)||MODS[0];
-  const ni=next.les.findIndex((_,i)=>!P.read[lid(next,i)]);
-  app.innerHTML=installCard()+todayCard()+`<div class="hero"><div>${gauge(p)}</div><div><h1>${p<1?'Despega desde cero':p>=100?'Curso completado':'Ascendiendo: '+p+' %'}</h1>
-<p class="muted">Teoría, preguntas y tests para empezar a estudiar el PPL(A) en España, desde lo más básico hasta el nivel de los exámenes de AESA.</p></div></div>
-<div class="stats"><div class="stat"><b>${rl}/${totalLes}</b><span>lecciones leídas</span></div><div class="stat"><b>${passed}/${MODS.length}</b><span>tests aprobados</span></div><div class="stat"><b>${wr}</b><span>preguntas por repasar</span></div></div>
-<div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">${PPLORD.includes(next.id)?'Tema '+tnum(next)+' · ':''}${next.t}</p>
-<button class="btn" id="cont">${ni>=0?'Continuar lección':'Hacer el test del tema'}</button></div>
-<button class="btn alt" id="simh">Simulador de vuelo</button>
-<button class="btn alt" id="engh">Inglés aeronáutico y examen ELP</button>
-<button class="btn alt" id="pmh">Practicar matemáticas</button>
-<button class="btn alt" id="acc">Prueba de acceso (simulacro)</button>
-<button class="btn alt" id="exam">Examen simulado</button>
-<button class="btn alt" id="rev" ${wr?'':'disabled'}>Repasar falladas (${wr})</button>
-${P.exams.length?`<div class="card"><h3 style="margin-top:0">Últimos exámenes</h3>${P.exams.slice(-5).reverse().map(x=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${x.d} · ${x.n} preguntas</span><span class="pill ${x.p>=75?'ok':'bad'}">${x.p} %</span></div>`).join('')}</div>`:''}`;
-  $('#cont').onclick=()=>ni>=0?go({v:'les',m:next.id,i:ni}):startQuiz('mod',next.id);
-  $('#exam').onclick=()=>go({v:'tests'});
-  $('#acc').onclick=()=>startQuiz('acc');
-  $('#pmh').onclick=()=>go({v:'mates'});
-  installWire();wireToday();$('#simh').onclick=()=>go({v:'sim'});$('#engh').onclick=()=>go({v:'eng'});
-  $('#rev').onclick=()=>startQuiz('wrong');
+  const st=routeSteps(),ci=Math.max(0,st.findIndex(s=>!s.done)),cur=st[ci],nx=cur.n,p=coursePct(),wr=Object.keys(P.wrong).filter(findQ).length,fresh=!Object.keys(P.read).length;
+  const planOn=P.plan&&P.plan.on;
+  const tile=(id,ic,t,s,dis)=>`<button class="tile" id="${id}" ${dis?'disabled':''}><span class="tic">${ic}</span><b>${t}</b><span>${s}</span></button>`;
+  app.innerHTML=(fresh?`<div class="card welcome"><h2 style="margin:0 0 6px">👋 ¡Bienvenido a bordo!</h2><p style="margin:0">Este curso va <b>paso a paso</b>. No tienes que decidir nada: pulsa el botón azul de <b>«Empezar»</b> y la app te irá llevando, lección a lección, en el orden correcto. Cuando vuelvas, el mismo botón te deja donde lo dejaste.</p></div>`:'')+
+`<div class="card next"><div class="nxh"><span class="pill">Paso ${ci+1} de ${st.length}</span><span class="small muted">Curso: ${p} %</span></div>
+<p class="small muted" style="margin:10px 0 0">${cur.ic} ${cur.t}</p>
+${nx?`<h2 style="margin:2px 0 4px">${nx.t}</h2><p class="small muted" style="margin:0">${nx.sub}</p><button class="btn big1" id="cont">▶ ${nx.b}</button>`:`<h2>¡Has terminado todo el curso! 🎉</h2>`}
+<div class="meter"><i style="width:${cur.pct}%"></i></div><p class="small muted" style="margin:4px 0 0">Este paso: ${cur.pct} %</p></div>`+
+(planOn?todayCard():'')+
+`<h2 class="hsec">Tu ruta</h2><p class="small muted" style="margin:-6px 0 10px">Sigue los pasos en orden. Toca cualquiera para ver su contenido.</p>
+<ol class="route">${st.map((s,i)=>`<li class="${s.done?'ok':i===ci?'cur':''}"><button data-st="${i}"><span class="rdot">${s.done?'✓':i+1}</span><span class="rtx"><b>${s.ic} ${s.t}</b><span>${s.s}</span>${!s.done&&s.pct?`<span class="meter"><i style="width:${s.pct}%"></i></span>`:''}</span><span class="muted">›</span></button></li>`).join('')}</ol>
+<h2 class="hsec">Practicar y repasar</h2><p class="small muted" style="margin:-6px 0 10px">Úsalo cuando quieras, además de la ruta.</p>
+<div class="tiles">${tile('pmh','🧮','Practicar mates','Problemas con pistas')}${tile('rev','🔁','Repasar falladas',wr?wr+' preguntas':'Aún no hay',!wr)}${tile('simh','🛩️','Simulador','Practica maniobras')}${tile('exam','⏱️','Tests y exámenes','Por tema o simulacro')}${tile('tpl','📅',planOn?'Mi plan':'Crear mi plan','Qué estudiar cada día')}${tile('acc','🎯','Prueba de acceso','Simulacro de escuela')}</div>`+installCard();
+  if(nx)$('#cont').onclick=nx.fn;
+  app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const s=st[+b.dataset.st],i=+b.dataset.st;
+    if(i===4){go({v:'tests'});return}if(i===5){go({v:'eng'});return}if(s.ids.length===1){go({v:'mod',m:s.ids[0]});return}
+    P.tsec=Object.assign({base:1,ppl:1},P.tsec);if(i===6)P.tsec.atpl=1;else P.tsec.ppl=1;save();go({v:'temario'})});
+  $('#pmh').onclick=()=>go({v:'mates'});$('#rev').onclick=()=>startQuiz('wrong');$('#simh').onclick=()=>go({v:'sim'});$('#exam').onclick=()=>go({v:'tests'});
+  $('#tpl').onclick=()=>go({v:'plan'});$('#acc').onclick=()=>startQuiz('acc');
+  installWire();if(planOn)wireToday();
 }
 const atplGate=()=>{const n=ASIG.filter((_,i)=>((P.asig||{})[i]||0)>=75).length,en=alang()==='en';return `<div class="tip" style="background:var(--magbg)"><b>${en?'🇬🇧 Este nivel está en inglés':'🇪🇸 Has puesto este nivel en español'}</b>${en?'El ATPL se estudia en inglés, como en las escuelas y las aerolíneas. Cada lección tiene un botón «Ver en español» y un vocabulario con pronunciación.':'Puedes volver al inglés desde cualquier lección con «Back to English».'} ${n<9?`Te recomendamos empezarlo cuando apruebes los 9 exámenes del PPL: llevas <b>${n}/9</b>.`:'Ya has aprobado los 9 exámenes del PPL: ¡a por el ATPL!'}<button class="lgb btn alt" type="button" style="margin:10px 0 0">${en?'Ver el ATPL en español':'Pasar el ATPL a inglés'}</button></div>`};
 function vTemario(){
@@ -2707,7 +3105,7 @@ function vTemario(){
   const sec=(id,t,sub,body,open)=>`<details class="tsec" id="${id}" ${open?'open':''}><summary><span><b>${t}</b><span class="s">${sub}</span></span></summary>${body}</details>`;
   const op=P.tsec||{base:1,ppl:1};
   app.innerHTML=`<p class="muted">Organizado por niveles: empieza por lo básico, prepara las 9 asignaturas del PPL y sigue con las 13 del ATPL si vas a ser piloto profesional.</p>`+`<button class="btn alt" id="tpl" style="margin-top:0">📅 ${P.plan&&P.plan.on?'Mi plan de estudio':'Crear mi plan de estudio'}</button>`+
-  sec('base','1 · Empieza aquí','Requisitos en España y matemáticas',['m0','mat'].map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join(''),op.base)+
+  sec('base','1 · Empieza aquí','Requisitos en España, mates y física desde cero',['m0','mb','mat'].map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join(''),op.base)+
   sec('ppl','2 · PPL(A): las 9 asignaturas del examen de AESA',`${PPLORD.length} temas · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).les.length,0)} lecciones · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).q.length,0)} preguntas`,
     ASIG.map(([t,ids])=>`<h3 class="asg">${t}</h3>`+ids.map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join('')).join(''),op.ppl)+
   sec('atpl','3 · ATPL(A): las 13 asignaturas de piloto de línea · en inglés',`${ATPL.length} asignaturas · ${atl} lecciones · ${atq} preguntas · progreso ${atp} %`,
@@ -2717,10 +3115,10 @@ function vTemario(){
 }
 function vMod(){
   const en=ENGM.find(x=>x.id===V.m),m=modById(V.m),i=MODS.indexOf(m);
-  navOn(en?'eng':m.id==='m0'?'espana':'temario');
+  navOn(en?'eng':'temario');
   if(m.c)setTop('ATPL · Asignatura '+m.c,()=>go({v:'temario'}));else
   if(en)setTop('Inglés · Unidad '+(ENGM.indexOf(en)+1),()=>go({v:'eng'}));else
-  setTop(m.id==='m0'?'Requisitos en España':m.id==='mat'?'Matemáticas':'Tema '+tnum(m),m.id==='m0'?null:()=>go({v:'temario'}));
+  setTop(m.id==='m0'?'Requisitos en España':m.id==='mb'?'Mates y física desde cero':m.id==='mat'?'Matemáticas':'Tema '+tnum(m),()=>go({v:'temario'}));
   const b=P.best[m.id];
   app.innerHTML=`${m.c?langBar():''}<h1>${m.t}</h1>${m.en?`<p class="small" style="margin:-6px 0 6px"><span class="pill">${m.c} · ${m.en}</span></p>`:''}<p class="muted">${m.s}</p>
 <div class="meter" style="margin-bottom:16px"><i style="width:${modPct(m)}%"></i></div>`+
@@ -2735,7 +3133,7 @@ const whyBox=k=>{const w=WHY[k];return w?`<div class="why"><div class="wh">🧭 
 function wireAnim(root){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;root.querySelectorAll('figure.anim').forEach(f=>{const sv=f.querySelector('svg'),b=f.querySelector('.figp');const set=p=>{p?sv.pauseAnimations():sv.unpauseAnimations();b.textContent=p?'Reanudar':'Pausar';b.setAttribute('aria-label',p?'Reanudar la animación':'Pausar la animación');b.dataset.p=p?1:''};if(rm)set(1);b.onclick=()=>set(!b.dataset.p)})}
 function vLes(){
   const en=ENGM.find(x=>x.id===V.m),m=modById(V.m),l=m.les[V.i],last=V.i===m.les.length-1;
-  navOn(en?'eng':m.id==='m0'?'espana':'temario');
+  navOn(en?'eng':'temario');
   setTop(`Lección ${V.i+1} de ${m.les.length}`,()=>go({v:'mod',m:m.id}));
   app.innerHTML=`${m.c?langBar():''}<p class="muted small" style="margin:0 0 4px">${m.t}</p><h1>${l.t}</h1><p class="small muted" style="margin:-4px 0 8px">👆 Toca las palabras y números <span style="border-bottom:2px dotted var(--blue)">subrayados</span> para ver qué significan.</p>${whyBox(lid(m,V.i))}${ANIM[lid(m,V.i)]||''}<div class="lesson">${l.h}</div>${m.c?glossBox(l):''}
 <button class="btn" id="nx">${last?'Leída · hacer el test del tema':'Leída · siguiente lección'}</button>
@@ -2768,7 +3166,7 @@ ${ATPL.map((a,i)=>{const b=(P.asig||{})['a'+i];return `<button class="mod" data-
 <button class="btn mag" id="go">Empezar examen</button></div>
 <div class="card"><h2>Cálculo mental</h2><p class="muted small">Problemas nuevos cada vez, como en las pruebas de acceso a escuelas y aerolíneas: operaciones, porcentajes, tiempo, combustible, descenso y viento. 20 preguntas en 10 minutos, sin calculadora.</p><button class="btn" id="mm">Practicar cálculo mental</button></div>
 <div class="card"><h2>Repasar falladas</h2><p class="muted small">${wr?`Tienes ${wr} preguntas falladas. Cada una sale de la lista cuando la aciertas.`:'No tienes preguntas falladas pendientes.'}</p><button class="btn alt" id="rv" ${wr?'':'disabled'}>Repasar ${wr||''}</button></div>
-<h2>Test por tema</h2>`+['m0','mat',...PPLORD].map(id=>MODS.find(x=>x.id===id)).map(m=>{const b=P.best[m.id];return `<button class="mod" data-q="${m.id}"><span class="num">${tnum(m)}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.q.length} preguntas</span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`}).join('');
+<h2>Test por tema</h2>`+['m0','mb','mat',...PPLORD].map(id=>MODS.find(x=>x.id===id)).map(m=>{const b=P.best[m.id];return `<button class="mod" data-q="${m.id}"><span class="num">${tnum(m)}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.q.length} preguntas</span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`}).join('');
   app.querySelectorAll('#sn button').forEach(b=>b.onclick=()=>{exN=+b.dataset.n;vTests()});
   app.querySelectorAll('#sm button').forEach(b=>b.onclick=()=>{exMods=b.dataset.x;vTests()});
   app.querySelectorAll('#st button').forEach(b=>b.onclick=()=>{exTimed=b.dataset.t==='1';vTests()});
@@ -2782,7 +3180,7 @@ ${ATPL.map((a,i)=>{const b=(P.asig||{})['a'+i];return `<button class="mod" data-
 }
 
 const ASIG=[['Derecho aéreo',['m7']],['Conocimiento general de la aeronave',['m1','m3','m4']],['Performance y planificación',['m10']],['Factores humanos',['m8']],['Meteorología',['m5']],['Navegación',['m6']],['Procedimientos operacionales',['m11']],['Principios de vuelo',['m2']],['Comunicaciones',['m9']]];
-const PPLORD=ASIG.flatMap(a=>a[1]),tnum=m=>m.id==='m0'?'i':m.id==='mat'?'∑':PPLORD.indexOf(m.id)+1;
+const PPLORD=ASIG.flatMap(a=>a[1]),tnum=m=>m.id==='m0'?'i':m.id==='mb'?'0':m.id==='mat'?'∑':PPLORD.indexOf(m.id)+1;
 /* ============ MOTOR DE TESTS ============ */
 function startQuiz(mode,mid){
   let keys=[],title='';
@@ -4136,7 +4534,7 @@ function planTasks(cfg){
   const sim=(id,ph)=>{const s=SIMM.find(x=>x.id===id);T.push({k:'S:'+id,ph,t:'Simulador: '+s.t.replace(/^\d+\.\s*/,''),sub:'Practica lo que acabas de estudiar',min:20,ic:'🛩️',done:()=>simDone(id)>0,go:()=>go({v:'simrun',m:id})})};
   const eng=n=>{const m=ENGM[n];if(m)mod(m.id,20,'Inglés')};
   // Fase 1: bases
-  const F1='1 · Bases';mod('m0',15,F1);
+  const F1='1 · Bases';mod('m0',15,F1);mod('mb',25,F1);
   const ma=modById('mat');ma.les.forEach((_,i)=>{les(ma,i,30,F1);if(i%2)man('MP:'+i,'Práctica de matemáticas','15 problemas con pistas, en nivel fácil',20,F1,()=>go({v:'mates'}),'🧮')});test(ma,20,F1);
   // Fase 2: PPL, con inglés y simulador intercalados
   const F2='2 · PPL';const after={m1:['despegue','recto'],m2:['ascenso','viraje','escarpado','lento','perdida','perdida2'],m4:['motor','barrena'],m11:['aterrizaje','cruzado','circuito']};
@@ -4224,6 +4622,8 @@ function render(){
     ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,sim:vSim,simrun:vSimRun,eng:vEng,engoral:vEngOral,elpo:vElpo,plan:vPlan,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
   }catch(e){app.innerHTML='<div class="card"><h2>Algo ha fallado</h2><p class="muted">'+String(e.message).replace(/[&<>]/g,'')+'</p></div>';console.error(e)}
 }
+new MutationObserver(()=>queueMicrotask(GL)).observe(app,{childList:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GPOP)GPOP.classList.remove('on')});
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(V.v==='quiz'&&Q&&Q.i>0){askLeave();return}go({v:b.dataset.v})});
 render();
 }
