@@ -172,6 +172,15 @@ canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;backgroun
 .crit label.on{border-color:var(--blue);background:var(--tip)}.crit input{margin-top:4px}.crit label b{font:700 20px "Barlow Condensed",sans-serif;color:var(--blue);min-width:14px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:20;max-width:90vw;font-size:15px}
 .seg2 .btn{margin:6px 0}
+.task{display:flex;gap:6px;align-items:stretch;margin:6px 0}
+.task .tk{flex:1;display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit}
+.task .tk .s{display:block;font-size:13px;color:var(--mut)}
+.task .ti{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--tip);font-size:16px}
+.task.ok .tk{opacity:.65}.task.ok .ti{background:var(--ok);color:#fff;font-weight:700}
+.task .tm{flex:none;border-radius:12px;border:2px solid var(--ok);background:transparent;color:var(--ok);font-weight:700;padding:0 10px}
+.pday{border-top:1px solid var(--line);padding:8px 0}.pday.today{background:var(--tip);margin:0 -12px;padding:8px 12px;border-radius:12px}
+.pdh{display:flex;justify-content:space-between;align-items:baseline}
+.plan0{border:2px solid var(--mag)}
 .tsec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:0 12px}
 .tsec>summary{list-style:none;cursor:pointer;padding:14px 4px;display:flex;align-items:center;gap:10px}.tsec>summary::-webkit-details-marker{display:none}
 .tsec>summary::after{content:'›';margin-left:auto;font-size:26px;color:var(--mut);transition:transform .2s}.tsec[open]>summary::after{transform:rotate(90deg)}
@@ -2065,7 +2074,7 @@ function vHome(){
   const passed=MODS.filter(m=>(P.best[m.id]||0)>=75).length;
   const next=MODS.find(m=>modPct(m)<100)||MODS[0];
   const ni=next.les.findIndex((_,i)=>!P.read[lid(next,i)]);
-  app.innerHTML=installCard()+`<div class="hero"><div>${gauge(p)}</div><div><h1>${p<1?'Despega desde cero':p>=100?'Curso completado':'Ascendiendo: '+p+' %'}</h1>
+  app.innerHTML=installCard()+todayCard()+`<div class="hero"><div>${gauge(p)}</div><div><h1>${p<1?'Despega desde cero':p>=100?'Curso completado':'Ascendiendo: '+p+' %'}</h1>
 <p class="muted">Teoría, preguntas y tests para empezar a estudiar el PPL(A) en España, desde lo más básico hasta el nivel de los exámenes de AESA.</p></div></div>
 <div class="stats"><div class="stat"><b>${rl}/${totalLes}</b><span>lecciones leídas</span></div><div class="stat"><b>${passed}/${MODS.length}</b><span>tests aprobados</span></div><div class="stat"><b>${wr}</b><span>preguntas por repasar</span></div></div>
 <div class="card"><span class="pill">Siguiente paso</span><h2 style="margin-top:8px">${ni>=0?next.les[ni].t:'Test: '+next.t}</h2><p class="muted small" style="margin:0">${PPLORD.includes(next.id)?'Tema '+tnum(next)+' · ':''}${next.t}</p>
@@ -2081,7 +2090,7 @@ ${P.exams.length?`<div class="card"><h3 style="margin-top:0">Últimos exámenes<
   $('#exam').onclick=()=>go({v:'tests'});
   $('#acc').onclick=()=>startQuiz('acc');
   $('#pmh').onclick=()=>go({v:'mates'});
-  installWire();$('#simh').onclick=()=>go({v:'sim'});$('#engh').onclick=()=>go({v:'eng'});
+  installWire();wireToday();$('#simh').onclick=()=>go({v:'sim'});$('#engh').onclick=()=>go({v:'eng'});
   $('#rev').onclick=()=>startQuiz('wrong');
 }
 function vTemario(){
@@ -2091,13 +2100,13 @@ function vTemario(){
   const atq=ATPL.reduce((a,m)=>a+m.q.length,0),atl=ATPL.reduce((a,m)=>a+m.les.length,0),atp=Math.round(ATPL.reduce((a,m)=>a+modPct(m),0)/ATPL.length);
   const sec=(id,t,sub,body,open)=>`<details class="tsec" id="${id}" ${open?'open':''}><summary><span><b>${t}</b><span class="s">${sub}</span></span></summary>${body}</details>`;
   const op=P.tsec||{base:1,ppl:1};
-  app.innerHTML=`<p class="muted">Organizado por niveles: empieza por lo básico, prepara las 9 asignaturas del PPL y sigue con las 13 del ATPL si vas a ser piloto profesional.</p>`+
+  app.innerHTML=`<p class="muted">Organizado por niveles: empieza por lo básico, prepara las 9 asignaturas del PPL y sigue con las 13 del ATPL si vas a ser piloto profesional.</p>`+`<button class="btn alt" id="tpl" style="margin-top:0">📅 ${P.plan&&P.plan.on?'Mi plan de estudio':'Crear mi plan de estudio'}</button>`+
   sec('base','1 · Empieza aquí','Requisitos en España y matemáticas',['m0','mat'].map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join(''),op.base)+
   sec('ppl','2 · PPL(A): las 9 asignaturas del examen de AESA',`${PPLORD.length} temas · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).les.length,0)} lecciones · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).q.length,0)} preguntas`,
     ASIG.map(([t,ids])=>`<h3 class="asg">${t}</h3>`+ids.map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join('')).join(''),op.ppl)+
   sec('atpl','3 · ATPL(A): las 13 asignaturas de piloto de línea',`${ATPL.length} asignaturas · ${atl} lecciones · ${atq} preguntas · progreso ${atp} %`,
     `<div class="tip"><b>Programa EASA ATPL(A)</b>Se estudia en una escuela aprobada (ATO) tras el PPL o en un curso integrado. Cada asignatura se aprueba con un 75 %, todas en 18 meses, con un máximo de 6 convocatorias y 4 intentos por asignatura. Aquí tienes lo esencial de cada una, en el orden y con el número oficial del programa; amplía lo del PPL.</div>`+ATPL.map(m=>card(m,m.c)).join(''),op.atpl);
-  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go({v:'mod',m:b.dataset.m}));
+  $('#tpl').onclick=()=>go({v:'plan'});app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go({v:'mod',m:b.dataset.m}));
   app.querySelectorAll('details.tsec').forEach(d=>d.ontoggle=()=>{P.tsec=Object.assign({base:1,ppl:1},P.tsec);P.tsec[d.id]=d.open?1:0;save()});
 }
 function vMod(){
@@ -3492,9 +3501,106 @@ function progressDlg(){
   d.querySelector('#pld').onclick=()=>{const t=d.querySelector('#pin').value.trim();try{if(!t.startsWith('CP1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(t.slice(4)))));if(!o||typeof o!=='object'||!o.read)throw 0;
     if(!confirm('Esto sustituirá el progreso de este dispositivo. ¿Seguir?'))return;Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,o);save();d.remove();toast('Progreso cargado');render()}catch(e){toast('El código no es válido. Cópialo entero, empieza por CP1:')}};
 }
+/* ============ CRONOGRAMA DE ESTUDIO ============ */
+const DAYN=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],DAYL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmtD=d=>d.getDate()+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][d.getMonth()];
+const PLANDEF={days:[1,2,3,4,5],min:60,goal:'ppl'};
+function planTasks(cfg){
+  const T=[],dn=k=>!!(P.plan&&P.plan.done&&P.plan.done[k]);
+  const les=(m,i,min,ph)=>T.push({k:'L:'+lid(m,i),ph,t:m.les[i].t,sub:(m.c?'ATPL '+m.c+' · ':'')+m.t,min,ic:'📖',done:()=>!!P.read[lid(m,i)],go:()=>go({v:'les',m:m.id,i})});
+  const test=(m,min,ph)=>T.push({k:'T:'+m.id,ph,t:'Test: '+m.t,sub:'Aprobado con 75 %',min,ic:'✅',done:()=>(P.best[m.id]||0)>=75,go:()=>startQuiz('mod',m.id)});
+  const man=(k,t,sub,min,ph,fn,ic)=>T.push({k,ph,t,sub,min,ic:ic||'🔁',man:1,done:()=>dn(k),go:fn});
+  const mod=(id,lm,ph)=>{const m=modById(id);m.les.forEach((_,i)=>les(m,i,lm,ph));test(m,20,ph)};
+  const sim=(id,ph)=>{const s=SIMM.find(x=>x.id===id);T.push({k:'S:'+id,ph,t:'Simulador: '+s.t.replace(/^\d+\.\s*/,''),sub:'Practica lo que acabas de estudiar',min:20,ic:'🛩️',done:()=>simDone(id)>0,go:()=>go({v:'simrun',m:id})})};
+  const eng=n=>{const m=ENGM[n];if(m)mod(m.id,20,'Inglés')};
+  // Fase 1: bases
+  const F1='1 · Bases';mod('m0',15,F1);
+  const ma=modById('mat');ma.les.forEach((_,i)=>{les(ma,i,30,F1);if(i%2)man('MP:'+i,'Práctica de matemáticas','15 problemas con pistas, en nivel fácil',20,F1,()=>go({v:'mates'}),'🧮')});test(ma,20,F1);
+  // Fase 2: PPL, con inglés y simulador intercalados
+  const F2='2 · PPL';const after={m1:['despegue','recto'],m2:['ascenso','viraje','escarpado','lento','perdida','perdida2'],m4:['motor','barrena'],m11:['aterrizaje','cruzado','circuito']};
+  const order=['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11'];
+  order.forEach((id,j)=>{mod(id,30,F2);(after[id]||[]).forEach(s=>sim(s,F2));eng(j);if(j%2===1)man('R:'+id,'Repaso de preguntas falladas','Lo que has fallado hasta ahora, para fijarlo',15,F2,()=>startQuiz('wrong'));
+    if(j===3||j===7)man('LIS:'+j,'Inglés: escucha de mensajes ATC','10 mensajes con transcripción',15,'Inglés',()=>startQuiz('mod','lis'),'🎧')});
+  man('ALFA','Inglés: dictado de alfabeto y números','12 dictados',15,'Inglés',()=>startQuiz('alfa'),'🎧');
+  // Fase 3: exámenes
+  const F3='3 · Exámenes PPL';
+  ASIG.forEach(([t],i)=>T.push({k:'A:'+i,ph:F3,t:'Examen AESA: '+t,sub:'20 preguntas, 30 min',min:35,ic:'📝',done:()=>((P.asig||{})[i]||0)>=75,go:()=>startQuiz('asig',i)}));
+  man('EXS','Examen simulado de todo el temario','40 preguntas con reloj',60,F3,()=>{exN=40;exTimed=true;exMods='all';startQuiz('exam')},'📝');
+  man('ORAL','Inglés: práctica oral','Entrevista, imagen y rol con el controlador',20,'Inglés',()=>go({v:'engoral',k:'int'}),'🎤');
+  man('ELP','Simulacro ELP de inglés','Nivel OACI orientativo',45,F3,()=>startQuiz('elp'),'📝');
+  if(cfg.goal==='atpl'){const F4='4 · ATPL (en inglés)';man('ACC','Prueba de acceso (simulacro)','Matemáticas, razonamiento e inglés',35,F4,()=>startQuiz('acc'),'📝');
+    ATPL.forEach((a,i)=>{mod(a.id,40,F4);T.push({k:'AA:'+i,ph:F4,t:'Examen ATPL '+a.c+': '+a.t,sub:'Unas 20 preguntas',min:35,ic:'📝',done:()=>((P.asig||{})['a'+i]||0)>=75,go:()=>startQuiz('asig','a'+i)})})}
+  return T;
+}
+/* Reparte las tareas pendientes en los días de estudio a partir de hoy */
+function planSchedule(cfg,tasks){
+  const rest=tasks.filter(t=>!t.done()),out=[];let d=new Date();d.setHours(0,0,0,0);let i=0,guard=0;
+  const tk=planToday(cfg,tasks);const todayKeys=new Set(tk.map(t=>t.k));
+  out.push({d:new Date(d),items:tk});const left=rest.filter(t=>!todayKeys.has(t.k));
+  while(i<left.length&&guard++<2000){d.setDate(d.getDate()+1);if(!cfg.days.includes(d.getDay()))continue;let cap=cfg.min;const items=[];
+    while(i<left.length&&(items.length===0||left[i].min<=cap)){items.push(left[i]);cap-=left[i].min;i++}out.push({d:new Date(d),items})}
+  return out;
+}
+/* Lo de hoy se fija al abrir el plan el primer momento del día, para que no cambie al completar tareas */
+function planToday(cfg,tasks){
+  const today=ymd(new Date()),pl=P.plan;if(!cfg.days.includes(new Date().getDay()))return [];
+  if(!pl.today||pl.today.d!==today||pl.today.v!==pl.v){let cap=cfg.min;const keys=[];for(const t of tasks){if(t.done())continue;if(keys.length&&t.min>cap)break;keys.push(t.k);cap-=t.min}pl.today={d:today,v:pl.v,keys};save()}
+  return pl.today.keys.map(k=>tasks.find(t=>t.k===k)).filter(Boolean);
+}
+function taskRow(t,i){const d=t.done();return `<div class="task ${d?'ok':''}"><button class="tk" data-tk="${i}" aria-label="${d?'Hecho':'Empezar'}"><span class="ti">${d?'✓':t.ic}</span><span style="flex:1;text-align:left"><b>${t.t}</b><span class="s">${t.sub} · ${dur(t.min)}</span></span><span class="muted">›</span></button>${t.man&&!d?`<button class="tm" data-tm="${i}" aria-label="Marcar como hecha">Hecha</button>`:''}</div>`}
+function wireTasks(list){
+  app.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{const t=list[+b.dataset.tk];P.plan.from=V.v;save();t.go()});
+  app.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{const t=list[+b.dataset.tm];P.plan.done=P.plan.done||{};P.plan.done[t.k]=1;save();render()});
+}
+function todayCard(){
+  if(!P.plan||!P.plan.on)return `<div class="card plan0"><span class="pill">Nuevo</span><h2 style="margin:8px 0 4px">Haz tu plan de estudio</h2><p class="small muted" style="margin:0">Dime qué días y cuánto tiempo puedes estudiar y te digo qué toca cada día, en orden y con fecha estimada de fin.</p><button class="btn mag" id="mkp">Crear mi plan</button></div>`;
+  const cfg=P.plan,tasks=planTasks(cfg),td=planToday(cfg,tasks),dn=td.filter(t=>t.done()).length,all=tasks.length,ok=tasks.filter(t=>t.done()).length;
+  window._td=td;
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="pill">Hoy · ${DAYL[new Date().getDay()]}</span><span class="small muted">${ok}/${all} tareas del plan</span></div>
+${td.length?`<h2 style="margin:8px 0 6px">${dn===td.length?'¡Hecho por hoy! 🎉':'Lo que toca hoy'}</h2>${td.map(taskRow).join('')}`:`<h2 style="margin:8px 0 6px">Hoy es día de descanso</h2><p class="small muted">Descansar también es estudiar: el cerebro consolida lo aprendido. Si te apetece, haz un repaso corto.</p>`}
+<button class="btn alt" id="vpl">Ver mi plan completo</button></div>`;
+}
+function wireToday(){const m=$('#mkp');if(m)m.onclick=()=>go({v:'plan'});const v=$('#vpl');if(v)v.onclick=()=>go({v:'plan'});if(window._td)wireTasks(window._td)}
+function vPlan(){
+  navOn('home');setTop('Mi plan de estudio',()=>go({v:'home'}));
+  const pl=P.plan||{},cfg=Object.assign({},PLANDEF,pl.on?pl:{},V.edit||{});
+  const form=`<div class="card"><h2 style="margin-top:0">${pl.on?'Ajustar mi plan':'Crea tu plan'}</h2>
+<b>¿Qué días puedes estudiar?</b><div class="seg" id="pd">${[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${cfg.days.includes(d)?'on':''}">${DAYN[d]}</button>`).join('')}</div>
+<b>¿Cuánto tiempo cada día?</b><div class="seg" id="pm">${[30,45,60,90,120,180].map(m=>`<button data-m="${m}" class="${cfg.min===m?'on':''}">${dur(m)}</button>`).join('')}</div>
+<b>¿Hasta dónde quieres llegar?</b><div class="seg" id="pg"><button data-g="ppl" class="${cfg.goal==='ppl'?'on':''}">PPL (piloto privado)</button><button data-g="atpl" class="${cfg.goal==='atpl'?'on':''}">PPL + ATPL (profesional)</button></div>
+<button class="btn mag" id="psv">${pl.on?'Guardar cambios':'Crear mi plan'}</button></div>`;
+  const ed=()=>{V.edit=cfg;const y=window.scrollY;vPlan();window.scrollTo(0,y)};
+  const wireForm=()=>{
+    app.querySelectorAll('#pd button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;cfg.days=cfg.days.includes(d)?cfg.days.filter(x=>x!==d):cfg.days.concat(d);if(!cfg.days.length)cfg.days=[d];ed()});
+    app.querySelectorAll('#pm button').forEach(b=>b.onclick=()=>{cfg.min=+b.dataset.m;ed()});
+    app.querySelectorAll('#pg button').forEach(b=>b.onclick=()=>{cfg.goal=b.dataset.g;ed()});
+    $('#psv').onclick=()=>{P.plan=Object.assign(P.plan||{},{on:1,days:cfg.days,min:cfg.min,goal:cfg.goal,v:(P.plan&&P.plan.v||0)+1,done:(P.plan&&P.plan.done)||{}});if(!P.plan.start)P.plan.start=ymd(new Date());delete V.edit;save();vPlan();window.scrollTo(0,0)}};
+  const tips=`<div class="card"><h2 style="margin-top:0">Cómo estudiar para que se te quede</h2><ul class="small" style="padding-left:1.2em;margin:0">
+<li><b>Bloques de 25 minutos</b> con 5 de descanso (técnica Pomodoro). Con el móvil en silencio.</li>
+<li><b>Lee, cierra y explica</b>: tras cada lección, explícala en voz alta como si se la contaras a un amigo. Si te atascas, vuelve a leer esa parte.</li>
+<li><b>Haz el test aunque creas que no lo sabes</b>: equivocarse y leer la explicación es de lo que más enseña.</li>
+<li><b>Repasa lo fallado</b>: el plan mete repasos; recordar algo justo cuando empiezas a olvidarlo es lo que lo fija.</li>
+<li><b>Constancia antes que maratones</b>: 45 minutos cada día rinden más que 5 horas un domingo.</li>
+<li>Al principio todo es en español. El inglés se va metiendo poco a poco, y el nivel ATPL ya está en inglés, como en la aviación real.</li></ul></div>`;
+  if(!pl.on||V.edit){app.innerHTML=(pl.on?'':`<p class="muted">Te organizo todo el curso en orden: primero las bases (qué es ser piloto y las matemáticas), luego las asignaturas del PPL con práctica en el simulador y un poco de inglés cada semana, después los exámenes y, si quieres ser profesional, el ATPL en inglés.</p>`)+form+tips;wireForm();return}
+  const tasks=planTasks(cfg),sch=planSchedule(cfg,tasks),left=tasks.filter(t=>!t.done()),mins=left.reduce((a,t)=>a+t.min,0),end=sch[sch.length-1].d;
+  const phs=[...new Set(tasks.map(t=>t.ph))];
+  const flat=[];const dayHTML=(x,open)=>{const today=ymd(x.d)===ymd(new Date());return `<div class="pday ${today?'today':''}"><div class="pdh"><b>${today?'Hoy':DAYL[x.d.getDay()][0].toUpperCase()+DAYL[x.d.getDay()].slice(1)} ${fmtD(x.d)}</b><span class="small muted">${dur(x.items.reduce((a,t)=>a+t.min,0))}</span></div>${x.items.length?x.items.map(t=>{flat.push(t);return taskRow(t,flat.length-1)}).join(''):'<p class="small muted" style="margin:4px 0">Descanso</p>'}</div>`};
+  // agrupar por semanas
+  const weeks=[];sch.forEach(x=>{const w=new Date(x.d);w.setDate(w.getDate()-((w.getDay()+6)%7));const k=ymd(w);let g=weeks.find(q=>q.k===k);if(!g)weeks.push(g={k,d:w,days:[]});g.days.push(x)});
+  app.innerHTML=`<div class="card" style="text-align:center"><span class="pill">${cfg.goal==='atpl'?'PPL + ATPL':'PPL'} · ${cfg.days.length} días/semana · ${dur(cfg.min)}/día</span>
+<div class="big" style="font-size:40px;margin-top:8px">${fmtD(end)} ${end.getFullYear()}</div><p class="muted" style="margin:0">fecha estimada de fin · faltan unas <b>${Math.round(mins/60)} h</b> de estudio (${left.length} tareas)</p><p class="small muted" style="margin:8px 0 0">Es el tiempo para el contenido de esta app. En la escuela (ATO) la teoría oficial lleva más: unas 100 h para el PPL y unas 650 h para el ATPL. Esto te prepara para llegar con buena base.</p></div>
+<div class="card"><h3 style="margin-top:0">Fases</h3>${phs.map(ph=>{const a=tasks.filter(t=>t.ph===ph),o=a.filter(t=>t.done()).length,pc=Math.round(o/a.length*100);return `<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${ph}</span><b>${o}/${a.length}</b></div><div class="meter"><i style="width:${pc}%;${pc>=100?'background:var(--ok)':''}"></i></div></div>`}).join('')}
+<p class="small muted" style="margin:10px 0 0">El plan se recoloca solo: si un día no estudias, lo pendiente pasa al siguiente día de estudio y la fecha de fin se mueve. Si adelantas, se acerca.</p></div>
+<h2>Semana a semana</h2>`+weeks.map((w,j)=>{const t=w.days.reduce((a,x)=>a+x.items.length,0);return `<details class="tsec" ${j<2?'open':''}><summary><span><b>Semana del ${fmtD(w.d)}</b><span class="s">${t} tareas · ${dur(w.days.reduce((a,x)=>a+x.items.reduce((b,q)=>b+q.min,0),0))} · ${[...new Set(w.days.flatMap(x=>x.items.map(q=>q.ph)))].join(', ')||'—'}</span></span></summary>${w.days.map(x=>dayHTML(x)).join('')}</details>`}).join('')+
+`<button class="btn alt" id="ped">Cambiar días, tiempo u objetivo</button>`+tips;
+  wireTasks(flat);$('#ped').onclick=()=>{V.edit=Object.assign({},cfg);vPlan();window.scrollTo(0,0)};
+}
+
 function render(){
   try{
-    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,sim:vSim,simrun:vSimRun,eng:vEng,engoral:vEngOral,elpo:vElpo,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
+    ({home:vHome,temario:vTemario,mod:vMod,les:vLes,tests:vTests,mates:vMates,sim:vSim,simrun:vSimRun,eng:vEng,engoral:vEngOral,elpo:vElpo,plan:vPlan,espana:()=>{V={v:'mod',m:'m0'};vMod()},quiz:vQuiz,res:vRes}[V.v]||vHome)();
   }catch(e){app.innerHTML='<div class="card"><h2>Algo ha fallado</h2><p class="muted">'+String(e.message).replace(/[&<>]/g,'')+'</p></div>';console.error(e)}
 }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{if(V.v==='quiz'&&Q&&Q.i>0){askLeave();return}go({v:b.dataset.v})});
