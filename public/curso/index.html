@@ -182,6 +182,7 @@ canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;backgroun
 .anim{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
 .anim .ah{display:flex;gap:8px;align-items:center;margin-bottom:6px}.anim .ah b{flex:1;line-height:1.25}
 .anim svg text{fill:var(--ink)}.anim svg .m{fill:var(--mut)}.anim svg .g{fill:var(--mag)}.anim svg .k{fill:var(--ok)}.anim svg .r{fill:var(--bad)}.anim svg .b{fill:var(--blue)}
+.anim .nss *{vector-effect:non-scaling-stroke}
 .anim figcaption{text-align:left;color:var(--ink);font-size:15px;margin-top:8px}
 .figp{flex:none;min-height:36px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Barlow,sans-serif;padding:0 10px}
 .task{display:flex;gap:6px;align-items:stretch;margin:6px 0}
@@ -429,6 +430,241 @@ ANIM['m11-1']=FIGA('La estela de un avión grande','0 0 330 198',
 ${AT(165,84,'avión grande visto desde atrás','m',undefined,11)}
 ${AT(165,160,'Cada punta de ala deja un remolino','g')}${AT(165,175,'que gira, baja y se separa.','g')}${AT(165,192,'Vuela por encima de su trayectoria o espera 2–3 min.','',undefined,11)}`,
 'debajo del ala hay más presión que encima, y en la punta el aire «se escapa» de abajo hacia arriba y forma un remolino que dura minutos. El de un avión grande puede <b>voltear</b> una avioneta. Los remolinos bajan unos 500 ft y se separan hacia los lados, así que la regla es: quédate <b>por encima</b> de su trayectoria y aterriza <b>más allá</b> de donde tocó él.')}
+
+/* ---- Más animaciones ---- */
+const APT=(a,b,d,y,l1,l2,c1='',c2='m',fs)=>`<g${a>0?' opacity="0"':''}>${APH(a,b,d)}${AT(165,y,l1,c1,undefined,fs)}${l2?AT(165,y+15,l2,c2,undefined,fs):''}</g>`;
+const AON=(a,d)=>`<animate attributeName="opacity" values="0;1" keyTimes="0;${a}" calcMode="discrete" dur="${d}s" ${RP}/>`;
+
+/* m1-0 · Partes del avión */
+{const d=16,L=[[38,0,'Hélice','convierte el giro del motor en tracción'],[29,-1,'Motor (bajo el capó)','hace girar la hélice'],[0,-8,'Cabina','donde van el piloto y los pasajeros'],[2,-13,'Ala','crea la sustentación; lleva alerones y flaps'],[-22,0,'Fuselaje','el cuerpo del avión: une todas las partes'],[-36,-12,'Deriva y timón de dirección','mantienen el morro recto y hacen guiñar'],[-37,-2,'Estabilizador y timón de profundidad','dan estabilidad y suben o bajan el morro'],[5,12,'Tren de aterrizaje','las ruedas para rodar, despegar y aterrizar']];
+ANIM['m1-0']=FIGA('Las partes del avión','0 0 330 200',
+`<g class="nss" transform="translate(165,92) scale(3)">${PSIDE}<g ${SA}><path d="M4,5 L5,10 M26,5 L26,10" stroke="var(--ink)" stroke-width="2"/><circle cx="5" cy="12" r="2.2" fill="var(--ink)"/><circle cx="26" cy="12" r="2" fill="var(--ink)"/></g></g>
+${L.map(([x,y,t,s],i)=>`<g${i?' opacity="0"':''}>${APH(i/8,(i+1)/8,d)}<circle cx="${165+3*x}" cy="${92+3*y}" r="12" fill="none" stroke="var(--mag)" stroke-width="3"><animate attributeName="r" values="9;15;9" dur="1s" ${RP}/></circle>${AT(165,172,t,'g',undefined,15)}${AT(165,190,s,'m')}</g>`).join('')}`,
+'una avioneta tiene siempre las mismas partes y cada una tiene su función. En la revisión antes de volar (el prevuelo) las vas mirando en orden, y por radio o con el instructor las llamarás por su nombre: apréndetelas bien.')}
+
+/* m2-2 · Curva de resistencia */
+{const d=10,vx=v=>40+(v-.55)/1.45*260,vy=D=>172-D*55,cv=f=>{let s='';for(let i=0;i<=29;i++){const v=.55+1.45*i/29;s+=(i?' L':'M')+vx(v).toFixed(1)+','+vy(f(v)).toFixed(1)}return s},tot=cv(v=>.5*v*v+.5/(v*v));
+ANIM['m2-2']=FIGA('La curva de la resistencia','0 0 330 210',
+`<path d="M40,22 V172 H312" fill="none" stroke="var(--ink)" stroke-width="2"/>${AT(310,186,'velocidad →','m','end',11)}${AT(46,16,'resistencia','m','start',11)}
+<path d="${cv(v=>.5*v*v)}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="5 4"/><path d="${cv(v=>.5/(v*v))}" fill="none" stroke="var(--ok)" stroke-width="2" stroke-dasharray="5 4"/><path d="${tot}" fill="none" stroke="var(--mag)" stroke-width="3.5"/>
+${AT(306,82,'parásita','b','end',11)}${AT(48,100,'inducida','k','start',11)}${AT(62,66,'total','g','start',12)}
+<path d="M${vx(1).toFixed(0)},${vy(1)} V172" stroke="var(--mut)" stroke-dasharray="3 3"/>${AT(vx(1).toFixed(0),186,'mínima','m',undefined,11)}
+<circle r="7" fill="var(--mag)" stroke="var(--card)" stroke-width="2"><animateMotion path="${tot}" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" dur="${d}s" ${RP}/></circle>
+${APT(0,.17,d,204,'Muy lento: domina la resistencia inducida','','k')}${APT(.17,.33,d,204,'Velocidad intermedia: resistencia total mínima','','g')}${APT(.33,.67,d,204,'Muy rápido: domina la resistencia parásita','','b')}${APT(.67,.83,d,204,'Velocidad intermedia: resistencia total mínima','','g')}${APT(.83,1,d,204,'Muy lento: domina la resistencia inducida','','k')}`,
+'hay dos resistencias que se comportan al revés. La <b>parásita</b> (rozamiento y forma del avión) crece al ir rápido; la <b>inducida</b> (la que produce el ala al sustentar) crece al ir lento, porque el ala tiene que trabajar con más ángulo. Sumadas forman una «U»: en el fondo está la velocidad de mínima resistencia, con la que planeas más lejos.')}
+
+/* m2-4 · Flaps */
+{const d=8,kt='0;.2;.6;.8;1';
+ANIM['m2-4']=FIGA('Los flaps','0 0 330 212',
+`${FLOW(150)}${FLOW(165)}
+<g transform="translate(70,105)"><path d="M0,2 C-2,-10 30,-22 70,-20 C100,-18 112,-10 118,-5 L118,6 C80,8 30,9 0,2Z" ${PLS} ${SA}/>
+<g><path d="M117,-5 L152,1 L117,6Z" fill="var(--magbg)" stroke="var(--mag)" stroke-width="2" ${SA}/>${ROT(['0 117 0','32 117 0','32 117 0','0 117 0','0 117 0'],d,kt)}</g>
+<g transform="translate(60,-24)"><g>${ARW(0,0,0,-52,'var(--ok)',4)}<animateTransform attributeName="transform" type="scale" values="1;1.4;1.4;1;1" keyTimes="${kt}" dur="${d}s" ${RP}/></g></g>
+${AT(70,-40,'sustentación','k','start',11)}${AT(136,26,'flap','g',undefined,11)}</g>
+${APT(0,.2,d,190,'Flaps arriba: ala fina, buena para ir rápido.','Velocidad de pérdida: por ejemplo, 48 kt','b')}
+${APT(.2,.8,d,190,'Flaps abajo: el ala se curva y sustenta más,','así vuelas más despacio: pérdida a unos 42 kt','g')}
+${APT(.8,1,d,190,'Subes los flaps: vuelve el ala fina.','','b')}`,
+'los flaps son una parte trasera del ala que baja. Al bajarlos el ala se curva más y da más sustentación a la misma velocidad, así que puedes volar más despacio y aterrizar en menos pista. A cambio frenan mucho, por eso en crucero van arriba. Los números son de ejemplo: cada avión trae los suyos en el manual.')}
+
+/* m2-5 · Efectos de la hélice */
+{const d=10,kt='0;.15;.4;.55;.8;1',sp='M0,-52 C16,-44 16,-34 0,-28 C-16,-22 -16,-12 0,-6 C16,0 16,10 0,16 C-16,22 -16,32 0,38 C12,43 10,48 -8,50';
+const ped=(x,t,on)=>`<rect x="${x}" y="70" width="32" height="46" rx="6" fill="var(--card)" stroke="var(--ink)" stroke-width="2">${on?`<animate attributeName="fill" values="var(--card);#ffd0e6;var(--card)" keyTimes="0;.4;.8" calcMode="discrete" dur="${d}s" ${RP}/>`:''}</rect>${AT(x+16,132,t,'m',undefined,10)}`;
+ANIM['m2-5']=FIGA('Por qué el avión tira a la izquierda','0 0 330 215',
+`<g transform="translate(110,95)"><g>
+<g transform="scale(1.6)">${PTOP}</g>
+<g><path d="M0,44 V58" stroke="var(--blue)" stroke-width="4" ${SA}/>${ROT(['0 0 44','0 0 44','0 0 44','-25 0 44','-25 0 44','0 0 44'],d,kt)}</g>
+<path d="${sp}" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="8 6" ${SA}><animate attributeName="stroke-dashoffset" values="0;-28" dur=".6s" ${RP}/></path>
+${ARW(-30,40,-9,40,'var(--mag)',2.5)}
+${ROT(['0','-12','-12','0','0','0'],d,kt)}</g></g>
+${ped(222,'izquierdo',0)}${ped(268,'derecho',1)}${AT(266,58,'tus pies','m',undefined,11)}
+${APT(0,.4,d,186,'La hélice lanza el aire en espiral; golpea la deriva','por la izquierda y el morro se va a la izquierda.','g')}
+${APT(.4,.8,d,186,'Pisas el pedal derecho: el timón de dirección corrige','y el avión sigue recto por la pista.','k')}
+${APT(.8,1,d,186,'Al reducir potencia el efecto desaparece','y quitas el pie.','')}`,
+'en la mayoría de avionetas la hélice gira en el sentido de las agujas del reloj vista desde la cabina. El aire que empuja sale girando alrededor del avión y golpea la deriva por un lado; además el par del motor y el «factor P» también tiran hacia la izquierda. Por eso, con mucha potencia y poca velocidad (despegue y ascenso), se pisa el pedal derecho.')}
+
+/* m4-2 · La hélice es un ala que gira */
+ANIM['m4-2']=FIGA('La hélice es un ala que gira','0 0 330 200',
+`<circle cx="85" cy="92" r="66" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 5"/>
+<g><ellipse cx="85" cy="58" rx="8" ry="30" ${PLS}/><ellipse cx="85" cy="126" rx="8" ry="30" ${PLS}/>${ROT(['0 85 92','360 85 92'],1.6)}</g><circle cx="85" cy="92" r="10" fill="var(--ink)"/>
+${AT(85,180,'La hélice vista de frente','m',undefined,11)}
+${FLOW(122,.8,170,330)}${FLOW(138,.8,170,330)}
+<g transform="translate(250,130) rotate(-12)"><path d="M-45,2 C-47,-8 -22,-16 4,-14 C24,-12 38,-5 46,0 C24,3 -22,8 -45,2Z" ${PLS} ${SA}/></g>
+${ARW(250,112,250,52,'var(--ok)',4)}${AT(258,66,'tracción','k','start',12)}${AT(258,80,'(hacia delante)','m','start',10)}
+${ARW(225,160,180,160,'var(--mag)',2.5)}${AT(232,164,'la pala se mueve así','g','start',10)}
+${AT(250,190,'Corte de una pala','m',undefined,11)}`,
+'si cortas una pala, su forma es la de un ala. Al girar, cada pala «vuela» de lado y su sustentación apunta hacia delante: esa es la <b>tracción</b> que tira del avión. Por eso la pala está retorcida: la punta gira mucho más rápido que la raíz y necesita menos ángulo para trabajar bien.');
+
+/* m5-0 · ISA */
+{const d=9,kt='0;.8;1';
+const rd=(a,b,h,t,p)=>`<g${a>0?' opacity="0"':''}>${APH(a,b,d)}${AT(258,70,h,'b','start',15)}${AT(258,98,t,'r','start',15)}${AT(258,126,p,'k','start',15)}</g>`;
+ANIM['m5-0']=FIGA('La atmósfera estándar (ISA)','0 0 330 200',
+`<rect x="0" y="0" width="200" height="182" fill="var(--tip)"/><path d="M0,182 H200" stroke="var(--mut)" stroke-width="3"/>
+<path d="M60,30 V180" stroke="var(--ink)" stroke-width="2"/>${[[172,'0 ft'],[101,'5.000'],[30,'10.000']].map(([y,t])=>`<path d="M55,${y} H65" stroke="var(--ink)" stroke-width="2"/>${AT(52,y+4,t,'m','end',10)}`).join('')}
+<g><animateMotion path="M120,172 L120,34" keyPoints="0;1;1" keyTimes="${kt}" calcMode="linear" dur="${d}s" ${RP}/><g transform="scale(.7) rotate(-20)">${PSIDE}</g></g>
+<rect x="222" y="28" width="16" height="150" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/><circle cx="230" cy="180" r="12" fill="#e0322b"/>
+<rect x="226" y="70" width="8" height="110" fill="#e0322b"><animate attributeName="y" values="70;130;130" keyTimes="${kt}" dur="${d}s" ${RP}/><animate attributeName="height" values="110;50;50" keyTimes="${kt}" dur="${d}s" ${RP}/></rect>
+${AT(258,42,'Altitud','m','start',11)}${rd(0,.4,'0 ft','15 °C','1013 hPa')}${rd(.4,.8,'5.000 ft','5 °C','843 hPa')}${rd(.8,1,'10.000 ft','−5 °C','697 hPa')}`,
+'la ISA es un «día modelo» que sirve de regla para comparar: al nivel del mar, 15 °C y 1013 hPa; al subir, la temperatura baja unos 2 °C cada 1.000 ft y la presión, cerca del suelo, 1 hPa cada 30 ft más o menos. Los instrumentos y las tablas del manual se calculan con ella, y el día real se compara con la ISA: «ISA +10» es un día 10 °C más caluroso.')}
+
+/* m5-3 · Leer un METAR */
+{const T=[['LEMD','Aeropuerto: Madrid-Barajas (código OACI de 4 letras)'],['081030Z','Día 08 a las 10:30 UTC (la Z indica hora UTC)'],['24010KT','Viento de 240° a 10 nudos'],['9999','Visibilidad de 10 km o más'],['FEW030','Pocas nubes (1 o 2 octavos) a 3.000 ft'],['15/08','Temperatura 15 °C · punto de rocío 8 °C'],['Q1018','QNH 1018 hPa: lo pones en el altímetro']],d=17.5,cw=10.2,st=[37,73];let x=0,ln=0;
+const pos=T.map(([t],i)=>{if(i===4){ln=1;x=0}const p=[st[ln]+x*cw,ln?110:70,t.length];x+=t.length+1;return p});
+ANIM['m5-3']=FIGA('Cómo se lee un METAR','0 0 330 200',
+`<rect x="16" y="40" width="298" height="90" rx="10" fill="var(--tip)"/>
+${pos.map(([px,py,n],i)=>`<rect x="${(px-3).toFixed(1)}" y="${py-19}" width="${(n*cw+6).toFixed(1)}" height="26" rx="5" fill="#ffd0e6" opacity="${i?0:1}">${APH(i/7,(i+1)/7,d)}</rect>`).join('')}
+<text x="${st[0]}" y="70" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700">LEMD 081030Z 24010KT 9999</text>
+<text x="${st[1]}" y="110" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" font-weight="700">FEW030 15/08 Q1018</text>
+${T.map(([t,e],i)=>`<g${i?' opacity="0"':''}>${APH(i/7,(i+1)/7,d)}${AT(165,160,(i+1)+' · '+t,'g',undefined,15)}${AT(165,180,e,'',undefined,12)}</g>`).join('')}`,
+'el METAR se lee siempre en el mismo orden: dónde, cuándo, viento, visibilidad, nubes, temperaturas y presión. Si te aprendes el orden, cualquier METAR nuevo se entiende. A veces aparecen más grupos, como el tiempo presente (RA lluvia, BR neblina, TS tormenta).')}
+
+/* m5-4 · La tormenta (cumulonimbo) */
+{const d=12;
+ANIM['m5-4']=FIGA('Dentro de una tormenta','0 0 330 250',
+`<path d="M60,32 Q70,18 120,18 H250 Q292,20 302,34 Q262,38 222,42 L130,42 Q92,40 60,32Z" fill="#dfe6ee" stroke="var(--mut)" stroke-width="2"/>
+<path d="M110,175 C88,170 92,140 110,135 C95,120 105,95 125,95 C118,75 130,55 150,52 C150,40 175,35 190,48 C205,40 225,55 218,72 C240,78 240,105 225,112 C245,125 240,160 225,175Z" fill="#dfe6ee" stroke="var(--mut)" stroke-width="2"/>
+<g>${ARW(140,165,140,140,'var(--blue)',3)}${ARW(125,140,125,115,'var(--blue)',3)}<animateTransform attributeName="transform" type="translate" values="0,10;0,-60" dur="1.4s" ${RP}/><animate attributeName="opacity" values="0;1;1;0" dur="1.4s" ${RP}/></g>
+<g>${ARW(200,90,200,115,'var(--bad)',3)}${ARW(214,110,214,135,'var(--bad)',3)}<animateTransform attributeName="transform" type="translate" values="0,-10;0,55" dur="1.4s" ${RP}/><animate attributeName="opacity" values="0;1;1;0" dur="1.4s" ${RP}/></g>
+<path d="M188,178 V205 M200,178 V205 M212,178 V205 M224,178 V205" stroke="#3d8fdc" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" values="0;-24" dur=".5s" ${RP}/></path>
+<path d="M0,210 H330" stroke="var(--mut)" stroke-width="3"/>
+<g opacity="0">${APH(.33,.66,d)}${ARW(200,206,150,206,'var(--bad)',3)}${ARW(212,206,262,206,'var(--bad)',3)}</g>
+<path d="M172,70 L160,95 L172,95 L158,125" fill="none" stroke="#ffcc00" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0;1;0" keyTimes="0;.7;.72;.75;.77" calcMode="discrete" dur="${d/3}s" ${RP}/></path>
+<g transform="translate(55,195) scale(.45)">${PSIDE}</g>
+${APT(0,.33,d,226,'Corrientes que suben a más de 3.000 ft por minuto:','te pueden subir o sacudir sin que puedas evitarlo.','b')}
+${APT(.33,.66,d,226,'Corrientes que bajan y «revientan» contra el suelo','(microburst): muy peligrosas al despegar o aterrizar.','r')}
+${APT(.66,1,d,226,'Además: granizo, rayos, hielo y turbulencia fuerte.','La regla: mantente al menos a 10 NM.','g')}`,
+'el cumulonimbo (Cb) es la nube de tormenta: puede medir más de 10 km de alto y su techo se aplasta como un yunque. Dentro hay corrientes que suben y otras que bajan a la vez, con granizo, rayos y hielo. Ningún avión ligero puede con ella: se rodea con mucho margen y nunca se pasa por debajo.')}
+
+/* m5-5 · Brisa marina y terral */
+{const d=12,day='M70,140 H260 V68 H70 Z',night='M70,140 V68 H260 V140 Z';
+ANIM['m5-5']=FIGA('Brisa de mar y brisa de tierra','0 0 330 232',
+`<rect width="330" height="160" fill="#cfe6ff"><animate attributeName="fill" values="#cfe6ff;#1c2a4a" keyTimes="0;.5" calcMode="discrete" dur="${d}s" ${RP}/></rect>
+<rect y="160" width="140" height="40" fill="#3d8fdc"/><rect x="140" y="160" width="190" height="40" fill="#c9a36b"/>
+<text x="70" y="186" text-anchor="middle" style="fill:#fff" font-size="12">mar</text><text x="235" y="186" text-anchor="middle" style="fill:#3b2a14" font-size="12">tierra</text>
+<g>${APH(0,.5,d)}<circle cx="292" cy="30" r="14" fill="#ffcc33"/>
+<path d="${day}" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" values="0;-36" dur="1s" ${RP}/></path>
+${AHEAD(170,140,0,'var(--mag)',3,10)}${AHEAD(260,100,-Math.PI/2,'var(--mag)',3,10)}${AHEAD(160,68,Math.PI,'var(--mag)',3,10)}${AHEAD(70,110,Math.PI/2,'var(--mag)',3,10)}</g>
+<g opacity="0">${APH(.5,1,d)}<path d="M292,16 A14,14 0 1 0 300,42 A11,11 0 1 1 292,16Z" fill="#f4f1e6"/>
+<path d="${night}" fill="none" stroke="#ff8ac4" stroke-width="2.5" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" values="0;-36" dur="1.6s" ${RP}/></path>
+${AHEAD(170,140,Math.PI,'#ff8ac4',3,10)}${AHEAD(70,100,-Math.PI/2,'#ff8ac4',3,10)}${AHEAD(170,68,0,'#ff8ac4',3,10)}${AHEAD(260,110,Math.PI/2,'#ff8ac4',3,10)}</g>
+${APT(0,.5,d,212,'DE DÍA: la tierra se calienta más que el mar; el aire','sube sobre la tierra y entra viento del mar (brisa marina).','b')}
+${APT(.5,1,d,212,'DE NOCHE: la tierra se enfría más que el mar y','el viento sopla de tierra al mar (terral), más flojo.','')}`,
+'la tierra se calienta y se enfría mucho más rápido que el agua. De día el aire sobre la tierra se calienta y sube, y el aire más fresco del mar entra a ocupar su sitio: es la brisa marina. Suele empezar a media mañana y puede cambiar la pista en uso de un aeródromo de costa. De noche pasa lo contrario, aunque más débil.')}
+
+/* m6-1 · Rumbo verdadero, magnético y de brújula */
+{const d=12;const rose=[0,90,180,270].map(a=>{const r=a*Math.PI/180;return `<path d="M${(100+68*Math.sin(r)).toFixed(1)},${(105-68*Math.cos(r)).toFixed(1)} L${(100+76*Math.sin(r)).toFixed(1)},${(105-76*Math.cos(r)).toFixed(1)}" stroke="var(--mut)" stroke-width="2"/>`}).join('');
+const ln=(y,t,c,a)=>`<g${a?' opacity="0"':''}>${a?AON(a,d):''}${AT(206,y,t,c,'start',13)}</g>`;
+ANIM['m6-1']=FIGA('De la carta a la brújula','0 0 330 200',
+`<circle cx="100" cy="105" r="76" fill="var(--tip)" stroke="var(--line)" stroke-width="2"/>${rose}
+${ARW(100,105,100,34,'var(--blue)',3)}${AT(100,24,'N verdadero','b',undefined,11)}
+${ARW(100,105,188,105,'var(--ink)',3.5)}${AT(150,124,'derrota','',undefined,11)}
+<g opacity="0">${AON(.33,d)}<g transform="rotate(-10 100 105)">${ARW(100,105,100,40,'var(--mag)',3)}</g>${AT(52,44,'N magnético','g',undefined,11)}<path d="M94.8,75.5 A30,30 0 0 1 130,105" fill="none" stroke="var(--mag)" stroke-width="2"/></g>
+${ln(40,'Verdadero 090°','b',0)}${ln(66,'+ variación 10° W','g',.33)}${ln(88,'= magnético 100°','g',.33)}${ln(114,'+ desvío 2°','',.66)}${ln(136,'= brújula 102°','',.66)}
+${APT(0,.33,d,192,'En la carta mides el rumbo respecto al norte verdadero.','','b',undefined,11)}${APT(.33,.66,d,192,'La brújula apunta al norte magnético: sumas la variación oeste.','','g',undefined,11)}${APT(.66,1,d,192,'Y corriges el pequeño error de tu brújula (desvío).','','',undefined,11)}`,
+'la carta está dibujada respecto al norte verdadero, pero la brújula apunta al norte magnético, que está en otro sitio. La diferencia es la <b>variación</b> (viene en la carta): oeste se suma, este se resta. Luego cada brújula tiene un pequeño error por los metales y la electricidad del avión, el <b>desvío</b>, que viene en una tarjeta junto a ella. En España la variación hoy es muy pequeña; aquí está exagerada para que se vea.')}
+
+/* m6-3 · NDB y ADF */
+{const d=9,sx=150,sy=55,py=150,N=9,xs=[...Array(N)].map((_,i)=>20+230*i/(N-1));const ang=xs.map(x=>(Math.atan2(sy-py,sx-x)*180/Math.PI).toFixed(1));
+ANIM['m6-3']=FIGA('El NDB y la aguja del ADF','0 0 330 205',
+`<circle cx="${sx}" cy="${sy}" r="14" fill="none" stroke="var(--mag)" stroke-width="2" stroke-dasharray="2 3"/><circle cx="${sx}" cy="${sy}" r="4" fill="var(--mag)"/>${AT(sx,sy-20,'NDB','g',undefined,11)}
+<line y1="${py}" x2="${sx}" y2="${sy}" stroke="var(--mag)" stroke-width="1.5" stroke-dasharray="4 4"><animate attributeName="x1" values="20;250" dur="${d}s" ${RP}/></line>
+<path d="M10,${py} H260" stroke="var(--line)" stroke-width="2"/>
+<g><animateMotion path="M20,${py} L250,${py}" dur="${d}s" ${RP}/><g transform="rotate(90) scale(.5)">${PTOP}</g></g>
+<circle cx="285" cy="62" r="38" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>${AT(285,36,'0','',undefined,10)}${AT(316,66,'90','',undefined,10)}${AT(285,96,'180','',undefined,10)}${AT(254,66,'270','',undefined,10)}
+<path d="M285,62 l-6,-4 l6,-24 l6,24 Z" fill="var(--mag)"/><g><path d="M285,62 V30" stroke="var(--mag)" stroke-width="3.5" ${SA}/>${ROT(ang.map(a=>a+' 285 62'),d,xs.map((_,i)=>(i/(N-1)).toFixed(3)).join(';'))}</g>
+<path d="M285,52 v20 M277,58 h16" stroke="var(--ink)" stroke-width="2"/>${AT(285,116,'ADF','m',undefined,11)}
+${AT(165,184,'La aguja del ADF siempre apunta a la emisora:','b')}${AT(165,199,'al pasarla, gira de delante hacia atrás.','m')}`,
+'el NDB es una emisora en tierra muy sencilla y el ADF del avión tiene una aguja que siempre apunta hacia ella. La aguja te da la <b>marcación relativa</b>: cuántos grados a la izquierda o la derecha del morro está la emisora. Sumándola a tu rumbo sabes en qué dirección está.')}
+
+/* m7-2 · Prioridad de paso */
+{const d=15,a=1/3,b=2/3,pl=`<g transform="rotate(90) scale(.5)">${PTOP}</g>`,mv=(p,k0,k1)=>{const kp=[],kt=[];if(k0>0){kp.push(0);kt.push(0)}kp.push(0);kt.push(k0.toFixed(3));kp.push(1);kt.push(k1.toFixed(3));if(k1<1){kp.push(1);kt.push(1)}return `<g><animateMotion path="${p}" rotate="auto" keyPoints="${kp.join(';')}" keyTimes="${kt.join(';')}" calcMode="linear" dur="${d}s" ${RP}/>${pl}</g>`};
+ANIM['m7-2']=FIGA('Quién se aparta en el aire','0 0 330 210',
+`<g>${APH(0,a,d)}${mv('M10,100 L120,100 Q150,100 160,120 L320,126',0,a)}${mv('M320,100 L210,100 Q180,100 170,80 L10,74',0,a)}${APT(0,a,d,180,'De frente: los dos se apartan hacia su derecha.','','b')}</g>
+<g opacity="0">${APH(a,b,d)}<path d="M0,80 H330" stroke="var(--line)" stroke-dasharray="4 5"/>${mv('M330,80 L0,80',a,b)}${mv('M140,205 L140,140 Q140,116 168,116 L235,116 Q262,116 262,90 L262,0',a,b)}${AT(300,70,'prioridad','k',undefined,11)}${AT(165,180,'Se cruzan: cede el que tiene al otro a su derecha;','g')}${AT(165,195,'se aparta y pasa por detrás.','m')}</g>
+<g opacity="0">${APH(b,1,d)}${mv('M40,110 L200,110',b,1)}${mv('M0,110 L50,110 Q70,110 80,138 L210,138 Q232,138 242,110 L330,110',b,1)}${AT(165,180,'Adelantar: el que adelanta pasa por la derecha','b')}${AT(165,195,'del otro y bien separado.','m')}</g>`,
+'en el aire no hay carriles ni semáforos, así que todos siguen las mismas reglas: de frente, los dos a la derecha; si se cruzan, el que ve al otro a su derecha cede el paso; y se adelanta por la derecha. Además, quien maniobra peor tiene preferencia (globos, planeadores…) y el avión que está aterrizando tiene prioridad.')}
+
+/* m7-5 · Niveles según el rumbo */
+{const d=12,tx=(a,b,l)=>`<g${a>0?' opacity="0"':''}>${APH(a,b,d)}${l.map(([t,c,fs],i)=>AT(180,46+i*24,t,c,'start',fs||12)).join('')}</g>`;
+ANIM['m7-5']=FIGA('A qué altitud vuelas según tu rumbo','0 0 330 195',
+`<path d="M95,28 A72,72 0 0 1 95,172 Z" fill="var(--okbg)"/><path d="M95,28 A72,72 0 0 0 95,172 Z" fill="var(--magbg)"/><circle cx="95" cy="100" r="72" fill="none" stroke="var(--line)" stroke-width="2"/>
+${AT(95,22,'N','',undefined,11)}${AT(150,104,'000–179°','k',undefined,10)}${AT(40,104,'180–359°','g',undefined,10)}
+<g transform="translate(95,100)"><g><path d="M0,0 V-64" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/><g transform="scale(.6)">${PTOP}</g>${ROT(['0','360'],d)}</g></g>
+${tx(0,.5,[['Hacia el este','k',14],['(rumbo 000° a 179°)','m',11],['miles impares + 500 ft',''],['3.500 · 5.500 · 7.500 ft','k']])}
+${tx(.5,1,[['Hacia el oeste','g',14],['(rumbo 180° a 359°)','m',11],['miles pares + 500 ft',''],['4.500 · 6.500 · 8.500 ft','g']])}
+${AT(250,165,'(VFR, por encima de 3.000 ft','m',undefined,10)}${AT(250,178,'sobre el terreno)','m',undefined,10)}`,
+'en VFR, por encima de 3.000 ft sobre el terreno, la altitud de crucero depende de tu derrota magnética: hacia el este (000° a 179°), miles impares más 500 ft; hacia el oeste (180° a 359°), miles pares más 500 ft. Así, dos aviones que vuelan en sentidos contrarios quedan separados al menos 1.000 ft. En IFR es igual, pero sin los 500 ft.')}
+
+/* m8-0 · Hipoxia: menos oxígeno en cada respiración */
+{let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+const box=(x,t,n,p,i)=>{let dots='';for(let k=0;k<n;k++){const cx=(x+8+rnd()*64).toFixed(0),cy=(48+rnd()*84).toFixed(0);dots+=`<g><circle cx="${cx}" cy="${cy}" r="4" fill="var(--blue)"/><animateTransform attributeName="transform" type="translate" values="0,0;${(rnd()*4-2).toFixed(1)},${(rnd()*4-2).toFixed(1)};0,0" dur="${(1+rnd()).toFixed(1)}s" ${RP}/></g>`}
+ return `<rect x="${x}" y="40" width="80" height="100" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"><animate attributeName="stroke" values="${[0,1,2].map(j=>j===i?'#b0156b':'#9aa7b6').join(';')}" keyTimes="0;.333;.667" calcMode="discrete" dur="9s" ${RP}/></rect>${dots}${AT(x+40,30,t,'',undefined,12)}${AT(x+40,160,p,'b',undefined,15)}`};
+ANIM['m8-0']=FIGA('Por qué falta oxígeno en altura','0 0 330 205',
+`${box(15,'Nivel del mar',30,'100 %',0)}${box(125,'10.000 ft',21,'69 %',1)}${box(235,'18.000 ft',15,'50 %',2)}
+${AT(165,180,'Oxígeno que entra en cada respiración. Siempre es el 21 %','m',undefined,11)}${AT(165,195,'del aire, pero arriba el aire está más «suelto».','m',undefined,11)}`,
+'el aire de arriba tiene el mismo porcentaje de oxígeno (21 %), pero como hay menos presión las moléculas están más separadas y en cada respiración entra menos. Por encima de unos 10.000 ft el cerebro empieza a notarlo sin que te des cuenta: euforia, errores, sueño. Por eso las normas exigen oxígeno a partir de cierta altitud.')}
+
+/* m8-1 · Ilusión del oído interno */
+{const d=12,kt='0;.1;.3;.6;.7;1';let tk='',fl='';for(let i=0;i<8;i++){const a=i*Math.PI/4;tk+=`<path d="M${(100+44*Math.cos(a)).toFixed(1)},${(95+44*Math.sin(a)).toFixed(1)} L${(100+56*Math.cos(a)).toFixed(1)},${(95+56*Math.sin(a)).toFixed(1)}" stroke="var(--blue)" stroke-width="2"/>`;const b=a+.4;fl+=`<circle cx="${(100+50*Math.cos(b)).toFixed(1)}" cy="${(95+50*Math.sin(b)).toFixed(1)}" r="3" fill="#3d8fdc"/>`}
+const tx=(a,b,l)=>`<g${a>0?' opacity="0"':''}>${APH(a,b,d)}${l.map(([t,c,fs],i)=>AT(172,60+i*20,t,c,'start',fs||11.5)).join('')}</g>`;
+ANIM['m8-1']=FIGA('El oído interno puede engañarte','0 0 330 190',
+`<circle cx="100" cy="95" r="50" fill="none" stroke="var(--tip)" stroke-width="16"/><circle cx="100" cy="95" r="58" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="100" cy="95" r="42" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+<g>${tk}<g><path d="M100,37 V53" stroke="var(--mag)" stroke-width="4" ${SA}/>${ROT(['0 100 45','0 100 45','-35 100 45','0 100 45','0 100 45','35 100 45','0 100 45'],d,'0;.1;.2;.35;.6;.7;.95')}</g>${ROT(['0 100 95','0 100 95','160 100 95','520 100 95','600 100 95','600 100 95'],d,kt)}</g>
+<g>${fl}${ROT(['0 100 95','0 100 95','100 100 95','460 100 95','620 100 95','650 100 95'],d,kt)}</g>
+${AT(100,170,'canal con líquido','m',undefined,10)}${AT(100,183,'y pelillos (en rosa)','m',undefined,10)}
+${tx(0,.3,[['1 · Empiezas a girar','b',14],['El líquido se queda atrás y'],['dobla los pelillos: lo notas.']])}
+${tx(.3,.6,[['2 · Giro constante','b',14],['El líquido gira igual que el canal:'],['¡dejas de notar que giras!','r']])}
+${tx(.6,1,[['3 · Dejas de girar','b',14],['El líquido sigue moviéndose:'],['crees que giras al otro lado.','r']])}`,
+'dentro del oído tienes tres canales con líquido y unos pelillos que notan cuándo se mueve. Solo detectan los <b>cambios</b> de giro: en un viraje largo y suave dejas de notarlo, y al nivelar crees que giras al revés. Sin ver el horizonte el cuerpo te engaña; por eso, en nubes o de noche, se vuela mirando los instrumentos.')}
+
+/* m9-3 · Radar y transpondedor */
+{const d=16,C=[['7000','VFR sin código asignado (en Europa)','#7dff9e','EC-KJP'],['7700','Emergencia','#ff6b6b','EMRG'],['7600','Fallo de radio','#ffd166','RCF'],['7500','Interferencia ilícita (secuestro)','#ff6b6b','HIJ']];
+ANIM['m9-3']=FIGA('El transpondedor en la pantalla del controlador','0 0 330 200',
+`<circle cx="100" cy="100" r="80" fill="#0e2a1e" stroke="var(--ink)" stroke-width="2"/><circle cx="100" cy="100" r="53" fill="none" stroke="#1f5a3c"/><circle cx="100" cy="100" r="27" fill="none" stroke="#1f5a3c"/>
+<g><path d="M100,100 L100,20 A80,80 0 0 1 128,25Z" fill="#7dff9e" opacity=".35"/>${ROT(['0 100 100','360 100 100'],3)}</g>
+<rect x="133" y="62" width="7" height="7" fill="#7dff9e"/>
+${C.map(([c,t,col,lb],i)=>`<g${i?' opacity="0"':''}>${APH(i/4,(i+1)/4,d)}<text x="${i?62:52}" y="52" style="fill:${col}" font-size="11" font-family="ui-monospace,Menlo,monospace">${lb}</text><text x="62" y="66" style="fill:${col}" font-size="11" font-family="ui-monospace,Menlo,monospace">${c} A035</text>
+<rect x="200" y="40" width="120" height="44" rx="6" fill="#1b1f24"/><text x="260" y="71" text-anchor="middle" style="fill:#ffb03a" font-size="24" font-family="ui-monospace,Menlo,monospace">${c}</text>${AT(260,108,t.length>26?t.slice(0,t.indexOf(' (')):t,i?'r':'k',undefined,11)}${t.includes(' (')&&t.length>26?AT(260,124,t.slice(t.indexOf(' (')+1),'m',undefined,11):''}</g>`).join('')}
+${AT(260,32,'transpondedor','m',undefined,10)}${AT(165,196,'El código y la altitud aparecen junto a tu punto en el radar.','m',undefined,11)}`,
+'el radar secundario «pregunta» y el transpondedor del avión contesta con su código y su altitud, que aparecen junto al punto en la pantalla del controlador. El controlador te asigna un código, pero hay tres especiales que debes saberte: <b>7700</b> emergencia, <b>7600</b> fallo de radio y <b>7500</b> interferencia ilícita. En VFR sin código asignado, en Europa se usa el 7000.')}
+
+/* m10-1 · Peso y centrado */
+{const d=12,kt='0;.33;.45;.66;.78;1';
+ANIM['m10-1']=FIGA('El avión es un balancín','0 0 330 205',
+`<path d="M165,138 L150,160 H180Z" fill="var(--ink)"/><path d="M60,160 H270" stroke="var(--mut)" stroke-width="3"/>
+<g><g class="nss" transform="translate(165,122) scale(2.4)">${PSIDE}<g><rect x="-5" y="-4" width="9" height="7" rx="1.5" fill="#c98d53" stroke="var(--ink)" stroke-width="1"/><animateTransform attributeName="transform" type="translate" values="0,0;0,0;-24,0;-24,0;0,0;0,0" keyTimes="${kt}" dur="${d}s" ${RP}/></g></g>${ROT(['0 165 138','0 165 138','-12 165 138','-12 165 138','0 165 138','0 165 138'],d,kt)}</g>
+<rect x="110" y="172" width="110" height="8" rx="4" fill="var(--badbg)"/><rect x="140" y="172" width="45" height="8" rx="4" fill="var(--ok)"/>${AT(104,180,'atrás','m','end',10)}${AT(226,180,'delante','m','start',10)}${AT(162,198,'límites del CG','k',undefined,10)}
+<g><path d="M165,170 l-6,-9 h12z" fill="var(--mag)"/><animateTransform attributeName="transform" type="translate" values="0,0;0,0;-42,0;-42,0;0,0;0,0" keyTimes="${kt}" dur="${d}s" ${RP}/></g>
+${APT(0,.33,d,20,'Carga bien repartida: el CG está dentro de los límites.','','k')}
+${APT(.33,.78,d,20,'Mucho peso atrás: el CG se sale de los límites, el morro','sube y el avión puede volverse incontrolable.','r')}
+${APT(.78,1,d,20,'Vuelves a colocar la carga: avión equilibrado.','','k')}`,
+'el avión se comporta como un balancín apoyado en su <b>centro de gravedad</b> (CG). Si cargas mucho peso atrás, el CG se va hacia la cola: el avión se vuelve inestable y puede ser imposible salir de una pérdida. Con el CG demasiado adelante cuesta levantar el morro. Por eso antes de volar se calcula dónde queda el CG con los pasajeros, el equipaje y el combustible.')}
+
+/* m10-3 · Planeo */
+{const d=12,sc=55;
+ANIM['m10-3']=FIGA('¿Hasta dónde llegas sin motor?','0 0 330 222',
+`<path d="M20,175 H320" stroke="var(--mut)" stroke-width="3"/><path d="M30,45 V175" stroke="var(--line)" stroke-dasharray="4 4"/>${AT(34,38,'3.000 ft','m','start',11)}
+${[0,1,2,3,4,5].map(n=>`<path d="M${30+n*sc},175 v6" stroke="var(--mut)" stroke-width="2"/>${AT(30+n*sc,194,n+(n===5?' NM':''),'m',undefined,10)}`).join('')}
+<g>${APH(0,.5,d)}<path d="M30,45 L277,173" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/><g><animateMotion path="M30,45 L277,171" rotate="auto" keyPoints="0;1;1" keyTimes="0;.42;1" calcMode="linear" dur="${d}s" ${RP}/><g transform="scale(.6)">${PSIDE}</g></g></g>
+<g opacity="0">${APH(.5,1,d)}<path d="M30,45 L277,173" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/><path d="M30,45 Q95,38 130,95 L172,173" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/><g><animateMotion path="M30,45 Q95,38 130,95 L172,171" rotate="auto" keyPoints="0;0;1;1" keyTimes="0;.5;.9;1" calcMode="linear" dur="${d}s" ${RP}/><g transform="scale(.6)">${PSIDE}</g></g></g>
+${APT(0,.5,d,206,'A la velocidad de mejor planeo: unas 4,5 NM (8 km).','','k')}
+${APT(.5,1,d,206,'Si levantas el morro para «aguantar»: llegas MUCHO menos lejos.','','r',undefined,11.5)}`,
+'sin motor el avión no cae: planea, cambiando altura por distancia. Una avioneta típica avanza unas 9 veces lo que baja (la altura está exagerada en el dibujo). Para llegar lo más lejos posible se vuela a la <b>velocidad de mejor planeo</b> del manual (en muchas avionetas, unos 65-70 kt). Lo que parece lógico, subir el morro para «aguantar», hace justo lo contrario.')}
+
+/* m11-4 · Cizalladura en la aproximación */
+{const d=12,sp=(a,b,dd,v,c)=>`<g${a>0?' opacity="0"':''}>${APH(a,b,d)}<text x="292" y="46" text-anchor="middle" class="${c}" font-size="22" font-weight="700">${v}</text></g>`;
+ANIM['m11-4']=FIGA('La cizalladura al aterrizar','0 0 330 230',
+`<path d="M20,40 L255,170" stroke="var(--ok)" stroke-width="2" stroke-dasharray="6 5"/>${AT(70,36,'senda correcta','k','start',10)}
+<rect x="245" y="170" width="80" height="7" fill="var(--mut)"/><path d="M0,178 H330" stroke="var(--line)" stroke-width="2"/>
+<g>${ARW(140,62,105,62,'var(--blue)',2.5)}${ARW(140,76,105,76,'var(--blue)',2.5)}<animate attributeName="opacity" values=".3;1;.3" dur="1.2s" ${RP}/></g>${AT(122,52,'de cara','b',undefined,10)}
+<g>${ARW(170,70,170,100,'var(--bad)',2.5)}${ARW(184,74,184,104,'var(--bad)',2.5)}<animate attributeName="opacity" values=".3;1;.3" dur="1.2s" ${RP}/></g>
+<g>${ARW(185,128,220,128,'var(--bad)',2.5)}${ARW(185,142,220,142,'var(--bad)',2.5)}<animate attributeName="opacity" values=".3;1;.3" dur="1.2s" ${RP}/></g>${AT(203,120,'de cola','r',undefined,10)}
+<g><animateMotion path="M20,40 L90,79 Q118,86 140,82 Q172,92 192,148 Q205,172 232,175" rotate="auto" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear" dur="${d}s" ${RP}/><g transform="scale(.5)">${PSIDE}</g></g>
+<rect x="258" y="18" width="68" height="36" rx="6" fill="var(--card)" stroke="var(--line)"/>${AT(292,14,'velocidad','m',undefined,10)}
+${sp(0,.25,d,'70 kt','')}${sp(.25,.45,d,'82 kt','b')}${sp(.45,1,d,'55 kt','r')}
+${APT(0,.25,d,200,'Aproximación normal: 70 kt, en la senda.','','')}
+${APT(.25,.45,d,200,'Viento de cara de repente: ganas velocidad y te subes.','Parece que todo va bien…','b','m',11.5)}
+${APT(.45,1,d,200,'…y después, viento de cola y descendente: pierdes velocidad','y te hundes. Escape: potencia máxima y al aire.','r','r',11.5)}`,
+'la cizalladura es un cambio brusco del viento en poca distancia, típico debajo de las tormentas. Primero suele llegar viento de cara (ganas velocidad y parece que todo va bien) y justo después viento de cola y una corriente que baja: pierdes velocidad y te hundes cerca del suelo. Si la notas, motor y al aire con toda la potencia; y mejor todavía, no te aproximes con tormentas cerca.')}
 
 const FIG_FORCES=`<figure><svg viewBox="0 0 400 220" role="img" aria-label="Las cuatro fuerzas"><g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M90 120 Q100 104 140 102 L290 100 Q330 102 338 116 Q330 128 290 130 L140 132 Q100 132 90 120Z" fill="var(--tip)" stroke="var(--blue)" stroke-width="3"/>
