@@ -202,6 +202,7 @@ ol.route li.cur button{border:2px solid var(--blue);box-shadow:0 4px 14px #1d4f9
 ol.route li.ok .rdot{background:var(--ok);color:var(--card)}ol.route li.cur .rdot{background:var(--blue);color:var(--card)}
 .rtx{flex:1;display:flex;flex-direction:column;gap:2px}.rtx>span{font-size:14px;color:var(--mut)}.rtx .meter{margin-top:6px}
 ol.route li.ok .rtx b{color:var(--mut)}
+.lvs{margin:0}.lvs button{font-weight:600}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--ink);font:inherit;cursor:pointer;min-height:96px}
 .tile .tic{font-size:24px}.tile span:last-child{font-size:13px;color:var(--mut)}.tile:disabled{opacity:.5}
@@ -803,7 +804,7 @@ const MODS=[
 {q:"Para llevar pasajeros con PPL necesitas haber hecho en los últimos 90 días:",o:["3 despegues y 3 aterrizajes","1 vuelo de 1 hora","10 despegues y aterrizajes","Un examen con instructor"],a:0,e:"Experiencia reciente: 3 despegues y 3 aterrizajes como piloto a los mandos en los 90 días previos."},
 {q:"¿Cuánto tiempo es válida la habilitación SEP?",o:["24 meses","12 meses","Indefinida","5 años"],a:0,e:"La habilitación de clase SEP se revalida cada 24 meses."}
 ]},
-{id:'mb',t:'Mates y física desde cero',s:'Repaso muy despacio, como si fuera la primera vez: números, fracciones, porcentajes, ecuaciones, unidades y física',les:[
+{id:'mb',t:'Mates y física desde cero',s:'Números, fracciones, porcentajes, ecuaciones y física, muy despacio',les:[
 {t:'Antes de empezar: cómo usar este repaso',h:`<p>Si hace años que no tocas las matemáticas, es <b>normal no acordarse</b>. Aquí no hace falta que sepas nada: empezamos desde lo más básico y cada lección se apoya en la anterior.</p>
 <div class="tip"><b>Cada lección tiene siempre lo mismo:</b>
 <ul style="margin:4px 0 0"><li>✈️ <b>Para qué te sirve</b> en el avión.</li><li>🧩 <b>La idea</b>, explicada con cosas de la vida diaria.</li><li>👣 <b>Un ejemplo resuelto paso a paso</b>, sin saltarse nada.</li><li>⚠️ <b>El error típico</b> que comete casi todo el mundo.</li><li>✍️ <b>Prueba tú</b>: pequeños ejercicios. Piensa la respuesta y luego toca «Ver solución».</li></ul></div>
@@ -3089,7 +3090,7 @@ ${nx?`<h2 style="margin:12px 0 4px">${nx.t}</h2><p class="small muted" style="ma
   if(nx)$('#cont').onclick=nx.fn;
   app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const s=st[+b.dataset.st],i=+b.dataset.st;
     if(i===4){go({v:'tests'});return}if(i===5){go({v:'eng'});return}if(s.ids.length===1){go({v:'mod',m:s.ids[0]});return}
-    P.tsec=Object.assign({base:1,ppl:1},P.tsec);if(i===6)P.tsec.atpl=1;else P.tsec.ppl=1;save();go({v:'temario'})});
+    P.tlev=i===6?'atpl':'ppl';save();go({v:'temario'})});
   $('#pmh').onclick=()=>go({v:'mates'});$('#rev').onclick=()=>startQuiz('wrong');$('#simh').onclick=()=>go({v:'sim'});
   $('#tpl').onclick=()=>go({v:'plan'});
   installWire();if(planOn)wireToday();
@@ -3097,19 +3098,21 @@ ${nx?`<h2 style="margin:12px 0 4px">${nx.t}</h2><p class="small muted" style="ma
 const atplGate=()=>{const n=ASIG.filter((_,i)=>((P.asig||{})[i]||0)>=75).length,en=alang()==='en';return `<div class="tip" style="background:var(--magbg)"><b>${en?'🇬🇧 Este nivel está en inglés':'🇪🇸 Has puesto este nivel en español'}</b>${en?'El ATPL se estudia en inglés, como en las escuelas y las aerolíneas. Cada lección tiene un botón «Ver en español» y un vocabulario con pronunciación.':'Puedes volver al inglés desde cualquier lección con «Back to English».'} ${n<9?`Te recomendamos empezarlo cuando apruebes los 9 exámenes del PPL: llevas <b>${n}/9</b>.`:'Ya has aprobado los 9 exámenes del PPL: ¡a por el ATPL!'}<button class="lgb btn alt" type="button" style="margin:10px 0 0">${en?'Ver el ATPL en español':'Pasar el ATPL a inglés'}</button></div>`};
 function vTemario(){
   navOn('temario');setTop('Temario');
-  const card=(m,num)=>{const p=modPct(m),b=P.best[m.id];return `<button class="mod" data-m="${m.id}"><span class="num ${p>=100?'done':''}" ${String(num).length>2?'style="font-size:16px"':''}>${num}</span><span style="flex:1"><span class="t">${m.t}</span><span class="s" style="display:block">${m.en?m.en+' · ':''}${m.s}</span>
-<span class="meter"><i style="width:${p}%"></i></span></span>${b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:''}</button>`};
-  const atq=ATPL.reduce((a,m)=>a+m.q.length,0),atl=ATPL.reduce((a,m)=>a+m.les.length,0),atp=Math.round(ATPL.reduce((a,m)=>a+modPct(m),0)/ATPL.length);
-  const sec=(id,t,sub,body,open)=>`<details class="tsec" id="${id}" ${open?'open':''}><summary><span><b>${t}</b><span class="s">${sub}</span></span></summary>${body}</details>`;
-  const op=P.tsec||{base:1,ppl:1};
-  app.innerHTML=`<p class="muted">Organizado por niveles: empieza por lo básico, prepara las 9 asignaturas del PPL y sigue con las 13 del ATPL si vas a ser piloto profesional.</p>`+`<button class="btn alt" id="tpl" style="margin-top:0">📅 ${P.plan&&P.plan.on?'Mi plan de estudio':'Crear mi plan de estudio'}</button>`+
-  sec('base','1 · Empieza aquí','Requisitos en España, mates y física desde cero',['m0','mb','mat'].map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join(''),op.base)+
-  sec('ppl','2 · PPL(A): las 9 asignaturas del examen de AESA',`${PPLORD.length} temas · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).les.length,0)} lecciones · ${PPLORD.reduce((a,id)=>a+MODS.find(x=>x.id===id).q.length,0)} preguntas`,
-    ASIG.map(([t,ids])=>`<h3 class="asg">${t}</h3>`+ids.map(id=>{const m=MODS.find(x=>x.id===id);return card(m,tnum(m))}).join('')).join(''),op.ppl)+
-  sec('atpl','3 · ATPL(A): las 13 asignaturas de piloto de línea · en inglés',`${ATPL.length} asignaturas · ${atl} lecciones · ${atq} preguntas · progreso ${atp} %`,
-    `<div class="tip"><b>Programa EASA ATPL(A)</b>Se estudia en una escuela aprobada (ATO) tras el PPL o en un curso integrado. Cada asignatura se aprueba con un 75 %, todas en 18 meses, con un máximo de 6 convocatorias y 4 intentos por asignatura. Aquí tienes lo esencial de cada una, en el orden y con el número oficial del programa; amplía lo del PPL.</div>`+atplGate()+ATPL.map(m=>card(m,m.c)).join(''),op.atpl);
-  $('#tpl').onclick=()=>go({v:'plan'});wireLang();app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go({v:'mod',m:b.dataset.m}));
-  app.querySelectorAll('details.tsec').forEach(d=>d.ontoggle=()=>{P.tsec=Object.assign({base:1,ppl:1},P.tsec);P.tsec[d.id]=d.open?1:0;save()});
+  const asgOf=id=>{const x=ASIG.find(a=>a[1].includes(id));return x&&x[1].length>1?x[0]:''};
+  const L=[
+   {k:'base',t:'Bases',h:'Empieza aquí: el camino para ser piloto y las matemáticas que necesitas.',ids:['m0','mb','mat']},
+   {k:'ppl',t:'PPL',h:'La licencia de piloto privado: los temas de las 9 asignaturas del examen de AESA, en orden.',ids:PPLORD},
+   {k:'atpl',t:'ATPL',h:'Piloto de línea: las 13 asignaturas, en inglés. Mejor después de aprobar el PPL.',ids:ATPL.map(m=>m.id)}];
+  const all=L.flatMap(l=>l.ids),curId=all.find(id=>modPct(modById(id))<100);
+  const lv=L.find(l=>l.k===P.tlev)||L.find(l=>l.ids.includes(curId))||L[0];
+  const row=(id,n)=>{const m=modById(id),p=modPct(m),b=P.best[id],done=p>=100,cur=id===curId,sub=lv.k==='ppl'&&asgOf(id)?'Asignatura: '+asgOf(id):lv.k==='atpl'?'Asignatura '+m.c:m.s;
+    return `<li class="${done?'ok':cur?'cur':''}"><button data-m="${id}"><span class="rdot">${done?'✓':n}</span><span class="rtx"><b>${m.t}</b><span>${sub}</span>${!done&&p>0?`<span class="meter"><i style="width:${p}%"></i></span>`:''}</span>${cur?'<span class="pill">Ahora</span>':b!=null?`<span class="pill ${b>=75?'ok':'bad'}">${b} %</span>`:'<span class="muted">›</span>'}</button></li>`};
+  const pct=Math.round(lv.ids.reduce((a,id)=>a+modPct(modById(id)),0)/lv.ids.length);
+  app.innerHTML=`<div class="seg lvs" role="tablist">${L.map((l,i)=>`<button data-lv="${l.k}" role="tab" class="${l===lv?'on':''}">${i+1} · ${l.t}</button>`).join('')}</div>
+<p class="muted" style="margin:12px 0 4px">${lv.h}</p><p class="small muted" style="margin:0 0 12px">${lv.ids.length} temas · ${lv.ids.reduce((a,id)=>a+modById(id).les.length,0)} lecciones · llevas el ${pct} %</p>
+${lv.k==='atpl'?atplGate():''}<ol class="route">${lv.ids.map((id,i)=>row(id,i+1)).join('')}</ol>`;
+  app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{P.tlev=b.dataset.lv;save();vTemario();scrollTo(0,0)});
+  wireLang();app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go({v:'mod',m:b.dataset.m}));
 }
 function vMod(){
   const en=ENGM.find(x=>x.id===V.m),m=modById(V.m),i=MODS.indexOf(m);
