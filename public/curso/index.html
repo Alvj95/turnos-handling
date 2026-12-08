@@ -194,11 +194,11 @@ details.try[open] summary::after{content:''}details.try p{margin:0 0 12px;paddin
 .card.next{border:2px solid var(--blue)}.nxh{display:flex;justify-content:space-between;align-items:center;gap:8px}.btn.big1{min-height:58px;font-size:19px;margin:12px 0 10px}
 .hsec{margin:22px 0 8px}
 ol.route{list-style:none;padding:0;margin:0 0 8px;position:relative}
-ol.route li{position:relative}ol.route li:not(:last-child)::after{content:'';position:absolute;left:31px;top:58px;bottom:-6px;width:3px;background:var(--line)}
+ol.route li{position:relative}ol.route li:not(:last-child)::after{content:'';position:absolute;left:28px;top:44px;bottom:-8px;width:3px;background:var(--line)}
 ol.route li.ok:not(:last-child)::after{background:var(--ok)}
-ol.route button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 10px;color:var(--ink);font:inherit;cursor:pointer;position:relative;z-index:1}
+ol.route button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 0 8px;min-height:52px;color:var(--ink);font:inherit;cursor:pointer;position:relative;z-index:1}
 ol.route li.cur button{border:2px solid var(--blue);box-shadow:0 4px 14px #1d4f9122}
-.rdot{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 19px "Barlow Condensed",sans-serif;background:var(--tip);color:var(--blue)}
+.rdot{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 19px "Barlow Condensed",sans-serif;background:var(--tip);color:var(--blue)}
 ol.route li.ok .rdot{background:var(--ok);color:var(--card)}ol.route li.cur .rdot{background:var(--blue);color:var(--card)}
 .rtx{flex:1;display:flex;flex-direction:column;gap:2px}.rtx>span{font-size:14px;color:var(--mut)}.rtx .meter{margin-top:6px}
 ol.route li.ok .rtx b{color:var(--mut)}
@@ -230,8 +230,8 @@ ol.route li.ok .rtx b{color:var(--mut)}
 .tsec .mod{border-color:var(--line)}.asg{margin:14px 4px 8px;font-size:15px;color:var(--blue);text-transform:uppercase;letter-spacing:.04em}
 .inst{display:flex;gap:14px;align-items:flex-start;border-color:var(--blue)}.inst .iic{flex:none;width:56px;height:56px;border-radius:14px;overflow:hidden}.inst a.btn{text-decoration:none}.inst .btn{margin:8px 0 0}
 .lnk{background:none;border:0;color:var(--mut);font-size:14px;text-decoration:underline;padding:10px 0 0;cursor:pointer}
-nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav.bot button{background:none;border:0;min-height:62px;font-size:12px;padding:0 2px;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav.bot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 max(0px,calc((100% - 600px)/2)) env(safe-area-inset-bottom);z-index:5;box-shadow:0 -2px 10px #0000000d}
+nav.bot button{background:none;border:0;min-height:62px;font-size:12px;padding:6px 2px;min-width:0;white-space:nowrap;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 nav.bot button svg{width:24px;height:24px}
 nav.bot button.on{color:var(--blue);font-weight:600}
 .muted{color:var(--mut)}.small{font-size:14px}
@@ -3078,22 +3078,20 @@ function vHome(){
   const st=routeSteps(),ci=Math.max(0,st.findIndex(s=>!s.done)),cur=st[ci],nx=cur.n,p=coursePct(),wr=Object.keys(P.wrong).filter(findQ).length,fresh=!Object.keys(P.read).length;
   const planOn=P.plan&&P.plan.on;
   const tile=(id,ic,t,s,dis)=>`<button class="tile" id="${id}" ${dis?'disabled':''}><span class="tic">${ic}</span><b>${t}</b><span>${s}</span></button>`;
-  app.innerHTML=(fresh?`<div class="card welcome"><h2 style="margin:0 0 6px">👋 ¡Bienvenido a bordo!</h2><p style="margin:0">Este curso va <b>paso a paso</b>. No tienes que decidir nada: pulsa el botón azul de <b>«Empezar»</b> y la app te irá llevando, lección a lección, en el orden correcto. Cuando vuelvas, el mismo botón te deja donde lo dejaste.</p></div>`:'')+
-`<div class="card next"><div class="nxh"><span class="pill">Paso ${ci+1} de ${st.length}</span><span class="small muted">Curso: ${p} %</span></div>
-<p class="small muted" style="margin:10px 0 0">${cur.ic} ${cur.t}</p>
-${nx?`<h2 style="margin:2px 0 4px">${nx.t}</h2><p class="small muted" style="margin:0">${nx.sub}</p><button class="btn big1" id="cont">▶ ${nx.b}</button>`:`<h2>¡Has terminado todo el curso! 🎉</h2>`}
-<div class="meter"><i style="width:${cur.pct}%"></i></div><p class="small muted" style="margin:4px 0 0">Este paso: ${cur.pct} %</p></div>`+
+  app.innerHTML=`<div class="card next"><div class="nxh"><span class="pill">Paso ${ci+1} de ${st.length} · ${cur.t}</span></div>
+${nx?`<h2 style="margin:12px 0 4px">${nx.t}</h2><p class="small muted" style="margin:0">${fresh?'Pulsa el botón y la app te irá llevando paso a paso, en orden. Cuando vuelvas, te deja donde lo dejaste.':nx.sub}</p><button class="btn big1" id="cont">▶ ${nx.b}</button>`:`<h2>¡Has terminado todo el curso! 🎉</h2>`}
+<div class="meter"><i style="width:${p}%"></i></div><p class="small muted" style="margin:4px 0 0">Llevas el ${p} % del curso</p></div>`+
 (planOn?todayCard():'')+
-`<h2 class="hsec">Tu ruta</h2><p class="small muted" style="margin:-6px 0 10px">Sigue los pasos en orden. Toca cualquiera para ver su contenido.</p>
-<ol class="route">${st.map((s,i)=>`<li class="${s.done?'ok':i===ci?'cur':''}"><button data-st="${i}"><span class="rdot">${s.done?'✓':i+1}</span><span class="rtx"><b>${s.ic} ${s.t}</b><span>${s.s}</span>${!s.done&&s.pct?`<span class="meter"><i style="width:${s.pct}%"></i></span>`:''}</span><span class="muted">›</span></button></li>`).join('')}</ol>
-<h2 class="hsec">Practicar y repasar</h2><p class="small muted" style="margin:-6px 0 10px">Úsalo cuando quieras, además de la ruta.</p>
-<div class="tiles">${tile('pmh','🧮','Practicar mates','Problemas con pistas')}${tile('rev','🔁','Repasar falladas',wr?wr+' preguntas':'Aún no hay',!wr)}${tile('simh','🛩️','Simulador','Practica maniobras')}${tile('exam','⏱️','Tests y exámenes','Por tema o simulacro')}${tile('tpl','📅',planOn?'Mi plan':'Crear mi plan','Qué estudiar cada día')}${tile('acc','🎯','Prueba de acceso','Simulacro de escuela')}</div>`+installCard();
+`<h2 class="hsec">Tu ruta</h2>
+<ol class="route">${st.map((s,i)=>`<li class="${s.done?'ok':i===ci?'cur':''}"><button data-st="${i}"><span class="rdot">${s.done?'✓':i+1}</span><span class="rtx"><b>${s.t}</b>${i===ci?`<span>${s.s}</span>`:''}</span>${i===ci?'<span class="pill">Ahora</span>':'<span class="muted">›</span>'}</button></li>`).join('')}</ol>
+<h2 class="hsec">Practicar</h2>
+<div class="tiles">${tile('pmh','🧮','Mates','Problemas con pistas')}${tile('rev','🔁','Repasar falladas',wr?wr+' preguntas':'Aún no hay',!wr)}${tile('simh','🛩️','Simulador','Practica maniobras')}${tile('tpl','📅',planOn?'Mi plan':'Crear mi plan','Qué estudiar cada día')}</div>`+installCard();
   if(nx)$('#cont').onclick=nx.fn;
   app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const s=st[+b.dataset.st],i=+b.dataset.st;
     if(i===4){go({v:'tests'});return}if(i===5){go({v:'eng'});return}if(s.ids.length===1){go({v:'mod',m:s.ids[0]});return}
     P.tsec=Object.assign({base:1,ppl:1},P.tsec);if(i===6)P.tsec.atpl=1;else P.tsec.ppl=1;save();go({v:'temario'})});
-  $('#pmh').onclick=()=>go({v:'mates'});$('#rev').onclick=()=>startQuiz('wrong');$('#simh').onclick=()=>go({v:'sim'});$('#exam').onclick=()=>go({v:'tests'});
-  $('#tpl').onclick=()=>go({v:'plan'});$('#acc').onclick=()=>startQuiz('acc');
+  $('#pmh').onclick=()=>go({v:'mates'});$('#rev').onclick=()=>startQuiz('wrong');$('#simh').onclick=()=>go({v:'sim'});
+  $('#tpl').onclick=()=>go({v:'plan'});
   installWire();if(planOn)wireToday();
 }
 const atplGate=()=>{const n=ASIG.filter((_,i)=>((P.asig||{})[i]||0)>=75).length,en=alang()==='en';return `<div class="tip" style="background:var(--magbg)"><b>${en?'🇬🇧 Este nivel está en inglés':'🇪🇸 Has puesto este nivel en español'}</b>${en?'El ATPL se estudia en inglés, como en las escuelas y las aerolíneas. Cada lección tiene un botón «Ver en español» y un vocabulario con pronunciación.':'Puedes volver al inglés desde cualquier lección con «Back to English».'} ${n<9?`Te recomendamos empezarlo cuando apruebes los 9 exámenes del PPL: llevas <b>${n}/9</b>.`:'Ya has aprobado los 9 exámenes del PPL: ¡a por el ATPL!'}<button class="lgb btn alt" type="button" style="margin:10px 0 0">${en?'Ver el ATPL en español':'Pasar el ATPL a inglés'}</button></div>`};
