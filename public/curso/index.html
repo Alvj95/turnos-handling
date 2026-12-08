@@ -176,6 +176,13 @@ canvas.panel{width:100%;aspect-ratio:3/2;max-height:56vh;display:block;backgroun
 .lgb{flex:none;min-height:40px;border-radius:10px;border:2px solid var(--blue);background:var(--card);color:var(--blue);font:700 14px Barlow,sans-serif;padding:0 10px}
 .lgs{min-height:32px;font-size:13px;padding:0 8px}
 .gl .glr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center}.gl .glr:last-child{border:0}.gl .glr .ph{font-weight:600}.gl .glr>.muted{text-align:right}
+.gt{all:unset;cursor:pointer;color:inherit;border-bottom:2px dotted var(--blue);font:inherit;line-height:inherit}
+.gt:hover,.gt:focus-visible{background:var(--magbg);border-radius:4px}
+#gpop{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:min(92vw,520px);background:var(--card);color:var(--ink);border:2px solid var(--blue);border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px #0004;z-index:99;opacity:0;pointer-events:none;transition:.18s}
+#gpop.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#gpop .gph{display:flex;align-items:center;gap:8px;font-size:1.05em;color:var(--blue)}#gpop .gph b{flex:1}
+#gpop .gpx{border:0;background:var(--line);color:var(--ink);border-radius:50%;width:32px;height:32px;font-size:16px;cursor:pointer}
+#gpop p{margin:8px 0 2px;line-height:1.5}
 .why{background:var(--okbg);border-radius:16px;padding:12px 14px;margin:10px 0 14px;border-left:5px solid var(--ok)}
 .why .wh{font:700 17px 'Barlow Condensed',sans-serif;letter-spacing:.3px;color:var(--ok);margin-bottom:4px;text-transform:uppercase}
 .why p{margin:6px 0}.why .ej{color:var(--mut)}.why .ej b{color:var(--ink)}
@@ -1872,6 +1879,152 @@ const GK=Object.keys(GLOS).sort((a,b)=>b.length-a.length);
 const GRE=new RegExp('(^|[^A-Za-z0-9ÁÉÍÓÚáéíóúñÑ])('+GK.map(k=>k.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|')+')(?=[^A-Za-z0-9ÁÉÍÓÚáéíóúñÑ]|$)','g');
 function sigList(txt){const t=String(txt).replace(/<[^>]+>/g,' '),f=[];let m;GRE.lastIndex=0;while((m=GRE.exec(t))){if(!f.includes(m[2]))f.push(m[2])}return f.filter(k=>k!=='g'||/\d\s?g\b/.test(t))}
 function sigHTML(txt,cls){const f=sigList(txt);return f.length?`<div class="sig ${cls||''}"><b>Siglas</b>${f.map(k=>`<div><span>${k}</span> ${GLOS[k]}</div>`).join('')}</div>`:''}
+/* ---- Palabras y números que se pueden tocar para ver su explicación ---- */
+const TERMS=[
+['sustentaci[oó]n','Sustentación','La fuerza hacia arriba que crea el ala al moverse por el aire. Es lo que sostiene el avión en vuelo.'],
+['[aá]ngulos? de ataque','Ángulo de ataque','El ángulo entre el ala y el aire que le llega de frente. Si es demasiado grande (unos 16°), el aire se despega del ala y llega la pérdida.'],
+['viento relativo','Viento relativo','El aire tal como lo «ve» el avión: llega de frente, en sentido contrario a hacia donde se mueve.'],
+['entrada en p[eé]rdida|entrar en p[eé]rdida|p[eé]rdidas?','Pérdida','En aviación, «pérdida» (stall) es cuando el ala deja de sustentar porque el ángulo de ataque es excesivo. No tiene nada que ver con el motor. Se sale bajando el morro. (Si se habla de pérdida de altura o de potencia, es el sentido normal de la palabra.)'],
+['barrenas?','Barrena','Una pérdida en la que un ala sustenta más que la otra y el avión baja girando como un tornillo. Se sale con el procedimiento del manual: gases al ralentí, pedal contrario al giro y palanca adelante.'],
+['alerones?','Alerones','Las partes móviles de las puntas de las alas. Uno sube y el otro baja, y así el avión se inclina (alabea). Se mueven girando la palanca o el volante a los lados.'],
+['tim[oó]n de profundidad','Timón de profundidad','La parte móvil de la cola horizontal. Sube o baja el morro (cabeceo). Se mueve tirando o empujando la palanca.'],
+['tim[oó]n de direcci[oó]n','Timón de dirección','La parte móvil de la cola vertical. Mueve el morro a izquierda o derecha (guiñada). Se mueve con los pedales.'],
+['flaps?','Flaps','Partes traseras del ala que bajan para que sustente más y el avión pueda volar más despacio. Se usan sobre todo para aterrizar.'],
+['compensador(?:es)?|aletas? de compensaci[oó]n|trim','Compensador (trim)','Una pequeña superficie o rueda que quita la fuerza que tienes que hacer en la palanca, para que el avión vuele solo en la posición que quieres.'],
+['cabeceo','Cabeceo','Subir o bajar el morro. Gira alrededor del eje transversal (de punta a punta de las alas).'],
+['alabeo|alabear','Alabeo','Inclinar las alas a un lado. Gira alrededor del eje longitudinal (de morro a cola).'],
+['gui[ñn]ada|gui[ñn]ar','Guiñada','Mover el morro a izquierda o derecha sin inclinar las alas. Gira alrededor del eje vertical.'],
+['fuselaje','Fuselaje','El cuerpo del avión: donde van la cabina y la carga, y al que se unen las alas y la cola.'],
+['empenaje','Empenaje','La cola del avión: el estabilizador horizontal, la deriva y sus timones.'],
+['deriva','Deriva','Tiene dos significados: 1) la parte vertical fija de la cola; 2) en navegación, el ángulo que el viento te desvía de tu rumbo.'],
+['estabilizador(?:es)?','Estabilizador','La parte horizontal fija de la cola. Hace que el avión sea estable en cabeceo, como las plumas de una flecha.'],
+['larguero','Larguero','La viga principal que recorre el ala por dentro de punta a punta. Aguanta casi todo el esfuerzo.'],
+['tren triciclo|rueda de cola|tren de aterrizaje','Tren de aterrizaje','Las ruedas del avión. «Triciclo» es con rueda delantera (lo más común); «de rueda de cola», con la tercera rueda atrás.'],
+['h[eé]lices?','Hélice','Las palas que gira el motor. Cada pala es como un ala pequeña que «sustenta» hacia delante y tira del avión.'],
+['cig[uü]e[ñn]al','Cigüeñal','El eje del motor que los pistones hacen girar. A él va unida la hélice.'],
+['pist[oó]n(?:es)?','Pistón','La pieza que sube y baja dentro del cilindro del motor empujada por la explosión de la mezcla.'],
+['buj[ií]as?','Bujía','La pieza que hace saltar la chispa que enciende la mezcla en el cilindro. Las avionetas llevan dos por cilindro, por seguridad.'],
+['magnetos?','Magnetos','Generadores que producen la chispa de las bujías sin necesitar la batería. Hay dos, por si una falla; en el prevuelo se prueban por separado.'],
+['carburador(?:es)?','Carburador','La pieza que mezcla el aire con la gasolina antes de entrar al motor. Puede formarse hielo dentro.'],
+['calefacci[oó]n (?:al|del) carburador','Calefacción al carburador','Un mando que manda aire caliente al carburador para quitar o evitar el hielo. Al usarlo, las RPM bajan un poco.'],
+['mezcla rica|mezcla pobre|empobrecer|mezcla','Mezcla','La proporción entre aire y gasolina. «Rica» es con más gasolina; «pobre», con menos. En altura hay que empobrecer porque el aire es menos denso.'],
+['alternador','Alternador','El generador que mueve el motor para producir electricidad y cargar la batería.'],
+['amper[ií]metro','Amperímetro','El instrumento que indica si el alternador está cargando la batería.'],
+['disyuntor(?:es)?|fusibles?','Disyuntor','Un interruptor de seguridad que corta la corriente de un aparato si hay un problema eléctrico. Se puede rearmar una vez.'],
+['centro de gravedad','Centro de gravedad (CG)','El punto donde se puede considerar que está concentrado todo el peso del avión. Debe quedar dentro de unos límites para que el avión sea controlable.'],
+['factor de carga','Factor de carga','Cuántas veces «pesas» tu peso normal. En vuelo recto es 1; en un viraje de 60° es 2 (te sientes el doble de pesado y el ala tiene que sostener el doble).'],
+['altitud densidad','Altitud densidad','La altitud a la que «se siente» el avión según la densidad del aire. Con calor el aire es menos denso y el avión rinde como si estuviera más alto.'],
+['altitud de presi[oó]n','Altitud de presión','La altitud que marca el altímetro con 1013 hPa puesto. Se usa para los niveles de vuelo y los cálculos.'],
+['densidad','Densidad','Cuánto aire hay en un volumen. Con calor, humedad o altura el aire es menos denso: el ala sustenta menos y el motor rinde menos.'],
+['punto de roc[ií]o','Punto de rocío','La temperatura a la que, si el aire se enfría, se forman gotitas (nubes, niebla). Si la temperatura y el punto de rocío están muy cerca, hay riesgo de niebla.'],
+['isobaras?','Isobaras','Líneas del mapa del tiempo que unen puntos con la misma presión. Si están juntas, hay viento fuerte.'],
+['anticicl[oó]n(?:es)?','Anticiclón','Zona de alta presión. Suele traer buen tiempo y poco viento.'],
+['borrascas?|depresi[oó]n(?:es)?','Borrasca','Zona de baja presión. Suele traer nubes, lluvia y viento.'],
+['frentes? (?:fr[ií]os?|c[aá]lidos?|ocluidos?)|oclusi[oó]n','Frente','La frontera entre dos masas de aire de distinta temperatura. Al pasar, el tiempo cambia: nubes, lluvia y cambios de viento.'],
+['inversi[oó]n(?: t[eé]rmica)?','Inversión térmica','Una capa en la que la temperatura sube con la altura (lo normal es que baje). Atrapa la contaminación y la niebla debajo.'],
+['turbulencias?','Turbulencia','Movimientos desordenados del aire que sacuden el avión. Pueden venir del sol, del terreno, de las tormentas o del viento.'],
+['cizalladura','Cizalladura','Un cambio brusco de la velocidad o la dirección del viento en poca distancia. Muy peligrosa cerca del suelo.'],
+['engelamiento|hielo en el avi[oó]n','Engelamiento','Formación de hielo sobre el avión. Cambia la forma del ala, añade peso y puede tapar tomas de aire.'],
+['cumulonimbos?','Cumulonimbo (Cb)','La nube de tormenta: muy alta, con rayos, granizo, turbulencia y corrientes fuertes. Se evita siempre.'],
+['niebla de advecci[oó]n','Niebla de advección','Niebla que se forma cuando aire húmedo y templado pasa sobre una superficie fría (por ejemplo, el mar frío).'],
+['niebla de radiaci[oó]n','Niebla de radiación','Niebla que se forma en noches despejadas y con poco viento, cuando el suelo se enfría mucho.'],
+['t[eé]rmicas?','Térmica','Una columna de aire caliente que sube. Produce algo de turbulencia y la usan los planeadores para ganar altura.'],
+['variaci[oó]n magn[eé]tica|variaci[oó]n','Variación','La diferencia en grados entre el norte verdadero (el de la carta) y el norte magnético (el de la brújula). Viene en la carta.'],
+['desv[ií]o','Desvío','El pequeño error de cada brújula por los metales y la electricidad del avión. Viene en una tarjeta junto a la brújula.'],
+['rumbos?','Rumbo','Hacia dónde apunta el morro del avión, en grados: 000° norte, 090° este, 180° sur, 270° oeste.'],
+['derrotas?','Derrota','El camino real que sigue el avión sobre el suelo. Por el viento, puede no coincidir con el rumbo.'],
+['marcaci[oó]n(?:es)?','Marcación','La dirección en la que ves un punto o una emisora, en grados.'],
+['radiales?','Radial','Cada una de las 360 «líneas» que salen de una emisora VOR, una por grado. El radial 090 sale hacia el este.'],
+['latitud','Latitud','Lo lejos que está un punto del ecuador, hacia el norte o el sur, en grados (0° a 90°). Madrid está a unos 40° N.'],
+['meridianos?','Meridiano','Línea imaginaria que va de polo a polo. Todos los puntos de un meridiano tienen la misma longitud.'],
+['ortodr[oó]mica','Ortodrómica','El camino más corto entre dos puntos de la Tierra (un «círculo máximo»). Su rumbo va cambiando.'],
+['loxodr[oó]mica','Loxodrómica','Un camino con rumbo constante. Es más fácil de volar, pero algo más largo que la ortodrómica.'],
+['espacio a[eé]reo controlado|espacios a[eé]reos controlados','Espacio aéreo controlado','Zonas del cielo donde un controlador da autorizaciones y separa el tráfico. Para entrar suele hacer falta permiso.'],
+['umbral(?:es)?','Umbral','El principio de la parte de la pista donde se puede aterrizar. Se marca con unas rayas blancas («teclas de piano»).'],
+['cabeceras?','Cabecera','Cada extremo de la pista. Su número es el rumbo de la pista dividido entre 10: la 09 apunta al este.'],
+['calles? de rodaje','Calle de rodaje','Los «caminos» del aeropuerto por los que el avión va de la plataforma a la pista.'],
+['tramo de viento en cola','Tramo de viento en cola','La parte del circuito paralela a la pista, en sentido contrario al aterrizaje.'],
+['viento en cola|viento de cola','Viento de cola','Viento que te empuja por detrás: aumenta la velocidad respecto al suelo y alarga mucho el despegue y el aterrizaje. (También es el nombre de un tramo del circuito.)'],
+['viento de cara|viento en cara','Viento de cara','Viento que te llega de frente: acorta el despegue y el aterrizaje. Por eso se despega y se aterriza contra el viento.'],
+['viento cruzado','Viento cruzado','Viento que llega de lado. Hay que corregirlo para no desviarse; cada avión tiene un máximo demostrado. (También es el nombre de un tramo del circuito.)'],
+['colacionar|colaci[oó]n','Colacionar','Repetir por radio lo importante de una instrucción del controlador para confirmar que lo has entendido bien.'],
+['transpondedor(?:es)?','Transpondedor','Un aparato que contesta al radar con un código de 4 cifras y tu altitud, para que el controlador te identifique.'],
+['fraseolog[ií]a','Fraseología','Las frases estándar que se usan por radio, iguales en todo el mundo, para no confundirse.'],
+['alfabeto fon[eé]tico','Alfabeto fonético','Alfa, Bravo, Charlie… Una palabra para cada letra, para que se entienda bien por radio.'],
+['hipoxia','Hipoxia','Falta de oxígeno en el cuerpo. En altura pasa sin que lo notes: piensas peor, euforia, sueño. Es peligrosa a partir de unos 10.000 ft.'],
+['hiperventilaci[oó]n','Hiperventilación','Respirar demasiado rápido (por nervios o miedo). Marea y hormigueos. Se corrige respirando despacio.'],
+['desorientaci[oó]n espacial','Desorientación espacial','No saber cómo está orientado el avión porque el cuerpo te engaña. Pasa sin ver el horizonte (nubes, noche).'],
+['o[ií]do interno|sistema vestibular','Oído interno','Tiene unos canales con líquido que notan los giros y las aceleraciones. En vuelo puede engañarte.'],
+['mon[oó]xido de carbono','Monóxido de carbono (CO)','Un gas del escape del motor sin olor ni color. Si entra en la cabina (por la calefacción) causa dolor de cabeza y sueño, y puede ser mortal.'],
+['mayday','MAYDAY','La llamada de socorro: peligro grave e inmediato, necesito ayuda ya. Se dice tres veces.'],
+['pan[ -]pan','PAN PAN','La llamada de urgencia: tengo un problema serio, pero no hay peligro inmediato. Se dice tres veces.'],
+['efecto suelo','Efecto suelo','Muy cerca de la pista (a menos de una envergadura), el suelo ayuda al ala a sustentar y el avión parece «flotar».'],
+['velocidad de mejor planeo|mejor planeo|planeo','Planeo','Volar sin motor bajando poco a poco. A la velocidad de mejor planeo llegas lo más lejos posible.'],
+['giroscopios?|gir[oó]scopos?','Giróscopo','Una rueda que gira muy rápido y mantiene su orientación en el espacio. Lo usan el horizonte artificial y el indicador de rumbo.'],
+['horizonte artificial','Horizonte artificial','El instrumento que muestra la posición del avión respecto al horizonte (alas inclinadas, morro arriba o abajo). Imprescindible sin visibilidad.'],
+['coordinador de viraje','Coordinador de viraje','Indica si giras y si el viraje está coordinado. Si la bola se sale del centro, «pisa la bola»: pedal de ese lado.'],
+['vari[oó]metro','Variómetro','Indica si subes o bajas y a qué ritmo, en pies por minuto.'],
+['anem[oó]metro','Anemómetro','El velocímetro del avión: indica la velocidad respecto al aire, en nudos.'],
+['alt[ií]metro','Altímetro','Indica la altitud midiendo la presión del aire. Hay que ajustarlo con el QNH.'],
+['tubo pitot|pitot','Tubo pitot','Un tubito que mira hacia delante y recibe el aire de frente. Lo usa el anemómetro. Se calienta para que no se tape con hielo.'],
+['toma est[aá]tica|tomas est[aá]ticas','Toma estática','Un agujerito en el costado del avión que mide la presión del aire quieto. La usan el anemómetro, el altímetro y el variómetro.'],
+['prevuelo','Prevuelo','La revisión que se hace al avión antes de cada vuelo, siguiendo una lista.'],
+['listas? de chequeo|checklists?','Lista de chequeo','Una lista de pasos que se lee y se comprueba punto a punto, para no olvidar nada.'],
+['estela turbulenta','Estela turbulenta','Los remolinos que dejan las puntas de las alas, sobre todo de los aviones grandes. Pueden voltear una avioneta.'],
+['plan(?:es)? de vuelo','Plan de vuelo','Un formulario que se envía antes de volar con tu ruta, horario, autonomía y personas a bordo. Si no llegas, te buscan.'],
+['aer[oó]dromos? alternativos?|alternativo','Alternativo','El aeródromo al que irías si no puedes aterrizar en el destino previsto.'],
+['autonom[ií]a','Autonomía','Cuánto tiempo puedes volar con el combustible que llevas.'],
+['nivel(?:es)? de vuelo','Nivel de vuelo (FL)','La altitud en cientos de pies con 1013 hPa en el altímetro. FL065 son 6.500 ft.'],
+['viraje coordinado','Viraje coordinado','Un viraje sin resbalar ni derrapar: la bola del coordinador queda en el centro.'],
+['resbale|derrape','Resbale y derrape','Virajes mal coordinados: el avión va algo de lado. Se corrige con el pedal («pisa la bola»).'],
+['interceptaci[oó]n','Interceptación','Cuando un avión militar se acerca a ti para identificarte o guiarte. Hay señales internacionales para obedecerle.'],
+['aeronavegabilidad','Aeronavegabilidad','Que el avión cumple todo lo necesario para volar con seguridad. Lo acredita un certificado.'],
+['ventana de operaci[oó]n|envolvente de vuelo','Envolvente de vuelo','Los límites de velocidad y factor de carga dentro de los que el avión puede volar con seguridad.'],
+['7700','Código 7700','Código de transpondedor de emergencia.'],
+['7600','Código 7600','Código de transpondedor de fallo de radio.'],
+['7500','Código 7500','Código de transpondedor de interferencia ilícita (secuestro).'],
+['7000','Código 7000','Código de transpondedor para vuelos VFR sin código asignado (en Europa).'],
+['121[,.]5','121,5 MHz','La frecuencia de emergencia en aviación. Se puede llamar en ella desde cualquier sitio.'],
+];
+const fmtN=(n,d=0)=>n.toLocaleString('es-ES',{maximumFractionDigits:d});
+function unitInfo(raw,u){const n=parseFloat(raw.replace(/\./g,'').replace(',','.'));const U=u.toLowerCase();
+ if(U==='ft'||U==='pies')return ['Pies (ft)',`El pie es la unidad de altura en aviación. 1 ft = 0,3048 m. <b>${raw} ft ≈ ${fmtN(n*.3048)} m</b>.`];
+ if(U==='kt'||U==='nudos')return ['Nudos (kt)',`Un nudo es una milla náutica por hora. 1 kt ≈ 1,85 km/h. <b>${raw} kt ≈ ${fmtN(n*1.852)} km/h</b>.`];
+ if(U==='nm')return ['Millas náuticas (NM)',`La distancia en aviación. 1 NM = 1.852 m (un minuto de latitud). <b>${raw} NM ≈ ${fmtN(n*1.852,1)} km</b>.`];
+ if(U==='hpa')return ['Hectopascales (hPa)',`Unidad de presión del aire. ${n===1013||n===1013.25?'<b>1013 hPa es la presión media al nivel del mar</b> (atmósfera estándar). ':''}Cerca del suelo, 1 hPa equivale a unos 30 ft de altura.`];
+ if(U==='°c'||U==='ºc')return ['Grados Celsius (°C)',`Temperatura. En la atmósfera estándar hay 15 °C al nivel del mar y baja unos 2 °C cada 1.000 ft.${n?` ${raw} °C ≈ ${fmtN(n*9/5+32)} °F.`:''}`];
+ if(U==='°'||U==='º')return ['Grados (°)','Un ángulo o un rumbo. En rumbos: 000° norte, 090° este, 180° sur y 270° oeste. Una vuelta completa son 360°.'];
+ if(U==='m')return ['Metros (m)',`<b>${raw} m ≈ ${fmtN(n/.3048)} ft</b>. En aviación la altura se da en pies, pero la visibilidad y las pistas en metros.`];
+ if(U==='km')return ['Kilómetros (km)',`<b>${raw} km ≈ ${fmtN(n/1.852,1)} NM</b> (millas náuticas).`];
+ if(U==='km/h')return ['Kilómetros por hora',`<b>${raw} km/h ≈ ${fmtN(n/1.852)} kt</b> (nudos).`];
+ if(U==='mhz'||U==='khz')return ['Frecuencia ('+u+')',`La «emisora» que se sintoniza en la radio o en un equipo de navegación. Las de la radio de aviación van de 118 a 137 MHz.`];
+ if(U==='kg')return ['Kilogramos (kg)',`<b>${raw} kg ≈ ${fmtN(n*2.2046)} lb</b> (libras). Muchos manuales americanos usan libras.`];
+ if(U==='lb')return ['Libras (lb)',`<b>${raw} lb ≈ ${fmtN(n*.4536)} kg</b>.`];
+ if(U==='l'||U==='litros')return ['Litros (L)',`<b>${raw} L ≈ ${fmtN(n/3.785,1)} galones USA</b>. La AVGAS pesa unos 0,72 kg por litro: ${raw} L ≈ ${fmtN(n*.72)} kg.`];
+ if(U==='usg'||U==='galones')return ['Galones USA',`<b>${raw} galones ≈ ${fmtN(n*3.785)} L</b>.`];
+ if(U==='psi')return ['psi','Libras por pulgada cuadrada: una unidad de presión (aceite, neumáticos, hidráulica). 1 psi ≈ 69 hPa.'];
+ if(U==='ft/min'||U==='fpm')return ['Pies por minuto',`Velocidad vertical. <b>${raw} ft/min ≈ ${fmtN(n*.00508,1)} m/s</b>.`];
+ return null}
+const NUMRE=/(^|[^\p{L}\d.,])(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?)\s?(ft\/min|km\/h|ft|pies|kt|nudos|NM|hPa|°C|ºC|°|º|km|m|MHz|kHz|kg|lb|litros|L|USG|galones|psi)(?![\p{L}\d])/gu;
+const TRE=new RegExp('(^|[^\\p{L}\\d])('+TERMS.map(t=>t[0]).join('|')+')(?![\\p{L}\\d])','giu');
+const TRES=TERMS.map(t=>new RegExp('^(?:'+t[0]+')$','iu'));
+let GPOP=null;
+function gShow(t,x){if(!GPOP){GPOP=document.createElement('div');GPOP.id='gpop';GPOP.setAttribute('role','dialog');document.body.appendChild(GPOP);document.addEventListener('click',e=>{if(GPOP.classList.contains('on')&&!e.target.closest('#gpop')&&!e.target.closest('.gt'))GPOP.classList.remove('on')})}
+ GPOP.innerHTML=`<div class="gph"><b>${t}</b><button type="button" class="gpx" aria-label="Cerrar">✕</button></div><p>${x}</p>`;GPOP.classList.add('on');GPOP.querySelector('.gpx').onclick=()=>GPOP.classList.remove('on')}
+function gInfo(el){const k=el.dataset.k,v=el.dataset.v;if(k==='n'){const r=unitInfo(el.dataset.n,el.dataset.u);if(r)gShow(el.textContent,r[1]+`<br><span class="small muted">${r[0]}</span>`);return}
+ if(k==='g'){gShow(v,GLOS[v]);return}const i=+v;gShow(TERMS[i][1],TERMS[i][2])}
+/* Recorre el texto y convierte términos, siglas y números con unidad en botones */
+function linkify(root,seen=new Set()){if(!root)return;
+ const pass=(re,mk)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('button,a,.gt,.ph,svg,script,style,input,.sig,th')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const ns=[];while(w.nextNode())ns.push(w.currentNode);
+  ns.forEach(n=>{const t=n.nodeValue;re.lastIndex=0;let m,last=0,frag=null;while((m=re.exec(t))){const pre=m[1]||'',s=m.index+pre.length,word=m[0].slice(pre.length),b=mk(m,word);if(!b){continue}frag=frag||document.createDocumentFragment();frag.append(t.slice(last,s),b);last=s+word.length}
+   if(frag){frag.append(t.slice(last));n.replaceWith(frag)}})};
+ const btn=(txt,ds)=>{const b=document.createElement('button');b.type='button';b.className='gt';b.textContent=txt;Object.assign(b.dataset,ds);b.onclick=e=>{e.stopPropagation();gInfo(b)};return b};
+ pass(NUMRE,(m,w)=>unitInfo(m[2],m[3])?btn(w,{k:'n',n:m[2],u:m[3]}):null);
+ pass(TRE,(m,w)=>{const i=TRES.findIndex(r=>r.test(w));if(i<0||seen.has('t'+i))return null;seen.add('t'+i);return btn(w,{k:'t',v:i})});
+ pass(GRE,(m,w)=>{if(!GLOS[w]||seen.has('g'+w)||(w==='g'))return null;seen.add('g'+w);return btn(w,{k:'g',v:w})});
+}
+const GSEL='.lesson,.why,figcaption,.q,.exp,.gl,.review,.tip';
+function GL(){if(GPOP)GPOP.classList.remove('on');const sn=new Set([...app.querySelectorAll('.gt')].map(b=>b.dataset.k+b.dataset.v));app.querySelectorAll(GSEL).forEach(el=>{try{linkify(el,sn)}catch(e){console.error(e)}})}
 MODS[0].les.push({t:'Glosario de siglas',h:`<p>Todas las siglas y abreviaturas del curso. En los tests, debajo de cada pregunta verás el significado de las que aparecen en ella.</p>
 <div class="scroll"><table class="glos"><thead><tr><th>Sigla</th><th>Significado</th></tr></thead><tbody>${Object.keys(GLOS).sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'})).map(k=>`<tr><td><b>${k}</b></td><td>${GLOS[k]}</td></tr>`).join('')}</tbody></table></div>`});
 
@@ -1898,7 +2051,9 @@ function setTop(title,back){
   if(back)$('#bk').onclick=back;
 }
 function go(v){engStop();if(timer){clearInterval(timer);timer=null}if(SIM){SIM.stop();SIM=null}V=v;render();window.scrollTo(0,0)}
-function navOn(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t))}
+function navOn(t){new MutationObserver(()=>queueMicrotask(GL)).observe(app,{childList:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&GPOP)GPOP.classList.remove('on')});
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===t))}
 
 function gauge(p){
   const hy=58+p*0.32;
@@ -2582,7 +2737,7 @@ function vLes(){
   const en=ENGM.find(x=>x.id===V.m),m=modById(V.m),l=m.les[V.i],last=V.i===m.les.length-1;
   navOn(en?'eng':m.id==='m0'?'espana':'temario');
   setTop(`Lección ${V.i+1} de ${m.les.length}`,()=>go({v:'mod',m:m.id}));
-  app.innerHTML=`${m.c?langBar():''}<p class="muted small" style="margin:0 0 4px">${m.t}</p><h1>${l.t}</h1>${whyBox(lid(m,V.i))}${ANIM[lid(m,V.i)]||''}<div class="lesson">${l.h}</div>${m.c?glossBox(l):''}
+  app.innerHTML=`${m.c?langBar():''}<p class="muted small" style="margin:0 0 4px">${m.t}</p><h1>${l.t}</h1><p class="small muted" style="margin:-4px 0 8px">👆 Toca las palabras y números <span style="border-bottom:2px dotted var(--blue)">subrayados</span> para ver qué significan.</p>${whyBox(lid(m,V.i))}${ANIM[lid(m,V.i)]||''}<div class="lesson">${l.h}</div>${m.c?glossBox(l):''}
 <button class="btn" id="nx">${last?'Leída · hacer el test del tema':'Leída · siguiente lección'}</button>
 ${V.i>0?'<button class="btn alt" id="pv">Lección anterior</button>':''}`;
   $('#nx').onclick=()=>{P.read[lid(m,V.i)]=1;save();last?startQuiz('mod',m.id):go({v:'les',m:m.id,i:V.i+1})};
